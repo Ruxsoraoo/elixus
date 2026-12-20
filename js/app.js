@@ -1,0 +1,395 @@
+/* Elixus v1: static single-page app, hash routing, no build step. */
+(function () {
+'use strict';
+const D = window.ELIXUS;
+const S = D.stages, IDS = S.map(s => s[0]);
+const N = Object.fromEntries(S.map(s => [s[0], s[1]]));
+const SHORT = id => N[id].replace(/ \(.*\)/, '');
+const L = D.links.map(([a, b, s, e, d]) => ({ a, b, s, e, d }));
+const PH = D.phases;
+const PHASES = [['dis', 'Discover', '#7fb8b0'], ['dev', 'Develop', '#4f9e93'], ['app', 'Approve and monitor', '#2a8276'], ['del', 'Deliver and sell', '#0f5e55']];
+const PHN = Object.fromEntries(PHASES.map(p => [p[0], p[1]]));
+const NEW = new Set(['AI']);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } } };
+const app = document.getElementById('app');
+
+/* ---------- documents index ---------- */
+// A document is named in a sector's key documents, or carries a link ("Carried by").
+const DOCS = new Map();
+function doc(name) {
+  const k = slug(name);
+  if (!DOCS.has(k)) DOCS.set(k, { name, slug: k, sectors: new Set(), links: [] });
+  return DOCS.get(k);
+}
+S.forEach(s => D.content[s[0]].docs.forEach(n => doc(n).sectors.add(s[0])));
+L.forEach(l => {
+  const parts = l.d.split(/,\s*/).filter(p => p.length > 2 && !/^\d/.test(p));
+  (parts.length ? parts : [l.d]).forEach(p => doc(p).links.push(l));
+});
+const DOCLIST = [...DOCS.values()].sort((x, y) => x.name.localeCompare(y.name));
+const docLink = name => `<a class="chip" href="#doc/${slug(name)}">${esc(name)}</a>`;
+const carried = d => d.split(/,\s*/).map(p => p.length > 2 && !/^\d/.test(p) ? `<a href="#doc/${slug(p)}">${esc(p)}</a>` : esc(p)).join(', ');
+
+/* ---------- shared bits ---------- */
+function chain() {
+  return `<div class="chain" role="list">${S.map(s => `<a role="listitem" class="phase-${PH[s[0]]}" href="#sector/${s[0]}"><span class="eyebrow">${s[0]}</span>${esc(SHORT(s[0]))}</a>`).join('')}</div>
+  <div class="phase-legend">${PHASES.map(p => `<span style="--c:${p[2]}">${p[1]}</span>`).join('')}</div>`;
+}
+function libItem(x) {
+  const go = x[5] ? `<a class="btn go" href="${esc(x[5])}" target="_blank" rel="noopener">${['Article', 'Book', 'Analysis'].includes(x[0]) ? 'Read' : 'Official source'}</a>` : `<span class="note go">${x[0] === 'Template' ? 'Planned' : 'Reference only'}</span>`;
+  return `<div class="item"><div class="type">${esc(x[0])}</div><div style="min-width:0"><div class="t">${esc(x[1])}</div><div class="note">${esc(x[2])}</div><div>${x[3].map(s => `<a class="chip" href="#sector/${s}">${esc(SHORT(s))}</a>`).join('')}${x[4] ? `<span class="chip gxp">${esc(x[4])}</span>` : ''}</div></div>${go}</div>`;
+}
+const linkRow = (l, other) => `<div class="link"><span class="str s${l.s}" title="Strength ${l.s}">${l.s}</span><div style="min-width:0"><a href="#sector/${other}">${esc(N[other])}</a><div>${esc(l.e)}</div><div class="doc">Carried by: ${carried(l.d)}</div></div></div>`;
+const neighbours = id => new Set(L.filter(l => l.a === id || l.b === id).map(l => l.a === id ? l.b : l.a)).size;
+
+/* ---------- views ---------- */
+const views = {};
+
+views.home = () => `
+  <section><span class="eyebrow">Pharmaceutical knowledge platform · version 1</span>
+    <h1 style="margin-top:6px">Every sector of the pharmaceutical industry, connected</h1>
+    <p class="lead">Follow a medicine from research to the pharmacy shelf. Open any process to see its steps, the documents it produces, and which other processes it depends on and affects.</p>
+    <p style="margin-top:16px"><a class="btn primary" href="#map">Open the lifecycle map</a></p></section>
+  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in 4 phases. Tap one to open it.</p>${chain()}</section>
+  <section class="grid g3">
+    <a class="card" href="#map"><span class="eyebrow">Explore</span><h3 style="margin-top:4px">Lifecycle map</h3><p>Click a process to light up what it affects and what affects it, with the document that carries each link.</p></a>
+    <a class="card" href="#documents"><span class="eyebrow">Find</span><h3 style="margin-top:4px">${DOCLIST.length} documents</h3><p>From the target product profile to the PSUR: where each document is made and which links it carries.</p></a>
+    <a class="card" href="#practice"><span class="eyebrow">Apply</span><h3 style="margin-top:4px">Impact checker</h3><p>Pick a process that changes and see who must act next and which documents to update.</p></a>
+  </section>
+  <section class="grid g2">
+    <a class="card" href="#sector/AI"><span class="eyebrow">New in version 1</span><h3 style="margin-top:4px">In silico discovery: docking &amp; AI</h3><p>How virtual screening and AI models now shape the earliest stage of discovery, what they can and cannot prove, and what regulators expect.</p></a>
+    <div class="card"><span class="eyebrow">Connection of the day</span><h3 style="margin-top:4px">Manufacturing → Sales</h3><p>A shortage or recall at the plant stops sales within days. The link is carried by recall and deviation reports.</p><p><a href="#map/CMC">See it on the map</a></p></div>
+  </section>`;
+
+views.map = sel => {
+  const totOut = id => L.filter(l => l.a === id).reduce((n, l) => n + l.s, 0), totIn = id => L.filter(l => l.b === id).reduce((n, l) => n + l.s, 0);
+  return `<section><h1>Lifecycle map</h1><p class="lead">${S.length} processes, ${L.length} rated links. Click a process to see what it affects (green) and what affects it (amber). Every link names the document that carries it.</p></section>
+  <section class="maplayout">
+    <div class="card"><div class="maptools">
+      <label>Show links of strength <select id="minS" aria-label="Minimum link strength"><option value="1">1 and above</option><option value="2">2 and above</option><option value="3">3 only</option></select></label>
+      <span class="key" style="--c:var(--accent)"><i></i>affects</span><span class="key" style="--c:var(--amber)"><i></i>is affected by</span>
+      <button id="clr" type="button" ${sel ? '' : 'hidden'}>Clear selection</button></div>
+      <div class="mapscroll"><div class="lmap" id="lmap"><svg class="edges" id="edges" aria-hidden="true"></svg>
+      ${PHASES.map(p => `<div class="lcol"><h3 style="--c:${p[2]}">${p[1]}</h3>${S.filter(s => PH[s[0]] === p[0]).map(s => `<button type="button" class="node${NEW.has(s[0]) ? ' new' : ''}" data-id="${s[0]}" aria-pressed="false"><span class="eyebrow"><span>${s[0]}</span><span title="Drives others / exposed to others">↗${totOut(s[0])} ↙${totIn(s[0])}</span></span>${esc(SHORT(s[0]))}</button>`).join('')}</div>`).join('')}
+      </div></div></div>
+    <aside class="card panel" id="panel" aria-live="polite"></aside>
+  </section>
+  <section class="card"><h2>All connections</h2><p class="note" style="margin:4px 0 12px">Row affects column. 3 = strong, 2 = medium, 1 = weak. Hover a cell for the effect; click it to open the row's process.</p><div class="mxwrap"><table class="mx"><tr><th></th>${IDS.map(b => `<th title="${esc(N[b])}">${b}</th>`).join('')}<th title="Total strength out">Out</th></tr>${IDS.map(a => `<tr><th title="${esc(N[a])}">${a}</th>${IDS.map(b => { const l = L.find(x => x.a === a && x.b === b); return a === b ? '<td>—</td>' : l ? `<td class="c${l.s}" title="${esc(N[a])} → ${esc(N[b])}: ${esc(l.e)} (${esc(l.d)})"><a href="#map/${a}" style="color:inherit;text-decoration:none;display:block">${l.s}</a></td>` : '<td></td>' }).join('')}<td>${totOut(a)}</td></tr>`).join('')}<tr><th title="Total strength in">In</th>${IDS.map(b => `<td>${totIn(b)}</td>`).join('')}<td></td></tr></table></div></section>`;
+};
+
+function panelHtml(id) {
+  if (!id) return `<span class="eyebrow">How to use the map</span><h2>Pick a process</h2>
+    <p class="note">Click any box on the map. This panel then shows its steps, documents and every dependency, both ways.</p>
+    <p class="note">↗ is the total strength of links going out (how much it drives others). ↙ is the total coming in (how exposed it is).</p>
+    <h3>Biggest drivers</h3>${IDS.map(i => [i, L.filter(l => l.a === i).reduce((n, l) => n + l.s, 0)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([i, n]) => `<div><a href="#map/${i}">${esc(N[i])}</a> <span class="pill">${n}</span></div>`).join('')}`;
+  const c = D.content[id];
+  const out = L.filter(l => l.a === id).sort((x, y) => y.s - x.s), inn = L.filter(l => l.b === id).sort((x, y) => y.s - x.s);
+  return `<span class="eyebrow">${PHN[PH[id]]} · ${id}</span><h2>${esc(N[id])}</h2><p class="note">${esc(c.plain)}</p>
+    <p><span class="chip gxp">${esc(c.gxp)}</span></p>
+    <h3>Documents</h3><div>${c.docs.map(docLink).join('')}</div>
+    <h3>Affects (${out.length})</h3>${out.map(l => linkRow(l, l.b)).join('') || '<p class="note">None.</p>'}
+    <h3>Is affected by (${inn.length})</h3>${inn.map(l => linkRow(l, l.a)).join('') || '<p class="note">None.</p>'}
+    <p style="margin-top:14px"><a class="btn primary" href="#sector/${id}">Open full page</a></p>`;
+}
+
+views.sector = id => {
+  const s = S.find(x => x[0] === id); if (!s) return views.notfound();
+  const c = D.content[id], i = IDS.indexOf(id);
+  const out = L.filter(l => l.a === id).sort((x, y) => y.s - x.s), inn = L.filter(l => l.b === id).sort((x, y) => y.s - x.s);
+  const lib = D.library.filter(x => x[3].includes(id));
+  const prev = IDS[i - 1], next = IDS[i + 1];
+  return `<section class="stagehead"><div><span class="eyebrow">${PHN[PH[id]]} · process ${i + 1} of ${S.length}${NEW.has(id) ? ' · new in version 1' : ''}</span><h1 style="margin-top:6px">${esc(s[1])}</h1><p class="lead">${esc(c.plain)}</p></div><a class="btn" href="#map/${id}">Show on map</a></section>
+  <section class="grid g2">
+    <div class="card"><h2>How it works</h2><ol class="steps">${c.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div class="card"><h2>Rules and documents</h2>
+      <p class="eyebrow" style="margin-top:12px">GxP</p><div><span class="chip gxp">${esc(c.gxp)}</span></div>
+      <p class="eyebrow" style="margin-top:12px">Official rules</p><div>${c.rules.map(r => `<span class="chip code">${esc(r)}</span>`).join('')}</div>
+      <p class="eyebrow" style="margin-top:12px">Key documents</p><div>${c.docs.map(docLink).join('')}</div></div>
+  </section>
+  ${c.facts ? `<section class="card"><h2>Key facts</h2><div class="facts">${c.facts.map(f => `<div><strong>${esc(f[0])}.</strong> ${esc(f[1])}</div>`).join('')}</div><p class="note" style="margin-top:12px">Figures as of December 2026, from the SWOT analysis listed in the library. Check the original sources before quoting them.</p></section>` : ''}
+  ${c.case ? `<section class="card"><span class="tag-ex">Case study</span><h2 style="margin-top:4px">${esc(c.case[0])}</h2><p>${esc(c.case[1])}</p>${c.case[2] ? `<p><a href="${esc(c.case[2])}" target="_blank" rel="noopener">Source</a></p>` : ''}</section>` : ''}
+  <section class="grid g2">
+    <div class="card"><h2>This process affects</h2>${out.map(l => linkRow(l, l.b)).join('') || '<p class="note">No outgoing links.</p>'}</div>
+    <div class="card"><h2>This process is affected by</h2>${inn.map(l => linkRow(l, l.a)).join('') || '<p class="note">No incoming links.</p>'}</div>
+  </section>
+  <section class="grid g2">
+    <div class="card"><h2>From the library</h2>${lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'}</div>
+    <div class="card quiz" id="quiz"><h2>Check yourself</h2><p style="color:var(--ink)">${esc(c.quiz[0])}</p>${c.quiz[1].map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}<p class="note" id="qfb" aria-live="polite"></p></div>
+  </section>
+  <nav class="pager">${prev ? `<a class="btn" href="#sector/${prev}">← ${esc(N[prev])}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#sector/${next}">${esc(N[next])} →</a>` : ''}</nav>`;
+};
+
+views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p></section>
+  <section class="card"><div class="filters"><input id="dq" type="search" placeholder="Filter documents" aria-label="Filter documents"></div>
+  <p class="note" id="dcount" style="margin:12px 0 6px"></p><div class="doclist" id="dlist"></div></section>`;
+
+views.doc = k => {
+  const d = DOCS.get(k); if (!d) return views.notfound();
+  const secs = [...d.sectors];
+  const rel = DOCLIST.filter(x => x !== d && (x.name.toLowerCase().includes(d.name.toLowerCase()) || d.name.toLowerCase().includes(x.name.toLowerCase()))).slice(0, 12);
+  return `<section><span class="eyebrow">Document</span><h1 style="margin-top:6px">${esc(d.name)}</h1><p class="lead">${secs.length ? `A key document of ${secs.map(s => esc(SHORT(s))).join(', ')}.` : 'Named as the carrier of a link between processes.'} ${d.links.length ? `It carries ${d.links.length} link${d.links.length === 1 ? '' : 's'} between processes.` : ''}</p></section>
+  <section class="grid g2">
+    <div class="card"><h2>Produced in</h2>${secs.length ? secs.map(s => `<div class="link"><span class="str s1">${s}</span><div><a href="#sector/${s}">${esc(N[s])}</a><div class="doc">${esc(D.content[s].plain)}</div></div></div>`).join('') : '<p class="note">Not listed as a key document of any process yet.</p>'}</div>
+    <div class="card"><h2>Carries these links</h2>${d.links.length ? d.links.sort((x, y) => y.s - x.s).map(l => `<div class="link"><span class="str s${l.s}">${l.s}</span><div><a href="#sector/${l.a}">${esc(SHORT(l.a))}</a> → <a href="#sector/${l.b}">${esc(SHORT(l.b))}</a><div>${esc(l.e)}</div></div></div>`).join('') : '<p class="note">No links name this document yet.</p>'}</div>
+  </section>
+  ${rel.length ? `<section class="card"><h2>Related documents</h2><div>${rel.map(x => docLink(x.name)).join('')}</div></section>` : ''}
+  <p><a class="btn" href="#documents">← All documents</a></p>`;
+};
+
+const LIBTYPES = ['All', ...new Set(D.library.map(x => x[0]))];
+views.library = () => `<section><h1>Library</h1><p class="lead">Official guidelines, regulations, standards and databases link straight to the issuing body. Books and articles are listed as references; Elixus does not host copyrighted text.</p></section>
+  <section class="card"><div class="filters" id="lf">
+    ${LIBTYPES.map((t, k) => `<button type="button" data-t="${esc(t)}" class="${k ? '' : 'on'}">${esc(t)}</button>`).join('')}
+    <select id="lstage" aria-label="Filter by process"><option value="">All processes</option>${S.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('')}</select>
+    <select id="lgxp" aria-label="Filter by GxP"><option value="">Any GxP</option>${['GLP', 'GCP', 'GMP', 'GDP', 'GVP'].map(g => `<option>${g}</option>`).join('')}</select>
+  </div><p class="note" id="lcount" style="margin:12px 0 0"></p><div id="llist" style="margin-top:6px"></div></section>`;
+
+views.learn = () => {
+  const done = store.get('elixus-done', {});
+  return `<section><h1>Learn</h1><p class="lead">Short modules grouped into paths. Tick a module when you finish it; your progress stays in this browser.</p></section>
+  <section class="grid g2">${D.paths.map((p, pi) => { const n = p[2].filter((_, mi) => done[pi + '-' + mi]).length; return `<div class="card"><span class="eyebrow">${esc(p[1])}</span><h2 style="margin-top:4px">${esc(p[0])}</h2><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${p[2].length}" aria-valuenow="${n}"><i style="width:${n / p[2].length * 100}%"></i></div><p class="note" style="margin:0 0 6px">${n} of ${p[2].length} modules done</p><div class="mods">${p[2].map((m, mi) => `<label><input type="checkbox" data-key="${pi}-${mi}" ${done[pi + '-' + mi] ? 'checked' : ''}><span>${esc(m)}</span></label>`).join('')}</div></div>` }).join('')}</section>`;
+};
+
+views.practice = () => `<section><h1>Practice</h1><p class="lead">Check the impact of a change, follow a scenario through the whole chain, and use a template.</p></section>
+  <section class="card"><h2>Impact checker</h2><p class="note" style="margin:4px 0 12px">Which process is changing?</p>
+    <div class="filters"><select id="isel" aria-label="Process that changes">${S.map(s => `<option value="${s[0]}" ${s[0] === 'CMC' ? 'selected' : ''}>${esc(s[1])}</option>`).join('')}</select></div>
+    <div id="iout" style="margin-top:14px"></div></section>
+  <section><h2 style="margin-bottom:12px">Scenarios</h2><div class="grid g3">
+    ${[['A new manufacturing site', ['CMC', 'RA', 'SC', 'SL'], 'The site change needs a Module 3 variation in every country. Until it is approved, stock from the new site cannot be sold.'],
+       ['A new safety signal', ['PV', 'RA', 'MK', 'SL'], 'The signal leads to an SmPC update. Promotional materials must be withdrawn and reprinted, and sales teams retrained.'],
+       ['A weak Phase III comparator', ['CL', 'MA', 'SL'], 'The HTA body sees no added value, reimbursement is refused, and sales stay low despite approval.'],
+       ['AI picks a candidate', ['AI', 'RD', 'PC', 'CL'], 'A docking hit looks strong, but binding is not efficacy. GLP studies and then trials still decide whether it works and is safe.']].map(x => `<div class="card"><span class="tag-ex">Example scenario</span><h3 style="margin-top:4px">${x[0]}</h3><p>${x[2]}</p><div class="trace">${x[1].map((s, k) => `${k ? '<span class="arrow">→</span>' : ''}<a class="chip" href="#sector/${s}">${s}</a>`).join('')}</div></div>`).join('')}
+  </div></section>
+  <section class="card"><h2>Templates</h2>${D.library.filter(x => x[0] === 'Template').map(libItem).join('')}</section>`;
+
+views.about = () => {
+  const rows = [
+    ['Educational', 'Plain-language summary on every process page; learning paths with progress; a quiz on every process; scenarios that walk through the chain.'],
+    ['Practical', 'Impact checker; templates; every rule and document named exactly as practitioners use it.'],
+    ['Connects all sectors', `${S.length} processes, ${L.length} rated links, each with the document that carries it. The lifecycle map shows both directions at a click.`],
+    ['Easy to find things', `Global search across processes, steps, ${DOCLIST.length} documents, rules, links and the library.`],
+    ['All documentation in one place', 'One library filtered by process and GxP. Official texts link to the issuing body; copyrighted books and articles are cited, not copied.']];
+  return `<section><h1>About Elixus</h1><p class="lead">Elixus (elixir + nexus) is a pharmaceutical knowledge platform built on one idea: every process in a medicine's life is connected, and documents are the wiring.</p></section>
+  <section class="card"><h2>What version 1 contains</h2><ul style="margin:10px 0 0;padding-left:18px">
+    <li>The full lifecycle map: ${S.length} processes in 4 phases, with clickable nodes and the connection matrix.</li>
+    <li>A page for every process: steps, rules, documents, dependencies both ways, library items and a quiz.</li>
+    <li>A new process node, <a href="#sector/AI">In silico discovery: docking &amp; AI</a>.</li>
+    <li>A documents index and search across everything.</li></ul></section>
+  <section class="card"><h2>Requirements and how the design meets them</h2><div class="mxwrap" style="margin-top:8px"><table class="req"><tr><th>Requirement</th><th>Design answer</th></tr>${rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join('')}</table></div></section>
+  <section class="grid g2">
+    <div class="card"><h2>Content rules</h2><ul style="margin:10px 0 0;padding-left:18px">
+      <li>Official sources only, each with issuing body, version and date.</li>
+      <li>Every library item is tagged with process(es) and GxP, so it appears on the right pages automatically.</li>
+      <li>Books and articles: full reference and a link to the publisher or DOI; no uploaded copies.</li>
+      <li>Link strengths are expert judgement and will be tested on public cases.</li></ul></div>
+    <div class="card"><h2>Next versions</h2><ul style="margin:10px 0 0;padding-left:18px">
+      <li>Uzbekistan regulatory layer (Decree UP-137 reliance route, national GMP and GPP).</li>
+      <li>User accounts and saved progress across devices.</li>
+      <li>AI features: a question-answering assistant grounded in the library.</li>
+      <li>Uzbek and Russian versions.</li></ul></div>
+  </section>`;
+};
+
+/* ---------- search ---------- */
+const IDX = [];
+S.forEach(s => {
+  const c = D.content[s[0]];
+  IDX.push({ k: 'Process', t: s[1], sub: s[2], h: `#sector/${s[0]}`, x: [s[1], s[2], c.plain, c.gxp].join(' '), w: 6 });
+  c.steps.forEach(st => IDX.push({ k: 'Step', t: st, sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: st, w: 3 }));
+  c.rules.forEach(r => IDX.push({ k: 'Rule', t: r, sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: r, w: 4 }));
+  (c.facts || []).forEach(f => IDX.push({ k: 'Fact', t: f[0], sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: f.join(' '), w: 2 }));
+});
+DOCLIST.forEach(d => IDX.push({ k: 'Document', t: d.name, sub: [...d.sectors].map(SHORT).join(', ') || `${d.links.length} link${d.links.length === 1 ? '' : 's'}`, h: `#doc/${d.slug}`, x: d.name, w: 5 }));
+L.forEach(l => IDX.push({ k: 'Link', t: `${SHORT(l.a)} → ${SHORT(l.b)}`, sub: l.e, h: `#map/${l.a}`, x: [N[l.a], N[l.b], l.e, l.d].join(' '), w: 1 }));
+D.library.forEach(x => IDX.push({ k: x[0], t: x[1], sub: x[2], h: x[5] || `#library`, ext: !!x[5], x: [x[1], x[2], x[4], x[0]].join(' '), w: 3 }));
+
+function search(q) {
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return IDX.map(e => {
+    const hay = e.x.toLowerCase(), tl = e.t.toLowerCase();
+    if (!terms.every(t => hay.includes(t))) return null;
+    let sc = e.w;
+    terms.forEach(t => { if (tl.includes(t)) sc += 4; if (tl.startsWith(t)) sc += 2; if (new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(tl)) sc += 1; });
+    return { e, sc };
+  }).filter(Boolean).sort((a, b) => b.sc - a.sc || a.e.t.localeCompare(b.e.t)).map(r => r.e);
+}
+function mark(text, q) {
+  let h = esc(text);
+  q.split(/\s+/).filter(t => t.length > 1).forEach(t => { h = h.replace(new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'gi'), '<span class="hl">$1</span>'); });
+  return h;
+}
+const hitAttrs = e => `href="${esc(e.h)}"${e.ext ? ' target="_blank" rel="noopener"' : ''}`;
+views.search = q => {
+  const r = search(q), groups = {};
+  r.forEach(e => (groups[e.k] = groups[e.k] || []).push(e));
+  const order = ['Process', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
+  const keys = Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+  return `<section><span class="eyebrow">Search</span><h1 style="margin-top:6px">${r.length} result${r.length === 1 ? '' : 's'} for “${esc(q)}”</h1>${r.length ? '' : '<p class="lead">Try a shorter word, a document name (PSUR, SmPC, CTD) or a GxP (GMP, GVP). Or <a href="#library">browse the library</a>.</p>'}</section>
+  ${keys.map(k => `<section class="card sgroup"><h2>${esc(k === 'Process' ? 'Processes' : k + (k.endsWith('s') ? '' : 's'))} <span class="pill">${groups[k].length}</span></h2>${groups[k].map(e => `<a class="hit" ${hitAttrs(e)}><div class="t">${mark(e.t, q)}</div><div class="note">${mark(e.sub || '', q)}</div></a>`).join('')}</section>`).join('')}`;
+};
+
+views.notfound = () => `<section><h1>Page not found</h1><p class="lead"><a href="#home">Go to the home page</a> or <a href="#map">open the lifecycle map</a>.</p></section>`;
+
+/* ---------- behaviour per view ---------- */
+function drawEdges(selected) {
+  const box = document.getElementById('lmap'), svg = document.getElementById('edges');
+  if (!box || !svg) return;
+  const min = +document.getElementById('minS').value;
+  const r0 = box.getBoundingClientRect(), pos = {};
+  box.querySelectorAll('button.node').forEach(b => { const r = b.getBoundingClientRect(); pos[b.dataset.id] = { l: r.left - r0.left, r: r.right - r0.left, y: r.top - r0.top + r.height / 2, cx: r.left - r0.left + r.width / 2 }; });
+  svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
+  const paths = L.filter(l => l.s >= min).map(l => {
+    const A = pos[l.a], B = pos[l.b]; let d;
+    if (Math.abs(A.cx - B.cx) < 5) { // same column: loop out on the right
+      const x = A.r, bend = 26 + Math.abs(A.y - B.y) * 0.12;
+      d = `M${x} ${A.y - 4} C${x + bend} ${A.y - 4},${x + bend} ${B.y + 4},${x} ${B.y + 4}`;
+    } else {
+      const fwd = B.cx > A.cx, x1 = fwd ? A.r : A.l, x2 = fwd ? B.l : B.r, dx = (x2 - x1) * 0.5;
+      d = `M${x1} ${A.y} C${x1 + dx} ${A.y},${x2 - dx} ${B.y},${x2} ${B.y}`;
+    }
+    let cls = '';
+    if (selected) cls = l.a === selected ? 'out' : l.b === selected ? 'in' : 'hide';
+    return `<path d="${d}" class="${cls}" stroke-width="${l.s === 3 ? 2.4 : l.s === 2 ? 1.6 : 1}" ${l.s === 1 ? 'stroke-dasharray="3 3"' : ''}${cls === 'out' || cls === 'in' ? ` marker-end="url(#ar-${cls})"` : ''}/>`;
+  });
+  svg.innerHTML = `<defs>${['out', 'in'].map(c => `<marker id="ar-${c}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:var(--${c === 'out' ? 'accent' : 'amber'});stroke:none;opacity:1"/></marker>`).join('')}</defs>` + paths.join('');
+}
+function selectNode(id) {
+  const min = +document.getElementById('minS').value;
+  const outs = new Set(L.filter(l => l.a === id && l.s >= min).map(l => l.b)), ins = new Set(L.filter(l => l.b === id && l.s >= min).map(l => l.a));
+  document.querySelectorAll('#lmap button.node').forEach(b => {
+    const n = b.dataset.id;
+    b.classList.toggle('sel', n === id); b.setAttribute('aria-pressed', n === id);
+    b.classList.toggle('out', !!id && outs.has(n)); b.classList.toggle('in', !!id && ins.has(n));
+    b.classList.toggle('dim', !!id && n !== id && !outs.has(n) && !ins.has(n));
+  });
+  document.getElementById('panel').innerHTML = panelHtml(id);
+  document.getElementById('clr').hidden = !id;
+  drawEdges(id);
+}
+
+let ro = null;
+function wire(v, arg) {
+  if (ro) { ro.disconnect(); ro = null; }
+  if (v === 'map') {
+    let cur = IDS.includes(arg) ? arg : null;
+    const set = id => { cur = id; history.replaceState(null, '', id ? `#map/${id}` : '#map'); selectNode(id); };
+    document.querySelectorAll('#lmap button.node').forEach(b => b.addEventListener('click', () => set(cur === b.dataset.id ? null : b.dataset.id)));
+    document.getElementById('clr').addEventListener('click', () => set(null));
+    document.getElementById('minS').addEventListener('change', () => selectNode(cur));
+    selectNode(cur);
+    ro = new ResizeObserver(() => drawEdges(cur)); ro.observe(document.getElementById('lmap'));
+    if (document.fonts) document.fonts.ready.then(() => drawEdges(cur));
+  }
+  if (v === 'sector') {
+    const q = document.getElementById('quiz'), c = D.content[arg];
+    if (q) q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const ok = +b.dataset.k === c.quiz[2];
+      q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+      b.classList.add(ok ? 'right' : 'wrong');
+      document.getElementById('qfb').textContent = ok ? 'Correct.' : `Not quite. The answer is: ${c.quiz[1][c.quiz[2]]}.`;
+    }));
+  }
+  if (v === 'documents') {
+    const inp = document.getElementById('dq');
+    const draw = () => {
+      const t = inp.value.trim().toLowerCase(), r = DOCLIST.filter(d => !t || d.name.toLowerCase().includes(t));
+      document.getElementById('dcount').textContent = `${r.length} document${r.length === 1 ? '' : 's'}`;
+      document.getElementById('dlist').innerHTML = r.map(d => `<a href="#doc/${d.slug}">${esc(d.name)} <span class="n">${[...d.sectors].join(' ')}${d.links.length ? ` · ${d.links.length} link${d.links.length === 1 ? '' : 's'}` : ''}</span></a>`).join('') || '<p class="note">No document matches.</p>';
+    };
+    inp.addEventListener('input', draw); draw();
+  }
+  if (v === 'library') {
+    let t = 'All';
+    const draw = () => {
+      const st = document.getElementById('lstage').value, g = document.getElementById('lgxp').value;
+      const r = D.library.filter(x => (t === 'All' || x[0] === t) && (!st || x[3].includes(st)) && (!g || x[4] === g));
+      document.getElementById('lcount').textContent = `${r.length} item${r.length === 1 ? '' : 's'}`;
+      document.getElementById('llist').innerHTML = r.map(libItem).join('') || '<p class="note">Nothing matches these filters.</p>';
+    };
+    document.querySelectorAll('#lf button').forEach(b => b.addEventListener('click', () => { t = b.dataset.t; document.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b)); draw(); }));
+    document.getElementById('lstage').addEventListener('change', draw); document.getElementById('lgxp').addEventListener('change', draw); draw();
+  }
+  if (v === 'learn') {
+    document.querySelectorAll('.mods input').forEach(i => i.addEventListener('change', () => { const d = store.get('elixus-done', {}); d[i.dataset.key] = i.checked; store.set('elixus-done', d); render(); }));
+  }
+  if (v === 'practice') {
+    const sel = document.getElementById('isel');
+    const draw = () => {
+      const cur = sel.value, first = L.filter(l => l.a === cur && l.s >= 2).sort((x, y) => y.s - x.s), fs = new Set(first.map(l => l.b));
+      const seen = new Set(), sec = [];
+      first.forEach(f => L.filter(l => l.a === f.b && l.s === 3 && l.b !== cur && !fs.has(l.b)).forEach(l => { if (!seen.has(l.b)) { seen.add(l.b); sec.push({ via: f.b, ...l }); } }));
+      const docs = [...new Set(first.concat(sec).map(l => l.d))];
+      document.getElementById('iout').innerHTML = `<div class="grid g2"><div><h3>Act first (${first.length})</h3>${first.map(l => `<div class="link"><span class="str s${l.s}">${l.s}</span><div><a href="#sector/${l.b}">${esc(N[l.b])}</a><div class="doc">${esc(l.e)}</div></div></div>`).join('') || '<p class="note">No strong direct links.</p>'}</div>
+        <div><h3>Then check (${sec.length})</h3>${sec.map(l => `<div class="link"><span class="str s3">3</span><div><a href="#sector/${l.b}">${esc(N[l.b])}</a><div class="doc">via ${esc(N[l.via])}: ${esc(l.e)}</div></div></div>`).join('') || '<p class="note">Nothing beyond the first step.</p>'}</div></div>
+        <p class="eyebrow" style="margin-top:14px">Documents to update</p><div class="doc">${docs.map(carried).join(' · ')}</div>`;
+    };
+    sel.addEventListener('change', draw); draw();
+  }
+}
+
+/* ---------- router ---------- */
+function route() {
+  let h = decodeURIComponent((location.hash || '#home').slice(1));
+  if (h.startsWith('stage-')) h = 'sector/' + h.slice(6); // prototype links
+  if (h === 'design-notes') h = 'about';
+  const [v, ...rest] = h.split('/');
+  return [v, rest.join('/')];
+}
+const TITLES = { home: '', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
+function render() {
+  let [v, arg] = route();
+  if (!views[v]) v = 'notfound';
+  app.classList.toggle('wide', v === 'map');
+  app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v;
+  document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  const t = v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
+  document.title = t ? `${t} · Elixus` : 'Elixus';
+  wire(v, arg);
+}
+let lastView = null;
+window.addEventListener('hashchange', () => {
+  document.getElementById('qr').hidden = true;
+  const v = route()[0];
+  render();
+  if (!(v === 'map' && lastView === 'map')) window.scrollTo(0, 0);
+  lastView = v;
+});
+lastView = route()[0];
+render();
+
+/* ---------- search box ---------- */
+const q = document.getElementById('q'), qr = document.getElementById('qr');
+let active = -1;
+function drop() {
+  const t = q.value.trim(); active = -1;
+  if (t.length < 2) { qr.hidden = true; return; }
+  const r = search(t);
+  qr.innerHTML = r.slice(0, 8).map(e => `<a ${hitAttrs(e)}><span class="eyebrow">${esc(e.k)}</span><span>${mark(e.t, t)}</span>${e.sub ? `<span class="sub">${esc(e.sub)}</span>` : ''}</a>`).join('') + `<a href="#search/${encodeURIComponent(t)}"><strong>${r.length ? `See all ${r.length} results` : 'No match. Search anyway'}</strong></a>`;
+  qr.hidden = false;
+}
+q.addEventListener('input', drop);
+q.addEventListener('focus', drop);
+q.addEventListener('keydown', e => {
+  const items = [...qr.querySelectorAll('a')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (qr.hidden || !items.length) return;
+    e.preventDefault();
+    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach((a, i) => a.classList.toggle('sel', i === active));
+  } else if (e.key === 'Escape') { qr.hidden = true; }
+});
+document.getElementById('sform').addEventListener('submit', e => {
+  e.preventDefault();
+  const items = [...qr.querySelectorAll('a')], t = q.value.trim();
+  if (active >= 0 && items[active]) { items[active].click(); }
+  else if (t) location.hash = `#search/${encodeURIComponent(t)}`;
+  qr.hidden = true; q.blur();
+});
+qr.addEventListener('click', () => { qr.hidden = true; q.value = ''; });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) qr.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+})();

@@ -1,0 +1,1308 @@
+/* Elixus content. Edit here; the site reads everything from this file. */
+window.ELIXUS = {
+ "stages": [
+  [
+   "RD",
+   "Discovery & R&D",
+   "Target, molecule, target product profile (TPP)"
+  ],
+  [
+   "AI",
+   "In silico discovery: docking & AI",
+   "Virtual screening, co-folding, AI-designed molecules"
+  ],
+  [
+   "PC",
+   "Preclinical (GLP)",
+   "Pharmacology, toxicology, PK in animals"
+  ],
+  [
+   "CL",
+   "Clinical development (GCP)",
+   "Phase I to III trials"
+  ],
+  [
+   "CMC",
+   "CMC & manufacturing (GMP)",
+   "Formulation, process, quality, stability"
+  ],
+  [
+   "RA",
+   "Regulatory affairs",
+   "Strategy, dossier (CTD), approval, variations"
+  ],
+  [
+   "PV",
+   "Pharmacovigilance (GVP)",
+   "Safety monitoring, signals, RMP, PSUR"
+  ],
+  [
+   "SC",
+   "Supply chain & distribution (GDP)",
+   "Storage, transport, wholesalers, pharmacies"
+  ],
+  [
+   "MA",
+   "Market access, pricing & HTA",
+   "Value dossier, price, reimbursement"
+  ],
+  [
+   "MED",
+   "Medical affairs",
+   "Medical information, publications, KOLs"
+  ],
+  [
+   "MK",
+   "Marketing",
+   "Positioning, promotion, patient programs"
+  ],
+  [
+   "SL",
+   "Sales",
+   "Field force, orders, forecasts"
+  ]
+ ],
+ "links": [
+  [
+   "RD",
+   "PC",
+   3,
+   "Candidate properties decide which toxicology and pharmacology studies are needed",
+   "Candidate profile, TPP"
+  ],
+  [
+   "RD",
+   "CL",
+   3,
+   "Mechanism and intended population shape trial design, doses and endpoints",
+   "TPP"
+  ],
+  [
+   "RD",
+   "CMC",
+   3,
+   "Solubility, stability and polymorph of the molecule drive formulation and process",
+   "Preformulation report"
+  ],
+  [
+   "RD",
+   "RA",
+   2,
+   "Novelty decides the route (new active substance, biosimilar, generic) and data exclusivity",
+   "Regulatory strategy"
+  ],
+  [
+   "RD",
+   "MA",
+   2,
+   "Differentiation versus standard of care becomes the value story",
+   "TPP"
+  ],
+  [
+   "RD",
+   "MK",
+   1,
+   "Brand positioning starts from the target product profile",
+   "TPP"
+  ],
+  [
+   "PC",
+   "CL",
+   3,
+   "NOAEL sets the first-in-human dose and what safety to monitor",
+   "Investigator's Brochure"
+  ],
+  [
+   "PC",
+   "RA",
+   3,
+   "Nonclinical gaps delay the clinical trial application and the marketing application",
+   "CTD Module 4, 2.4, 2.6"
+  ],
+  [
+   "PC",
+   "PV",
+   2,
+   "Animal findings become important potential risks",
+   "Risk Management Plan"
+  ],
+  [
+   "PC",
+   "CMC",
+   1,
+   "Toxicology qualifies impurity limits in specifications",
+   "Impurity qualification"
+  ],
+  [
+   "CL",
+   "RA",
+   3,
+   "Trial results become the efficacy and safety evidence and the label claims",
+   "CSR, CTD Module 5, 2.5, 2.7"
+  ],
+  [
+   "CL",
+   "PV",
+   3,
+   "Trial safety database defines the known safety profile and missing information",
+   "DSUR, RMP"
+  ],
+  [
+   "CL",
+   "MA",
+   3,
+   "Choice of comparator and endpoints decides whether HTA bodies see added value",
+   "HTA / value dossier"
+  ],
+  [
+   "CL",
+   "MED",
+   3,
+   "Data feed publications, congress presentations and HCP education",
+   "Publications"
+  ],
+  [
+   "CL",
+   "MK",
+   3,
+   "Approved indications and claims set the limits of promotion",
+   "SmPC"
+  ],
+  [
+   "CL",
+   "SL",
+   2,
+   "Breadth of indication defines target prescribers and volume",
+   "SmPC"
+  ],
+  [
+   "CL",
+   "CMC",
+   2,
+   "Trial demand and chosen strengths drive clinical supply manufacturing",
+   "IMPD, supply plan"
+  ],
+  [
+   "CMC",
+   "CL",
+   3,
+   "Late or failed clinical batches delay trials; formulation changes need bridging",
+   "IMPD"
+  ],
+  [
+   "CMC",
+   "RA",
+   3,
+   "Quality data and GMP status of sites are a condition for approval",
+   "CTD Module 3, 2.3, GMP certificate"
+  ],
+  [
+   "CMC",
+   "SC",
+   3,
+   "Shelf life and storage conditions (e.g. cold chain) define distribution",
+   "Stability report"
+  ],
+  [
+   "CMC",
+   "MA",
+   2,
+   "Cost of goods limits the lowest acceptable price",
+   "COGS analysis"
+  ],
+  [
+   "CMC",
+   "SL",
+   3,
+   "Shortages and recalls stop sales",
+   "Recall / deviation reports"
+  ],
+  [
+   "CMC",
+   "PV",
+   2,
+   "Quality defects appear as product complaints and batch-related adverse reactions",
+   "Complaint records"
+  ],
+  [
+   "RA",
+   "CL",
+   3,
+   "Scientific advice and trial authorisation decide what design is accepted",
+   "Scientific advice minutes, CTA"
+  ],
+  [
+   "RA",
+   "CMC",
+   2,
+   "Approved specifications and sites lock the process; any change needs a variation",
+   "Variation dossier"
+  ],
+  [
+   "RA",
+   "MA",
+   3,
+   "Approval date and final label start the pricing and reimbursement clock",
+   "Marketing authorisation, SmPC"
+  ],
+  [
+   "RA",
+   "MK",
+   3,
+   "The approved SmPC is the legal boundary for every promotional claim",
+   "SmPC, promo review"
+  ],
+  [
+   "RA",
+   "SL",
+   3,
+   "No registration in a country means no legal sales there",
+   "Registration certificate"
+  ],
+  [
+   "RA",
+   "PV",
+   2,
+   "Approval conditions set PSUR schedule, RMP commitments and additional studies",
+   "MA conditions, RMP"
+  ],
+  [
+   "RA",
+   "SC",
+   2,
+   "Country-specific packaging, labelling and serialisation",
+   "Labelling, artwork"
+  ],
+  [
+   "PV",
+   "RA",
+   3,
+   "New signals lead to label variations, restrictions or suspension",
+   "PSUR/PBRER, signal report"
+  ],
+  [
+   "PV",
+   "MK",
+   2,
+   "New warnings force updates to all materials",
+   "DHPC, updated SmPC"
+  ],
+  [
+   "PV",
+   "SL",
+   3,
+   "Safety restrictions or withdrawal cut sales",
+   "DHPC"
+  ],
+  [
+   "PV",
+   "MED",
+   2,
+   "Safety communications to healthcare professionals",
+   "DHPC, medical information"
+  ],
+  [
+   "PV",
+   "RD",
+   2,
+   "Class safety learnings guide the choice of the next molecules",
+   "Signal evaluation"
+  ],
+  [
+   "PV",
+   "CL",
+   2,
+   "Regulators may require post-authorisation safety studies",
+   "RMP, PASS protocol"
+  ],
+  [
+   "PV",
+   "MA",
+   1,
+   "Safety profile is weighed in HTA reassessment",
+   "PSUR, RWE"
+  ],
+  [
+   "SC",
+   "SL",
+   3,
+   "Stock-outs and delivery delays lose patients and contracts",
+   "Inventory reports"
+  ],
+  [
+   "SC",
+   "PV",
+   1,
+   "Temperature excursions and falsified medicines cause complaints and harm",
+   "Deviation reports"
+  ],
+  [
+   "SC",
+   "MA",
+   1,
+   "Distribution margins are part of the final price",
+   "Price structure"
+  ],
+  [
+   "MA",
+   "CL",
+   2,
+   "HTA needs (comparator, quality-of-life endpoints) feed back into trial design",
+   "Early HTA advice"
+  ],
+  [
+   "MA",
+   "MK",
+   2,
+   "Reimbursed population and price define the campaign",
+   "Reimbursement decision"
+  ],
+  [
+   "MA",
+   "SL",
+   3,
+   "Listing and reimbursement drive volume",
+   "Reimbursement list"
+  ],
+  [
+   "MA",
+   "CMC",
+   1,
+   "Volume expectations decide production capacity",
+   "Forecast"
+  ],
+  [
+   "MED",
+   "CL",
+   2,
+   "Unmet-need insights and investigator-initiated studies",
+   "IIS proposals"
+  ],
+  [
+   "MED",
+   "MK",
+   2,
+   "Scientific narrative and medical review of materials",
+   "Medical review sign-off"
+  ],
+  [
+   "MED",
+   "PV",
+   2,
+   "Medical information requests capture adverse events",
+   "MI log"
+  ],
+  [
+   "MED",
+   "RD",
+   1,
+   "Feedback from clinicians on unmet needs",
+   "Advisory board report"
+  ],
+  [
+   "MK",
+   "SL",
+   3,
+   "Campaigns create demand for the field force",
+   "Brand plan"
+  ],
+  [
+   "MK",
+   "PV",
+   2,
+   "Patient programs and market research collect adverse events that must be reported",
+   "PSP/MR AE reconciliation"
+  ],
+  [
+   "MK",
+   "RA",
+   1,
+   "Promotional materials must comply with the label and local law",
+   "Promo approval"
+  ],
+  [
+   "MK",
+   "RD",
+   1,
+   "Lifecycle ideas: new formulations, new indications",
+   "Lifecycle plan"
+  ],
+  [
+   "SL",
+   "SC",
+   3,
+   "Demand forecast drives production and distribution",
+   "Sales forecast"
+  ],
+  [
+   "SL",
+   "CMC",
+   2,
+   "Forecast becomes production planning",
+   "S&OP plan"
+  ],
+  [
+   "SL",
+   "PV",
+   2,
+   "Representatives who hear of adverse events must forward them quickly",
+   "AE report form"
+  ],
+  [
+   "SL",
+   "MA",
+   1,
+   "Actual volume triggers price-volume agreements",
+   "Sales data"
+  ],
+  [
+   "SL",
+   "RD",
+   1,
+   "Revenue funds the next R&D cycle",
+   "Budget"
+  ],
+  [
+   "RD",
+   "AI",
+   3,
+   "The chosen target and its structure decide what can be screened",
+   "Target validation report"
+  ],
+  [
+   "AI",
+   "RD",
+   3,
+   "Ranked hits feed lead optimisation and candidate selection",
+   "Virtual screening report"
+  ],
+  [
+   "AI",
+   "PC",
+   3,
+   "Docking predictions must be confirmed in GLP studies; good in silico filtering can reduce animal use (3Rs)",
+   "Hit list with lab confirmation data"
+  ],
+  [
+   "AI",
+   "RA",
+   2,
+   "If AI supports a regulatory claim, its context of use and validation must be documented and explainable",
+   "Model context-of-use and validation record"
+  ],
+  [
+   "AI",
+   "CMC",
+   1,
+   "In silico (Q)SAR predictions qualify mutagenic impurities under ICH M7",
+   "ICH M7 assessment"
+  ],
+  [
+   "RA",
+   "AI",
+   2,
+   "Regulators' AI principles set the evidence a model needs: context of use, data governance, lifecycle management",
+   "FDA–EMA AI principles"
+  ],
+  [
+   "PV",
+   "AI",
+   1,
+   "Class safety signals become off-target checks in the next screening round",
+   "Signal evaluation"
+  ]
+ ],
+ "content": {
+  "RD": {
+   "plain": "Scientists find a disease target and a molecule that can act on it, then decide what the final medicine should look like.",
+   "steps": [
+    "Pick a target linked to a disease",
+    "Screen molecules: virtual screening first (see In silico discovery), then lab assays",
+    "Optimise the lead molecule",
+    "Select one candidate",
+    "Write the target product profile (TPP)"
+   ],
+   "gxp": "None formally (good research practice)",
+   "docs": [
+    "Target product profile",
+    "Candidate selection report",
+    "Patent filing"
+   ],
+   "rules": [
+    "ICH Q8 (development thinking)",
+    "National patent law"
+   ],
+   "quiz": [
+    "Which document describes what the final medicine should look like?",
+    [
+     "Target product profile",
+     "PSUR",
+     "Batch record"
+    ],
+    0
+   ]
+  },
+  "PC": {
+   "plain": "The candidate is tested in the lab and in animals to see how it works, how the body handles it and whether it is safe enough for humans.",
+   "steps": [
+    "Pharmacology studies",
+    "Pharmacokinetics (ADME)",
+    "Toxicology (single and repeat dose)",
+    "Safety pharmacology",
+    "Set the first human dose"
+   ],
+   "gxp": "GLP",
+   "docs": [
+    "Study reports",
+    "Investigator's Brochure (nonclinical part)",
+    "CTD Module 4 and 2.4/2.6"
+   ],
+   "rules": [
+    "OECD Principles of GLP",
+    "ICH M3(R2)",
+    "ICH S series"
+   ],
+   "quiz": [
+    "Which value from animal studies helps set the first dose in humans?",
+    [
+     "NOAEL",
+     "ICER",
+     "Shelf life"
+    ],
+    0
+   ]
+  },
+  "CL": {
+   "plain": "The medicine is tested in people in three phases, from small safety studies to large trials that prove it works.",
+   "steps": [
+    "Write protocol and get ethics + regulator approval",
+    "Phase I: safety in healthy volunteers",
+    "Phase II: dose and early efficacy",
+    "Phase III: confirm efficacy and safety",
+    "Write the clinical study report (CSR)"
+   ],
+   "gxp": "GCP",
+   "docs": [
+    "Protocol",
+    "Investigator's Brochure",
+    "Informed consent form",
+    "CSR",
+    "CTD Module 5 and 2.5/2.7"
+   ],
+   "rules": [
+    "ICH E6(R3) GCP",
+    "ICH E8(R1)",
+    "ICH E9",
+    "ICH E3 (CSR structure)"
+   ],
+   "quiz": [
+    "Which guideline sets the structure of a clinical study report?",
+    [
+     "ICH E3",
+     "ICH Q7",
+     "OECD GLP"
+    ],
+    0
+   ]
+  },
+  "CMC": {
+   "plain": "Chemists and engineers turn the molecule into a stable, consistent product that can be made at scale with the same quality every time.",
+   "steps": [
+    "Formulation development",
+    "Process scale-up and validation",
+    "Set specifications",
+    "Stability studies",
+    "GMP manufacturing and batch release"
+   ],
+   "gxp": "GMP",
+   "docs": [
+    "CTD Module 3 and 2.3",
+    "IMPD (for trials)",
+    "Batch record",
+    "Stability report",
+    "GMP certificate"
+   ],
+   "rules": [
+    "ICH Q1A (stability)",
+    "ICH Q7 (API GMP)",
+    "ICH Q8 to Q12",
+    "WHO GMP"
+   ],
+   "quiz": [
+    "What decides the storage conditions printed on the pack?",
+    [
+     "Stability data",
+     "Sales forecast",
+     "HTA dossier"
+    ],
+    0
+   ]
+  },
+  "RA": {
+   "plain": "Regulatory affairs plans the route to approval, assembles the dossier, talks to agencies and keeps the licence up to date for its whole life.",
+   "steps": [
+    "Regulatory strategy and scientific advice",
+    "Compile the CTD dossier",
+    "Submit and answer agency questions",
+    "Approval and final label (SmPC)",
+    "Variations and renewals after approval"
+   ],
+   "gxp": "Links all GxPs",
+   "docs": [
+    "CTD (Modules 1 to 5)",
+    "SmPC and patient leaflet",
+    "Variation applications",
+    "Responses to questions"
+   ],
+   "rules": [
+    "ICH M4 (CTD)",
+    "EU and FDA procedures",
+    "Uzbekistan Decree UP-137 and Resolution 738"
+   ],
+   "quiz": [
+    "Which document is the legal boundary for every promotional claim?",
+    [
+     "SmPC",
+     "Protocol",
+     "Batch record"
+    ],
+    0
+   ]
+  },
+  "PV": {
+   "plain": "Pharmacovigilance collects and studies side effects for as long as the medicine is used, and acts when the balance of benefit and risk changes.",
+   "steps": [
+    "Collect adverse event reports (ICSRs)",
+    "Detect and assess signals",
+    "Write periodic reports (PSUR/PBRER)",
+    "Maintain the Risk Management Plan",
+    "Communicate safety updates"
+   ],
+   "gxp": "GVP",
+   "docs": [
+    "ICSR",
+    "PSUR/PBRER",
+    "RMP",
+    "DSUR",
+    "DHPC letter"
+   ],
+   "rules": [
+    "ICH E2A to E2F",
+    "EU GVP modules",
+    "National PV regulations"
+   ],
+   "quiz": [
+    "Which report summarises the benefit-risk balance at fixed intervals after approval?",
+    [
+     "PSUR/PBRER",
+     "CSR",
+     "IMPD"
+    ],
+    0
+   ]
+  },
+  "SC": {
+   "plain": "Wholesalers, transporters and pharmacies store and move the medicine so it reaches patients with its quality intact.",
+   "steps": [
+    "Warehouse storage",
+    "Transport (including cold chain)",
+    "Wholesale distribution",
+    "Pharmacy dispensing",
+    "Recalls and returns"
+   ],
+   "gxp": "GDP (and GPP in pharmacies)",
+   "docs": [
+    "Temperature records",
+    "Distribution SOPs",
+    "Recall procedure",
+    "Serialisation data"
+   ],
+   "rules": [
+    "WHO GDP",
+    "EU GDP guidelines",
+    "National GPP standard"
+   ],
+   "quiz": [
+    "Which practice governs storage and transport of medicines?",
+    [
+     "GDP",
+     "GLP",
+     "GCP"
+    ],
+    0
+   ]
+  },
+  "MA": {
+   "plain": "Market access proves the medicine is worth its price, so payers and health systems agree to buy or reimburse it.",
+   "steps": [
+    "Build the value story",
+    "Health technology assessment (HTA)",
+    "Price negotiation",
+    "Reimbursement listing",
+    "Re-assessment with real-world data"
+   ],
+   "gxp": "None (HTA methods)",
+   "docs": [
+    "HTA / value dossier",
+    "Budget impact model",
+    "Cost-effectiveness model"
+   ],
+   "rules": [
+    "EU HTA Regulation (joint clinical assessment)",
+    "National pricing rules",
+    "WHO pricing guidance"
+   ],
+   "quiz": [
+    "A weak comparator in Phase III most often hurts which decision?",
+    [
+     "Reimbursement (HTA)",
+     "GMP inspection",
+     "Batch release"
+    ],
+    0
+   ]
+  },
+  "MED": {
+   "plain": "Medical affairs is the scientific voice of the company: it answers doctors' questions, publishes data and gathers insight from clinicians.",
+   "steps": [
+    "Medical information service",
+    "Publications and congresses",
+    "Advisory boards with experts",
+    "Investigator-initiated studies",
+    "Medical review of materials"
+   ],
+   "gxp": "Codes of practice",
+   "docs": [
+    "Medical information letter",
+    "Publication plan",
+    "Advisory board report"
+   ],
+   "rules": [
+    "IFPMA / EFPIA codes",
+    "Good Publication Practice (GPP2022)"
+   ],
+   "quiz": [
+    "A doctor reports a side effect to medical information. What must happen?",
+    [
+     "Forward it to PV",
+     "Ignore it",
+     "Send it to sales"
+    ],
+    0
+   ]
+  },
+  "MK": {
+   "plain": "Marketing positions the medicine and explains its approved benefits to doctors and, where allowed, to patients.",
+   "steps": [
+    "Brand strategy and positioning",
+    "Create promotional materials",
+    "Medical, legal and regulatory review",
+    "Campaigns and patient programmes",
+    "Measure results"
+   ],
+   "gxp": "Promotion law and codes",
+   "docs": [
+    "Brand plan",
+    "Promotional materials",
+    "Promotional approval record"
+   ],
+   "rules": [
+    "National advertising law",
+    "EU Directive 2001/83 (Title VIII)",
+    "IFPMA / EFPIA codes"
+   ],
+   "quiz": [
+    "Can a promotional claim go beyond the approved indication?",
+    [
+     "No, it must follow the SmPC",
+     "Yes, if a study supports it",
+     "Yes, in other countries"
+    ],
+    0
+   ]
+  },
+  "SL": {
+   "plain": "Sales teams and channels bring the medicine to hospitals and pharmacies, and their forecasts drive how much is produced.",
+   "steps": [
+    "Territory and target planning",
+    "Visits to doctors and pharmacies",
+    "Orders and tenders",
+    "Demand forecasting",
+    "Field reporting of adverse events"
+   ],
+   "gxp": "Codes of practice",
+   "docs": [
+    "Sales forecast",
+    "Call reports",
+    "Tender documents"
+   ],
+   "rules": [
+    "Anti-bribery and transparency rules",
+    "Public procurement law"
+   ],
+   "quiz": [
+    "A sales rep hears about a side effect from a doctor. What should they do?",
+    [
+     "Report it to PV quickly",
+     "Wait for the next visit",
+     "Nothing"
+    ],
+    0
+   ]
+  },
+  "AI": {
+   "plain": "Computers now predict how a molecule fits its target before anyone makes it. Docking and AI models screen millions of virtual compounds and pass only the most promising ones to the lab.",
+   "steps": [
+    "Get a target structure (crystal or predicted, e.g. AlphaFold)",
+    "Virtual screening: dock or co-fold a compound library against the target",
+    "Rank hits and filter for drug-likeness",
+    "Confirm the top hits in lab assays",
+    "Record the model's context of use and how it was validated"
+   ],
+   "gxp": "None formally (good AI practice principles)",
+   "docs": [
+    "Virtual screening report",
+    "Model context-of-use and validation record",
+    "Hit list with lab confirmation data"
+   ],
+   "rules": [
+    "FDA–EMA Guiding principles of good AI practice (Jan 2026)",
+    "FDA draft guidance on AI for regulatory decision making (Jan 2025)",
+    "EMA reflection paper on AI in the medicinal product lifecycle (2024)",
+    "ICH M7 ((Q)SAR for mutagenic impurities)"
+   ],
+   "quiz": [
+    "Does a strong docking score prove a drug will work in patients?",
+    [
+     "No: binding is not efficacy",
+     "Yes, if the score is high enough",
+     "Yes, if the structure came from AlphaFold"
+    ],
+    0
+   ],
+   "facts": [
+    [
+     "What docking does",
+     "Predicts how a small molecule sits in a protein's binding pocket and scores how tightly it binds. Classical tools: DOCK, AutoDock, Glide."
+    ],
+    [
+     "What changed",
+     "AlphaFold predicts protein structures, and co-folding models (AlphaFold 3, Boltz-2, Protenix) predict protein and ligand together. In a Dec 2025 benchmark AlphaFold 3 ranked actives better than Glide SP (mean AUROC 0.913 vs 0.745, 79 targets)."
+    ],
+    [
+     "Strengths",
+     "Faster route to a candidate, better hit ranking, no crystal structure needed, cheap in silico experiments that support the 3Rs. AI-discovered molecules pass Phase I at 80–90% (BCG 2024)."
+    ],
+    [
+     "Limits",
+     "No AI-discovered drug has full marketing approval yet. Phase II failure rates are similar to other drugs. Accuracy drops for new chemistry and targets, and outputs are hard to explain."
+    ],
+    [
+     "Regulatory view",
+     "FDA and EMA accept AI if its output is credible for a stated context of use and the evidence is documented. The drug itself is still judged on its own data."
+    ]
+   ],
+   "case": [
+    "Rentosertib (Insilico Medicine)",
+    "An AI-found target and AI-designed molecule for idiopathic pulmonary fibrosis. Phase IIa results were published in Nature Medicine in 2025, and Phase III started in September 2026. It is not yet approved.",
+    "https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx"
+   ]
+  }
+ },
+ "library": [
+  [
+   "Guideline",
+   "ICH E6(R3) Good Clinical Practice",
+   "ICH",
+   [
+    "CL"
+   ],
+   "GCP",
+   "https://www.ich.org"
+  ],
+  [
+   "Guideline",
+   "ICH M4 Common Technical Document",
+   "ICH",
+   [
+    "RA"
+   ],
+   "",
+   "https://www.ich.org"
+  ],
+  [
+   "Guideline",
+   "ICH E2E Pharmacovigilance Planning",
+   "ICH",
+   [
+    "PV"
+   ],
+   "GVP",
+   "https://www.ich.org"
+  ],
+  [
+   "Guideline",
+   "ICH Q9 Quality Risk Management",
+   "ICH",
+   [
+    "CMC"
+   ],
+   "GMP",
+   "https://www.ich.org"
+  ],
+  [
+   "Guideline",
+   "ICH Q1A(R2) Stability Testing",
+   "ICH",
+   [
+    "CMC",
+    "SC"
+   ],
+   "GMP",
+   "https://www.ich.org"
+  ],
+  [
+   "Guideline",
+   "ICH M3(R2) Nonclinical Safety Studies",
+   "ICH",
+   [
+    "PC"
+   ],
+   "GLP",
+   "https://www.ich.org"
+  ],
+  [
+   "Standard",
+   "OECD Principles of Good Laboratory Practice",
+   "OECD",
+   [
+    "PC"
+   ],
+   "GLP",
+   "https://www.oecd.org"
+  ],
+  [
+   "Standard",
+   "WHO Good Manufacturing Practices",
+   "WHO",
+   [
+    "CMC"
+   ],
+   "GMP",
+   "https://www.who.int"
+  ],
+  [
+   "Standard",
+   "WHO Good Distribution Practices",
+   "WHO",
+   [
+    "SC"
+   ],
+   "GDP",
+   "https://www.who.int"
+  ],
+  [
+   "Guideline",
+   "EU Good Pharmacovigilance Practices (GVP)",
+   "EMA",
+   [
+    "PV"
+   ],
+   "GVP",
+   "https://www.ema.europa.eu"
+  ],
+  [
+   "Regulation",
+   "Decree UP-137 (2025), reliance registration",
+   "Uzbekistan",
+   [
+    "RA"
+   ],
+   "",
+   "https://lex.uz"
+  ],
+  [
+   "Regulation",
+   "EU HTA Regulation 2021/2282",
+   "European Union",
+   [
+    "MA"
+   ],
+   "",
+   "https://eur-lex.europa.eu"
+  ],
+  [
+   "Database",
+   "ClinicalTrials.gov",
+   "US NLM",
+   [
+    "CL"
+   ],
+   "GCP",
+   "https://clinicaltrials.gov"
+  ],
+  [
+   "Database",
+   "EMA medicines and EPARs",
+   "EMA",
+   [
+    "RA",
+    "PV"
+   ],
+   "",
+   "https://www.ema.europa.eu"
+  ],
+  [
+   "Database",
+   "EudraVigilance public reports",
+   "EMA",
+   [
+    "PV"
+   ],
+   "GVP",
+   "https://www.adrreports.eu"
+  ],
+  [
+   "Database",
+   "Open Targets Platform",
+   "Open Targets",
+   [
+    "RD"
+   ],
+   "",
+   "https://platform.opentargets.org"
+  ],
+  [
+   "Book",
+   "Rang & Dale's Pharmacology",
+   "Ritter et al.",
+   [
+    "RD",
+    "PC"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Book",
+   "Fundamentals of Clinical Trials",
+   "Friedman, Furberg, DeMets et al.",
+   [
+    "CL"
+   ],
+   "GCP",
+   ""
+  ],
+  [
+   "Book",
+   "Aulton's Pharmaceutics",
+   "Aulton, Taylor",
+   [
+    "CMC"
+   ],
+   "GMP",
+   ""
+  ],
+  [
+   "Book",
+   "Stephens' Detection and Evaluation of Adverse Drug Reactions",
+   "Talbot, Aronson",
+   [
+    "PV"
+   ],
+   "GVP",
+   ""
+  ],
+  [
+   "Book",
+   "Good Pharmaceutical Manufacturing Practice",
+   "John Sharp",
+   [
+    "CMC"
+   ],
+   "GMP",
+   ""
+  ],
+  [
+   "Article",
+   "Estimation of clinical trial success rates and related parameters",
+   "Wong, Siah, Lo. Biostatistics, 2019",
+   [
+    "CL",
+    "RD"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Article",
+   "Innovation in the pharmaceutical industry: new estimates of R&D costs",
+   "DiMasi, Grabowski, Hansen. J Health Econ, 2016",
+   [
+    "RD",
+    "MA"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Template",
+   "CSR outline following ICH E3",
+   "Elixus",
+   [
+    "CL",
+    "RA"
+   ],
+   "GCP",
+   ""
+  ],
+  [
+   "Template",
+   "PSUR section checklist",
+   "Elixus",
+   [
+    "PV"
+   ],
+   "GVP",
+   ""
+  ],
+  [
+   "Template",
+   "Change impact assessment form",
+   "Elixus",
+   [
+    "CMC",
+    "RA",
+    "SC"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Guideline",
+   "Guiding principles of good AI practice in drug development (FDA–EMA, Jan 2026)",
+   "EMA and FDA",
+   [
+    "AI",
+    "RA"
+   ],
+   "",
+   "https://www.ema.europa.eu/en/documents/other/guiding-principles-good-ai-practice-drug-development_en.pdf"
+  ],
+  [
+   "Guideline",
+   "Considerations for the use of AI to support regulatory decision making (draft, Jan 2025)",
+   "FDA",
+   [
+    "AI",
+    "RA"
+   ],
+   "",
+   "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological"
+  ],
+  [
+   "Database",
+   "EMA artificial intelligence hub",
+   "EMA",
+   [
+    "AI",
+    "RA"
+   ],
+   "",
+   "https://ema.europa.eu/en/about-us/how-we-work/data-regulation-big-data-other-sources/artificial-intelligence"
+  ],
+  [
+   "Article",
+   "Molecular docking (book chapter)",
+   "drugdesign.org",
+   [
+    "AI",
+    "RD"
+   ],
+   "",
+   "https://www.drugdesign.org/chapters/molecular-docking/"
+  ],
+  [
+   "Article",
+   "Unlocking the application potential of AlphaFold3-like approaches in virtual screening",
+   "Zhang et al. Chemical Science, 2025",
+   [
+    "AI"
+   ],
+   "",
+   "https://pubs.rsc.org/en/content/articlehtml/2026/sc/d5sc06481c"
+  ],
+  [
+   "Analysis",
+   "Molecular docking and AI in pharma: SWOT analysis",
+   "Elixus, Dec 2026",
+   [
+    "AI",
+    "RD",
+    "RA"
+   ],
+   "",
+   ""
+  ]
+ ],
+ "paths": [
+  [
+   "Foundations",
+   "Everyone, start here",
+   [
+    "What a medicine's life cycle looks like",
+    "The 12 sectors and how they link",
+    "What GxP means (GLP, GCP, GMP, GDP, GVP)",
+    "How to read a guideline",
+    "The CTD in one hour"
+   ]
+  ],
+  [
+   "Regulatory writer",
+   "For RA and medical writing jobs",
+   [
+    "CTD structure, Modules 1 to 5",
+    "Writing a clinical overview (2.5)",
+    "SmPC and patient leaflet",
+    "Variations and lifecycle",
+    "Uzbekistan registration routes"
+   ]
+  ],
+  [
+   "Drug safety (PV)",
+   "For pharmacovigilance roles",
+   [
+    "Adverse event basics and ICSRs",
+    "Signal detection",
+    "PSUR/PBRER writing",
+    "Risk Management Plans",
+    "Safety communication (DHPC)"
+   ]
+  ],
+  [
+   "Quality and supply",
+   "GLP, GMP, GDP in practice",
+   [
+    "GLP study basics",
+    "GMP essentials and deviations",
+    "Stability and shelf life",
+    "GDP and cold chain",
+    "Recalls: from defect to pharmacy"
+   ]
+  ]
+ ],
+ "phases": {
+  "RD": "dis",
+  "AI": "dis",
+  "PC": "dis",
+  "CL": "dev",
+  "CMC": "dev",
+  "RA": "app",
+  "PV": "app",
+  "SC": "del",
+  "MA": "del",
+  "MED": "del",
+  "MK": "del",
+  "SL": "del"
+ }
+};
