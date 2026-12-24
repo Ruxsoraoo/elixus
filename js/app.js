@@ -54,11 +54,18 @@ const neighbours = id => new Set(L.filter(l => l.a === id || l.b === id).map(l =
 /* ---------- views ---------- */
 const views = {};
 
+const pillars = () => `<section class="grid g3 pillars">
+    <div class="card pil" style="--c:#2f6f9f"><span class="eyebrow">Science</span><h3 style="margin-top:4px">What is known, and how</h3><p>The history of each section with how every problem was found, cited to peer-reviewed articles and official investigations. New methods such as docking and AI.</p><p><a href="#history">History</a> · <a href="#sector/AI">Docking &amp; AI</a> · <a href="#library">Library</a></p></div>
+    <div class="card pil" style="--c:#7a4fa0"><span class="eyebrow">Regulation</span><h3 style="margin-top:4px">What the rules require</h3><p>The GxP rules, guidelines and documents of every process, linked to the issuing body, and which document carries each link between processes.</p><p><a href="#documents">Documents</a> · <a href="#map">Lifecycle map</a></p></div>
+    <div class="card pil" style="--c:#b5651d"><span class="eyebrow">Practice</span><h3 style="margin-top:4px">What happens at work</h3><p>Real problems from regulatory, distribution and pharmacy work, traced across the lifecycle, with fixes and tools you can use today.</p><p><a href="#problems">Problems</a> · <a href="#practice">Impact checker</a> · <a href="#practice/fefo">FEFO check</a></p></div>
+  </section>`;
+
 views.home = () => `
-  <section><span class="eyebrow">Pharmaceutical knowledge platform · version 1</span>
-    <h1 style="margin-top:6px">Every sector of the pharmaceutical industry, connected</h1>
-    <p class="lead">Follow a medicine from research to the pharmacy shelf. Open any process to see its steps, the documents it produces, and which other processes it depends on and affects.</p>
-    <p style="margin-top:16px"><a class="btn primary" href="#map">Open the lifecycle map</a></p></section>
+  <section><span class="eyebrow">Pharmaceutical knowledge platform</span>
+    <h1 style="margin-top:6px">Where science, regulation and practice meet</h1>
+    <p class="lead">Elixus connects what research has proven, what the rules require, and what really happens at work, for every stage of a medicine's life, from the laboratory to disposal after expiry.</p>
+    <p style="margin-top:16px"><a class="btn primary" href="#sections">Explore the sections</a> <a class="btn" href="#map">Open the lifecycle map</a></p></section>
+  ${pillars()}
   <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in ${SECS.length} sections. Tap one to open it.</p>${chain()}</section>
   <section><h2 style="margin-bottom:12px">Sections</h2><div class="grid g4">${SECS.map((x, k) => `<a class="card sec" href="#section/${x[0]}" style="--c:${x[2]}"><span class="eyebrow">${k + 1}</span><h3 style="margin-top:2px">${esc(x[1])}</h3><p>${esc(x[3])}</p></a>`).join('')}</div></section>
   <section class="grid g3">
@@ -185,7 +192,12 @@ views.about = () => {
     ['Connects all sectors', `${S.length} processes, ${L.length} rated links, each with the document that carries it. The lifecycle map shows both directions at a click.`],
     ['Easy to find things', `Global search across processes, steps, ${DOCLIST.length} documents, rules, links and the library.`],
     ['All documentation in one place', 'One library filtered by process and GxP. Official texts link to the issuing body; copyrighted books and articles are cited, not copied.']];
-  return `<section><h1>About Elixus</h1><p class="lead">Elixus (elixir + nexus) is a pharmaceutical knowledge platform built on one idea: every process in a medicine's life is connected, and documents are the wiring.</p></section>
+  return `<section><h1>About Elixus</h1><p class="lead">Elixus (elixir + nexus) is a pharmaceutical knowledge platform whose main goal is to connect science, regulation and practice. Each rule exists because of a problem that science found; each problem at work can be traced to a rule and a process; and every process in a medicine's life is linked to others through its documents.</p></section>
+  <section class="card"><h2>Why connect the three</h2><ul style="margin:10px 0 0;padding-left:18px">
+    <li><strong>Science → regulation.</strong> Most rules were written after a disaster was investigated: the sulfanilamide deaths led to the 1938 US law, thalidomide to proof of efficacy, TGN1412 to new first-in-human rules. Elixus shows the evidence behind each rule.</li>
+    <li><strong>Regulation → practice.</strong> Rules reach people as documents. Elixus shows which document each process produces and which link it carries, so a change in one place is not missed in another.</li>
+    <li><strong>Practice → science and regulation.</strong> Problems seen at work, such as unreported changes after registration or expired medicines in household waste, are the evidence that rules and research must answer next.</li></ul></section>
+  ${pillars()}
   <section class="card"><h2>What version 1 contains</h2><ul style="margin:10px 0 0;padding-left:18px">
     <li>The full lifecycle map: ${S.length} processes in ${SECS.length} sections, with clickable nodes and the connection matrix.</li>
     <li>A page for every process: steps, rules, documents, dependencies both ways, library items and a quiz.</li>
