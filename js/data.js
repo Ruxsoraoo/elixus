@@ -60,6 +60,11 @@ window.ELIXUS = {
    "SL",
    "Sales",
    "Field force, orders, forecasts"
+  ],
+  [
+   "EOL",
+   "End of life: disposal & environment",
+   "Expired stock, household returns, safe destruction, environmental impact"
   ]
  ],
  "links": [
@@ -510,6 +515,55 @@ window.ELIXUS = {
    1,
    "Class safety signals become off-target checks in the next screening round",
    "Signal evaluation"
+  ],
+  [
+   "SC",
+   "EOL",
+   3,
+   "Expired, damaged and returned stock from warehouses and pharmacies must be destroyed safely",
+   "Expiry check log, Destruction certificate"
+  ],
+  [
+   "CMC",
+   "EOL",
+   2,
+   "Rejected batches and production waste need licensed destruction",
+   "Destruction certificate, Waste transfer record"
+  ],
+  [
+   "SL",
+   "EOL",
+   2,
+   "Ordering more than real demand leaves stock to expire",
+   "Sales forecast"
+  ],
+  [
+   "RA",
+   "EOL",
+   2,
+   "The label and leaflet tell patients how to dispose of the medicine",
+   "SmPC and patient leaflet"
+  ],
+  [
+   "EOL",
+   "RA",
+   2,
+   "Environmental findings feed the environmental risk assessment and disposal warnings on the label",
+   "Environmental risk assessment (ERA)"
+  ],
+  [
+   "EOL",
+   "PV",
+   1,
+   "Medicines dispensed after expiry, or diverted from waste, can harm patients",
+   "Deviation reports"
+  ],
+  [
+   "EOL",
+   "MA",
+   1,
+   "Written-off expired stock adds to the real cost of supply",
+   "Price structure"
   ]
  ],
  "content": {
@@ -907,6 +961,57 @@ window.ELIXUS = {
     "An AI-found target and AI-designed molecule for idiopathic pulmonary fibrosis. Phase IIa results were published in Nature Medicine in 2025, and Phase III started in September 2026. It is not yet approved.",
     "https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx"
    ]
+  },
+  "EOL": {
+   "plain": "Expired, returned and unused medicines must be collected and destroyed safely, so they do not pollute water and soil or reach patients again.",
+   "steps": [
+    "Find expired or damaged stock in pharmacies and warehouses (FEFO checks)",
+    "Quarantine the stock and record it",
+    "Collect unused medicines from households",
+    "Hand over to a licensed waste handler",
+    "Destroy it (usually by high-temperature incineration) and keep the certificate"
+   ],
+   "gxp": "GDP / GPP (waste handling)",
+   "docs": [
+    "Expiry check log",
+    "Destruction certificate",
+    "Waste transfer record",
+    "Environmental risk assessment (ERA)"
+   ],
+   "rules": [
+    "EU Directive 2001/83/EC, Article 127b (collection systems for unused medicines)",
+    "WHO guidelines for safe disposal of unwanted pharmaceuticals",
+    "EMA guideline on environmental risk assessment of medicinal products (revised 2024)",
+    "National waste and GPP rules (to be checked for Uzbekistan)"
+   ],
+   "quiz": [
+    "What is the safest way for a patient to get rid of expired tablets?",
+    [
+     "Return them to a pharmacy collection point",
+     "Throw them in the household bin",
+     "Flush them down the toilet"
+    ],
+    0
+   ],
+   "facts": [
+    [
+     "Why it matters",
+     "Active substances reach rivers and soil through excretion, factory waste and wrong disposal. Some, such as hormones and antibiotics, can harm fish and other animals and add to antimicrobial resistance."
+    ],
+    [
+     "Household waste",
+     "In many countries expired medicines from homes still go into ordinary bins. The EU requires every member state to run a collection system for unused medicines."
+    ],
+    [
+     "Animals in testing",
+     "The 3Rs (replace, reduce, refine) aim to cut animal use. EU Directive 2010/63/EU protects animals used in research, and the US FDA Modernization Act 2.0 (2022) ended the legal requirement for animal tests before human trials."
+    ],
+    [
+     "First expired, first out (FEFO)",
+     "Dispensing the stock that expires soonest first cuts waste at the source. Try the FEFO self-check in Practice."
+    ]
+   ],
+   "factsNote": "General background for review. Check each point against its source before quoting it."
   }
  },
  "library": [
@@ -1243,6 +1348,50 @@ window.ELIXUS = {
    ],
    "",
    ""
+  ],
+  [
+   "Regulation",
+   "Directive 2001/83/EC (Article 127b: collection of unused medicines)",
+   "European Union",
+   [
+    "EOL",
+    "RA"
+   ],
+   "",
+   "https://eur-lex.europa.eu"
+  ],
+  [
+   "Guideline",
+   "Guidelines for safe disposal of unwanted pharmaceuticals",
+   "WHO",
+   [
+    "EOL",
+    "SC"
+   ],
+   "GDP",
+   "https://www.who.int"
+  ],
+  [
+   "Guideline",
+   "Guideline on the environmental risk assessment of medicinal products for human use",
+   "EMA",
+   [
+    "EOL",
+    "RA"
+   ],
+   "",
+   "https://www.ema.europa.eu"
+  ],
+  [
+   "Regulation",
+   "Directive 2010/63/EU on the protection of animals used for scientific purposes",
+   "European Union",
+   [
+    "PC",
+    "EOL"
+   ],
+   "GLP",
+   "https://eur-lex.europa.eu"
   ]
  ],
  "paths": [
@@ -1303,6 +1452,292 @@ window.ELIXUS = {
   "MA": "del",
   "MED": "del",
   "MK": "del",
-  "SL": "del"
- }
+  "SL": "del",
+  "EOL": "end"
+ },
+ "problems": [
+  {
+   "id": "dossier-time",
+   "area": "Regulatory affairs",
+   "title": "Gathering documents takes too long",
+   "story": "The agency's review is fast. Most of the time is lost collecting documents from many departments, sites and suppliers.",
+   "path": [
+    "CMC",
+    "PC",
+    "CL",
+    "RA"
+   ],
+   "fix": [
+    "Start a document checklist on the day the registration route is chosen",
+    "Give every document an owner and a due date",
+    "Ask first for the items that take longest: GMP certificate, stability data, bioequivalence report"
+   ],
+   "docs": [
+    "CTD (Modules 1 to 5)",
+    "GMP certificate",
+    "Stability report"
+   ],
+   "tool": [
+    "Dossier checklist",
+    "Planned for phase 3",
+    ""
+   ]
+  },
+  {
+   "id": "document-names",
+   "area": "Regulatory affairs",
+   "title": "Document names differ",
+   "story": "It takes time to explain to manufacturers what is requested, because local requirements name documents differently from the names manufacturers use.",
+   "path": [
+    "RA",
+    "CMC"
+   ],
+   "fix": [
+    "Write the international (ICH/CTD) name next to the local name in every request",
+    "Point to the exact CTD section, for example 3.2.P.8 for stability",
+    "Use the Elixus document name translator (being built from your list)"
+   ],
+   "docs": [
+    "CTD (Modules 1 to 5)"
+   ],
+   "tool": [
+    "Document name translator",
+    "In progress: send local names to add",
+    "#documents"
+   ]
+  },
+  {
+   "id": "registration-samples",
+   "area": "Regulatory affairs",
+   "title": "Registration samples differ from commercial products",
+   "story": "The samples submitted for registration are not always the same as the products later delivered for sale, so testing or certification of commercial batches fails.",
+   "path": [
+    "CMC",
+    "RA",
+    "SC"
+   ],
+   "fix": [
+    "Registration samples should come from the site and process described in Module 3",
+    "Any difference must be justified or filed as a variation",
+    "Compare the certificates of analysis of the samples and of the commercial batches"
+   ],
+   "docs": [
+    "CTD Module 3 and 2.3",
+    "Batch record"
+   ],
+   "tool": [
+    "Impact checker (start from CMC)",
+    "Live",
+    "#practice"
+   ]
+  },
+  {
+   "id": "unreported-changes",
+   "area": "Regulatory affairs",
+   "title": "Changes after registration are not reported",
+   "story": "After registration the manufacturer changes the technology or the label, but the registration file still describes the old version. Certification then fails.",
+   "path": [
+    "CMC",
+    "RA",
+    "SC",
+    "SL"
+   ],
+   "fix": [
+    "Run every change through change control before it happens",
+    "Check whether it needs a variation (ICH Q12 helps define which changes do)",
+    "Do not ship the changed product until the variation is approved"
+   ],
+   "docs": [
+    "Variation applications",
+    "Variation dossier",
+    "Labelling"
+   ],
+   "tool": [
+    "Impact checker (start from CMC or RA)",
+    "Live",
+    "#practice"
+   ]
+  },
+  {
+   "id": "tender-switch",
+   "area": "Distribution and sales",
+   "title": "Suppliers to government hospitals can be replaced",
+   "story": "In public tenders for government hospitals the seller can change, so hospitals switch products and supply can break during the change.",
+   "path": [
+    "MA",
+    "SL",
+    "SC",
+    "PV"
+   ],
+   "fix": [
+    "Plan stock hand-over when a contract changes",
+    "Check that the new product is interchangeable (same active substance, strength and form)",
+    "Watch for and report adverse events after a switch"
+   ],
+   "docs": [
+    "Tender documents",
+    "Sales forecast"
+   ],
+   "tool": [
+    "Scenario page",
+    "Planned",
+    ""
+   ]
+  },
+  {
+   "id": "exclusive-distributor",
+   "area": "Distribution and sales",
+   "title": "Exclusive distributors",
+   "story": "When one distributor holds exclusive rights to a product, the whole market depends on that single company.",
+   "path": [
+    "SC",
+    "SL",
+    "MA"
+   ],
+   "fix": [
+    "Map single points of failure in the supply chain",
+    "Keep safety stock or qualify a second distributor",
+    "Report risks of shortage early to the regulator"
+   ],
+   "docs": [
+    "Inventory reports",
+    "Distribution SOPs"
+   ],
+   "tool": [
+    "Supply-risk scenario",
+    "Planned",
+    ""
+   ]
+  },
+  {
+   "id": "falsified",
+   "area": "Distribution and sales",
+   "title": "Falsified medicines in some regions",
+   "story": "Falsified medicines circulate in certain regions.",
+   "path": [
+    "SC",
+    "PV",
+    "RA"
+   ],
+   "fix": [
+    "Buy only from licensed wholesalers",
+    "Check the packaging and, where it exists, the digital marking code",
+    "Report suspected falsified products to the national regulator"
+   ],
+   "docs": [
+    "Serialisation data",
+    "Deviation reports"
+   ],
+   "tool": [
+    "Falsified medicines page",
+    "Planned for phase 3",
+    ""
+   ]
+  },
+  {
+   "id": "fefo",
+   "area": "Pharmacy practice",
+   "title": "Expiry dates are not checked",
+   "story": "In a hurry, pharmacists dispense the newest pack without looking at the expiry date. The older stock stays on the shelf and expires.",
+   "path": [
+    "SC",
+    "EOL"
+   ],
+   "fix": [
+    "Arrange stock so the earliest expiry is in front (FEFO)",
+    "Mark packs that expire within 3 months",
+    "Do a monthly expiry check with a signed log"
+   ],
+   "docs": [
+    "Expiry check log"
+   ],
+   "tool": [
+    "FEFO self-check",
+    "Live",
+    "#practice/fefo"
+   ]
+  },
+  {
+   "id": "household-disposal",
+   "area": "Environment and animals",
+   "title": "Expired medicines go into household bins",
+   "story": "In most countries expired medicines from homes end up in ordinary waste bins instead of a safe collection system.",
+   "path": [
+    "SC",
+    "EOL",
+    "RA"
+   ],
+   "fix": [
+    "Pharmacies act as collection points for unused medicines",
+    "The leaflet tells patients how to dispose of the medicine",
+    "Collected waste goes to a licensed handler for destruction"
+   ],
+   "docs": [
+    "Destruction certificate",
+    "SmPC and patient leaflet"
+   ],
+   "tool": [
+    "End of life process page",
+    "Live",
+    "#sector/EOL"
+   ]
+  },
+  {
+   "id": "environment-animals",
+   "area": "Environment and animals",
+   "title": "Harm to the environment and animals",
+   "story": "Medicines harm the environment through pollution, and animals through testing.",
+   "path": [
+    "AI",
+    "PC",
+    "CMC",
+    "EOL",
+    "RA"
+   ],
+   "fix": [
+    "Apply the 3Rs in preclinical work; in silico screening can reduce animal use",
+    "Include an environmental risk assessment in the dossier",
+    "Control factory waste and support safe disposal"
+   ],
+   "docs": [
+    "Environmental risk assessment (ERA)",
+    "Destruction certificate"
+   ],
+   "tool": [
+    "End of life process page",
+    "Live",
+    "#sector/EOL"
+   ]
+  }
+ ],
+ "fefo": [
+  [
+   "Is stock arranged so the pack with the earliest expiry is in front?",
+   "Re-shelve so the earliest expiry is always picked first."
+  ],
+  [
+   "Is new stock placed behind older stock when it arrives?",
+   "Train staff to put deliveries at the back of the shelf."
+  ],
+  [
+   "Do staff check the expiry date on every pack before handing it over?",
+   "Make the expiry check part of the dispensing routine, even when busy."
+  ],
+  [
+   "Is there a monthly expiry check with a signed log?",
+   "Set a fixed day each month and keep a signed expiry check log."
+  ],
+  [
+   "Are packs that expire within 3 months clearly marked?",
+   "Use coloured stickers for packs that expire within 3 months."
+  ],
+  [
+   "Is expired stock moved at once to a locked, labelled quarantine area?",
+   "Create a locked quarantine shelf labelled \"Expired, not for sale\"."
+  ],
+  [
+   "Does your pharmacy software warn about near-expiry stock?",
+   "Turn on near-expiry alerts in your software, if it has them."
+  ]
+ ]
 };

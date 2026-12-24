@@ -166,3 +166,18 @@ main.wide{max-width:1360px}
 .results a:last-child{display:block}
 @media(min-width:1000px) and (max-width:1199px){.maplayout{grid-template-columns:1fr}.panel{position:static;max-height:none}}
 @media(max-width:999px){.panel{position:static;max-height:none}}
+/* phase 2 */
+.lmap{grid-template-columns:repeat(5,minmax(140px,1fr));column-gap:32px;min-width:820px}
+.prob.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.prob .trace{margin-top:12px}
+ul.fix{margin:6px 0 0;padding-left:18px}
+ul.fix li{margin:3px 0}
+.ptool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ptool > span{flex:1 1 100%;font-size:.9rem}
+.fq{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fq:first-child{border-top:0}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{padding:5px 14px}
+.yn button.on[data-a="y"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.yn button.on[data-a="n"]{background:var(--amber-soft);border-color:var(--amber)}
+.prob,#fefo{scroll-margin-top:84px}

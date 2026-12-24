@@ -7,9 +7,14 @@ const N = Object.fromEntries(S.map(s => [s[0], s[1]]));
 const SHORT = id => N[id].replace(/ \(.*\)/, '');
 const L = D.links.map(([a, b, s, e, d]) => ({ a, b, s, e, d }));
 const PH = D.phases;
-const PHASES = [['dis', 'Discover', '#7fb8b0'], ['dev', 'Develop', '#4f9e93'], ['app', 'Approve and monitor', '#2a8276'], ['del', 'Deliver and sell', '#0f5e55']];
+const PHASES = [['dis', 'Discover', '#7fb8b0'], ['dev', 'Develop', '#4f9e93'], ['app', 'Approve and monitor', '#2a8276'], ['del', 'Deliver and sell', '#0f5e55'], ['end', 'End of life', '#3f6f5a']];
 const PHN = Object.fromEntries(PHASES.map(p => [p[0], p[1]]));
-const NEW = new Set(['AI']);
+const NEW = new Set(['EOL']);
+const PROBS = D.problems || [];
+const problemsFor = id => PROBS.filter(p => p.path.includes(id));
+const probChip = p => `<a class="chip" href="#problems/${p.id}">${esc(p.title)}</a>`;
+const trace = ids => `<div class="trace">${ids.map((s, k) => `${k ? '<span class="arrow">→</span>' : ''}<a class="chip" href="#sector/${s}" title="${esc(N[s])}">${esc(SHORT(s))}</a>`).join('')}</div>`;
+const docChip = n => DOCS.has(slug(n)) ? docLink(n) : `<span class="chip">${esc(n)}</span>`;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } } };
@@ -59,7 +64,9 @@ views.home = () => `
     <a class="card" href="#practice"><span class="eyebrow">Apply</span><h3 style="margin-top:4px">Impact checker</h3><p>Pick a process that changes and see who must act next and which documents to update.</p></a>
   </section>
   <section class="grid g2">
-    <a class="card" href="#sector/AI"><span class="eyebrow">New in version 1</span><h3 style="margin-top:4px">In silico discovery: docking &amp; AI</h3><p>How virtual screening and AI models now shape the earliest stage of discovery, what they can and cannot prove, and what regulators expect.</p></a>
+    <a class="card" href="#problems"><span class="eyebrow">New</span><h3 style="margin-top:4px">Problems from practice</h3><p>${PROBS.length} real problems from regulatory, distribution and pharmacy work, each traced across the map with its fix.</p></a>
+    <a class="card" href="#sector/EOL"><span class="eyebrow">New process</span><h3 style="margin-top:4px">End of life: disposal &amp; environment</h3><p>What happens to expired and unused medicines, and how medicines affect the environment and animals.</p></a>
+    <a class="card" href="#sector/AI"><span class="eyebrow">Discover</span><h3 style="margin-top:4px">In silico discovery: docking &amp; AI</h3><p>How virtual screening and AI now shape early discovery, what they can and cannot prove, and what regulators expect.</p></a>
     <div class="card"><span class="eyebrow">Connection of the day</span><h3 style="margin-top:4px">Manufacturing → Sales</h3><p>A shortage or recall at the plant stops sales within days. The link is carried by recall and deviation reports.</p><p><a href="#map/CMC">See it on the map</a></p></div>
   </section>`;
 
@@ -108,12 +115,13 @@ views.sector = id => {
       <p class="eyebrow" style="margin-top:12px">Official rules</p><div>${c.rules.map(r => `<span class="chip code">${esc(r)}</span>`).join('')}</div>
       <p class="eyebrow" style="margin-top:12px">Key documents</p><div>${c.docs.map(docLink).join('')}</div></div>
   </section>
-  ${c.facts ? `<section class="card"><h2>Key facts</h2><div class="facts">${c.facts.map(f => `<div><strong>${esc(f[0])}.</strong> ${esc(f[1])}</div>`).join('')}</div><p class="note" style="margin-top:12px">Figures as of December 2026, from the SWOT analysis listed in the library. Check the original sources before quoting them.</p></section>` : ''}
+  ${c.facts ? `<section class="card"><h2>Key facts</h2><div class="facts">${c.facts.map(f => `<div><strong>${esc(f[0])}.</strong> ${esc(f[1])}</div>`).join('')}</div><p class="note" style="margin-top:12px">${esc(c.factsNote || 'Figures as of December 2026, from the SWOT analysis listed in the library. Check the original sources before quoting them.')}</p></section>` : ''}
   ${c.case ? `<section class="card"><span class="tag-ex">Case study</span><h2 style="margin-top:4px">${esc(c.case[0])}</h2><p>${esc(c.case[1])}</p>${c.case[2] ? `<p><a href="${esc(c.case[2])}" target="_blank" rel="noopener">Source</a></p>` : ''}</section>` : ''}
   <section class="grid g2">
     <div class="card"><h2>This process affects</h2>${out.map(l => linkRow(l, l.b)).join('') || '<p class="note">No outgoing links.</p>'}</div>
     <div class="card"><h2>This process is affected by</h2>${inn.map(l => linkRow(l, l.a)).join('') || '<p class="note">No incoming links.</p>'}</div>
   </section>
+  ${problemsFor(id).length ? `<section class="card"><h2>Problems from practice here</h2><p class="note" style="margin:4px 0 8px">Real problems that pass through this process.</p><div>${problemsFor(id).map(probChip).join('')}</div></section>` : ''}
   <section class="grid g2">
     <div class="card"><h2>From the library</h2>${lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'}</div>
     <div class="card quiz" id="quiz"><h2>Check yourself</h2><p style="color:var(--ink)">${esc(c.quiz[0])}</p>${c.quiz[1].map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}<p class="note" id="qfb" aria-live="polite"></p></div>
@@ -160,8 +168,10 @@ views.practice = () => `<section><h1>Practice</h1><p class="lead">Check the impa
     ${[['A new manufacturing site', ['CMC', 'RA', 'SC', 'SL'], 'The site change needs a Module 3 variation in every country. Until it is approved, stock from the new site cannot be sold.'],
        ['A new safety signal', ['PV', 'RA', 'MK', 'SL'], 'The signal leads to an SmPC update. Promotional materials must be withdrawn and reprinted, and sales teams retrained.'],
        ['A weak Phase III comparator', ['CL', 'MA', 'SL'], 'The HTA body sees no added value, reimbursement is refused, and sales stay low despite approval.'],
+       ['Expired stock piles up', ['SL', 'SC', 'EOL'], 'Over-ordering and dispensing the newest packs first leave older stock to expire. It must be destroyed safely, and the cost lands on the supply chain.'],
        ['AI picks a candidate', ['AI', 'RD', 'PC', 'CL'], 'A docking hit looks strong, but binding is not efficacy. GLP studies and then trials still decide whether it works and is safe.']].map(x => `<div class="card"><span class="tag-ex">Example scenario</span><h3 style="margin-top:4px">${x[0]}</h3><p>${x[2]}</p><div class="trace">${x[1].map((s, k) => `${k ? '<span class="arrow">→</span>' : ''}<a class="chip" href="#sector/${s}">${s}</a>`).join('')}</div></div>`).join('')}
   </div></section>
+  <section class="card" id="fefo"><span class="eyebrow">Pharmacy self-check</span><h2 style="margin-top:4px">FEFO: first expired, first out</h2><p class="note" style="margin:4px 0 12px">Answer for your pharmacy. Your answers stay in this browser.</p><div id="fefoq"></div><div id="fefor" aria-live="polite" style="margin-top:14px"></div></section>
   <section class="card"><h2>Templates</h2>${D.library.filter(x => x[0] === 'Template').map(libItem).join('')}</section>`;
 
 views.about = () => {
@@ -175,7 +185,8 @@ views.about = () => {
   <section class="card"><h2>What version 1 contains</h2><ul style="margin:10px 0 0;padding-left:18px">
     <li>The full lifecycle map: ${S.length} processes in 4 phases, with clickable nodes and the connection matrix.</li>
     <li>A page for every process: steps, rules, documents, dependencies both ways, library items and a quiz.</li>
-    <li>A new process node, <a href="#sector/AI">In silico discovery: docking &amp; AI</a>.</li>
+    <li>New process nodes: <a href="#sector/AI">In silico discovery: docking &amp; AI</a> and <a href="#sector/EOL">End of life: disposal &amp; environment</a>.</li>
+    <li><a href="#problems">Problems from practice</a>: real cases traced across the map, and a FEFO self-check for pharmacies.</li>
     <li>A documents index and search across everything.</li></ul></section>
   <section class="card"><h2>Requirements and how the design meets them</h2><div class="mxwrap" style="margin-top:8px"><table class="req"><tr><th>Requirement</th><th>Design answer</th></tr>${rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join('')}</table></div></section>
   <section class="grid g2">
@@ -203,6 +214,7 @@ S.forEach(s => {
 });
 DOCLIST.forEach(d => IDX.push({ k: 'Document', t: d.name, sub: [...d.sectors].map(SHORT).join(', ') || `${d.links.length} link${d.links.length === 1 ? '' : 's'}`, h: `#doc/${d.slug}`, x: d.name, w: 5 }));
 L.forEach(l => IDX.push({ k: 'Link', t: `${SHORT(l.a)} → ${SHORT(l.b)}`, sub: l.e, h: `#map/${l.a}`, x: [N[l.a], N[l.b], l.e, l.d].join(' '), w: 1 }));
+PROBS.forEach(p => IDX.push({ k: 'Problem', t: p.title, sub: p.area, h: `#problems/${p.id}`, x: [p.title, p.story, p.fix.join(' '), p.area].join(' '), w: 5 }));
 D.library.forEach(x => IDX.push({ k: x[0], t: x[1], sub: x[2], h: x[5] || `#library`, ext: !!x[5], x: [x[1], x[2], x[4], x[0]].join(' '), w: 3 }));
 
 function search(q) {
@@ -225,10 +237,20 @@ const hitAttrs = e => `href="${esc(e.h)}"${e.ext ? ' target="_blank" rel="noopen
 views.search = q => {
   const r = search(q), groups = {};
   r.forEach(e => (groups[e.k] = groups[e.k] || []).push(e));
-  const order = ['Process', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
+  const order = ['Process', 'Problem', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
   const keys = Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
   return `<section><span class="eyebrow">Search</span><h1 style="margin-top:6px">${r.length} result${r.length === 1 ? '' : 's'} for “${esc(q)}”</h1>${r.length ? '' : '<p class="lead">Try a shorter word, a document name (PSUR, SmPC, CTD) or a GxP (GMP, GVP). Or <a href="#library">browse the library</a>.</p>'}</section>
   ${keys.map(k => `<section class="card sgroup"><h2>${esc(k === 'Process' ? 'Processes' : k + (k.endsWith('s') ? '' : 's'))} <span class="pill">${groups[k].length}</span></h2>${groups[k].map(e => `<a class="hit" ${hitAttrs(e)}><div class="t">${mark(e.t, q)}</div><div class="note">${mark(e.sub || '', q)}</div></a>`).join('')}</section>`).join('')}`;
+};
+
+views.problems = sel => {
+  const areas = [...new Set(PROBS.map(p => p.area))];
+  return `<section><h1>Problems from practice</h1><p class="lead">Real problems met in regulatory, distribution and pharmacy work. Each one is traced across the lifecycle map, with what goes wrong and how to fix it.</p></section>
+  ${areas.map(a => `<section><h2 style="margin-bottom:12px">${esc(a)}</h2><div class="grid g2">${PROBS.filter(p => p.area === a).map(p => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
+    <p class="eyebrow" style="margin-top:14px">How to fix it</p><ul class="fix">${p.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    <p class="eyebrow" style="margin-top:10px">Documents involved</p><div>${p.docs.map(docChip).join('')}</div>
+    <div class="ptool"><span><strong>Tool:</strong> ${esc(p.tool[0])} <span class="pill">${esc(p.tool[1])}</span></span>${p.tool[2] ? `<a class="btn" href="${esc(p.tool[2])}">Open</a>` : ''}<a class="btn" href="#map/${p.path[0]}">Show on map</a></div></article>`).join('')}</div></section>`).join('')}
+  <section class="card"><h2>Add a problem</h2><p class="note">These cases come from practice and are a first draft. Each will get a real, anonymised example. Know another problem that crosses departments? It can be added here.</p></section>`;
 };
 
 views.notfound = () => `<section><h1>Page not found</h1><p class="lead"><a href="#home">Go to the home page</a> or <a href="#map">open the lifecycle map</a>.</p></section>`;
@@ -327,7 +349,20 @@ function wire(v, arg) {
         <p class="eyebrow" style="margin-top:14px">Documents to update</p><div class="doc">${docs.map(carried).join(' · ')}</div>`;
     };
     sel.addEventListener('change', draw); draw();
+    const F = D.fefo || [], ans = store.get('elixus-fefo', {});
+    const fq = document.getElementById('fefoq');
+    fq.innerHTML = F.map((f, i) => `<div class="fq"><span>${i + 1}. ${esc(f[0])}</span><span class="yn" role="group" aria-label="Answer ${i + 1}"><button type="button" data-i="${i}" data-a="y">Yes</button><button type="button" data-i="${i}" data-a="n">No</button></span></div>`).join('');
+    const fdraw = () => {
+      fq.querySelectorAll('button').forEach(b => { const on = ans[b.dataset.i] === b.dataset.a; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const done = F.filter((_, i) => ans[i]).length, yes = F.filter((_, i) => ans[i] === 'y').length, gaps = F.map((f, i) => ans[i] === 'n' ? f[1] : null).filter(Boolean);
+      document.getElementById('fefor').innerHTML = done < F.length ? `<p class="note">${done} of ${F.length} answered.</p>` : `<h3>Score: ${yes} of ${F.length}</h3><p>${yes === F.length ? 'Your pharmacy follows FEFO. Keep the monthly log going.' : yes >= F.length - 2 ? 'Good, with a few gaps to close:' : 'Expired stock is likely to build up. Start with these steps:'}</p>${gaps.length ? `<ul class="fix">${gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}<p><button type="button" id="freset">Start again</button></p>`;
+      const r = document.getElementById('freset'); if (r) r.addEventListener('click', () => { Object.keys(ans).forEach(k => delete ans[k]); store.set('elixus-fefo', ans); fdraw(); });
+    };
+    fq.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ans[b.dataset.i] = b.dataset.a; store.set('elixus-fefo', ans); fdraw(); });
+    fdraw();
+    if (arg === 'fefo') document.getElementById('fefo').scrollIntoView();
   }
+  if (v === 'problems' && arg) { const el = document.getElementById('p-' + arg); if (el) el.scrollIntoView(); }
 }
 
 /* ---------- router ---------- */
@@ -338,7 +373,7 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
+const TITLES = { home: '', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';
@@ -355,7 +390,8 @@ window.addEventListener('hashchange', () => {
   document.getElementById('qr').hidden = true;
   const v = route()[0];
   render();
-  if (!(v === 'map' && lastView === 'map')) window.scrollTo(0, 0);
+  const own = (v === 'map' && lastView === 'map') || ((v === 'problems' || v === 'practice') && route()[1]);
+  if (!own) window.scrollTo(0, 0);
   lastView = v;
 });
 lastView = route()[0];

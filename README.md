@@ -6,9 +6,11 @@ Elixus (elixir + nexus) is a pharmaceutical knowledge platform. It follows a med
 
 ## Version 1
 
-- **Lifecycle map**: 12 processes in 4 phases (Discover, Develop, Approve and monitor, Deliver and sell) and 64 rated links. Click a process to see what it affects and what affects it, plus the full connection matrix.
+- **Lifecycle map**: 13 processes in 5 phases (Discover, Develop, Approve and monitor, Deliver and sell, End of life) and 71 rated links. Click a process to see what it affects and what affects it, plus the full connection matrix.
 - **Process pages**: steps, GxP, official rules, key documents, dependencies both ways, library items and a quiz.
 - **New process: In silico discovery (docking & AI)**: virtual screening, co-folding models, FDA–EMA good AI practice principles, the rentosertib case.
+- **Problems from practice** (phase 2): 10 real problems traced across the map with fixes, plus a FEFO self-check for pharmacies.
+- **New process: End of life (disposal & environment)**: expired stock, household returns, environmental and animal welfare rules.
 - **Documents index**: every document, where it is produced and which links it carries.
 - **Search** across processes, steps, documents, rules, links and the library (press `/` to focus it).
 - Library, Learn (progress saved in the browser), Practice (impact checker, scenarios) and About.
@@ -39,6 +41,8 @@ All content lives in `js/data.js`:
 | `links` | `[from, to, strength 1–3, effect, carried by (document)]` |
 | `library` | `[type, title, source, [process ids], GxP, URL]` |
 | `paths` | Learning paths and modules |
+| `problems` | Problems from practice: title, story, path of process ids, fixes, documents, tool |
+| `fefo` | FEFO self-check questions and the tip shown for a "No" |
 
 Separate several carrier documents in a link with commas; each one becomes its own entry in the documents index.
 
