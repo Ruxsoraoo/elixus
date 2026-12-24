@@ -7,9 +7,11 @@ const N = Object.fromEntries(S.map(s => [s[0], s[1]]));
 const SHORT = id => N[id].replace(/ \(.*\)/, '');
 const L = D.links.map(([a, b, s, e, d]) => ({ a, b, s, e, d }));
 const PH = D.phases;
-const PHASES = [['dis', 'Discover', '#7fb8b0'], ['dev', 'Develop', '#4f9e93'], ['app', 'Approve and monitor', '#2a8276'], ['del', 'Deliver and sell', '#0f5e55'], ['end', 'End of life', '#3f6f5a']];
+const SECS = D.sections, PHASES = SECS.map(x => [x[0], x[1], x[2]]);
+const SEC = Object.fromEntries(SECS.map(x => [x[0], { id: x[0], name: x[1], color: x[2], desc: x[3], ids: x[4] }]));
+const secLink = id => `<a href="#section/${PH[id]}">${esc(PHN[PH[id]])}</a>`;
 const PHN = Object.fromEntries(PHASES.map(p => [p[0], p[1]]));
-const NEW = new Set(['EOL']);
+const NEW = new Set(['PAT']);
 const PROBS = D.problems || [];
 const problemsFor = id => PROBS.filter(p => p.path.includes(id));
 const probChip = p => `<a class="chip" href="#problems/${p.id}">${esc(p.title)}</a>`;
@@ -39,7 +41,7 @@ const carried = d => d.split(/,\s*/).map(p => p.length > 2 && !/^\d/.test(p) ? `
 
 /* ---------- shared bits ---------- */
 function chain() {
-  return `<div class="chain" role="list">${S.map(s => `<a role="listitem" class="phase-${PH[s[0]]}" href="#sector/${s[0]}"><span class="eyebrow">${s[0]}</span>${esc(SHORT(s[0]))}</a>`).join('')}</div>
+  return `<div class="chain" role="list">${S.map(s => `<a role="listitem" style="border-top-color:${SEC[PH[s[0]]].color}" href="#sector/${s[0]}"><span class="eyebrow">${s[0]}</span>${esc(SHORT(s[0]))}</a>`).join('')}</div>
   <div class="phase-legend">${PHASES.map(p => `<span style="--c:${p[2]}">${p[1]}</span>`).join('')}</div>`;
 }
 function libItem(x) {
@@ -57,7 +59,8 @@ views.home = () => `
     <h1 style="margin-top:6px">Every sector of the pharmaceutical industry, connected</h1>
     <p class="lead">Follow a medicine from research to the pharmacy shelf. Open any process to see its steps, the documents it produces, and which other processes it depends on and affects.</p>
     <p style="margin-top:16px"><a class="btn primary" href="#map">Open the lifecycle map</a></p></section>
-  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in 4 phases. Tap one to open it.</p>${chain()}</section>
+  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in ${SECS.length} sections. Tap one to open it.</p>${chain()}</section>
+  <section><h2 style="margin-bottom:12px">Sections</h2><div class="grid g4">${SECS.map((x, k) => `<a class="card sec" href="#section/${x[0]}" style="--c:${x[2]}"><span class="eyebrow">${k + 1}</span><h3 style="margin-top:2px">${esc(x[1])}</h3><p>${esc(x[3])}</p></a>`).join('')}</div></section>
   <section class="grid g3">
     <a class="card" href="#map"><span class="eyebrow">Explore</span><h3 style="margin-top:4px">Lifecycle map</h3><p>Click a process to light up what it affects and what affects it, with the document that carries each link.</p></a>
     <a class="card" href="#documents"><span class="eyebrow">Find</span><h3 style="margin-top:4px">${DOCLIST.length} documents</h3><p>From the target product profile to the PSUR: where each document is made and which links it carries.</p></a>
@@ -79,7 +82,7 @@ views.map = sel => {
       <span class="key" style="--c:var(--accent)"><i></i>affects</span><span class="key" style="--c:var(--amber)"><i></i>is affected by</span>
       <button id="clr" type="button" ${sel ? '' : 'hidden'}>Clear selection</button></div>
       <div class="mapscroll"><div class="lmap" id="lmap"><svg class="edges" id="edges" aria-hidden="true"></svg>
-      ${PHASES.map(p => `<div class="lcol"><h3 style="--c:${p[2]}">${p[1]}</h3>${S.filter(s => PH[s[0]] === p[0]).map(s => `<button type="button" class="node${NEW.has(s[0]) ? ' new' : ''}" data-id="${s[0]}" aria-pressed="false"><span class="eyebrow"><span>${s[0]}</span><span title="Drives others / exposed to others">↗${totOut(s[0])} ↙${totIn(s[0])}</span></span>${esc(SHORT(s[0]))}</button>`).join('')}</div>`).join('')}
+      ${PHASES.map(p => `<div class="lcol"><h3 style="--c:${p[2]}"><a href="#section/${p[0]}">${esc(p[1])}</a></h3>${S.filter(s => PH[s[0]] === p[0]).map(s => `<button type="button" class="node${NEW.has(s[0]) ? ' new' : ''}" data-id="${s[0]}" aria-pressed="false"><span class="eyebrow"><span>${s[0]}</span><span title="Drives others / exposed to others">↗${totOut(s[0])} ↙${totIn(s[0])}</span></span>${esc(SHORT(s[0]))}</button>`).join('')}</div>`).join('')}
       </div></div></div>
     <aside class="card panel" id="panel" aria-live="polite"></aside>
   </section>
@@ -93,7 +96,7 @@ function panelHtml(id) {
     <h3>Biggest drivers</h3>${IDS.map(i => [i, L.filter(l => l.a === i).reduce((n, l) => n + l.s, 0)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([i, n]) => `<div><a href="#map/${i}">${esc(N[i])}</a> <span class="pill">${n}</span></div>`).join('')}`;
   const c = D.content[id];
   const out = L.filter(l => l.a === id).sort((x, y) => y.s - x.s), inn = L.filter(l => l.b === id).sort((x, y) => y.s - x.s);
-  return `<span class="eyebrow">${PHN[PH[id]]} · ${id}</span><h2>${esc(N[id])}</h2><p class="note">${esc(c.plain)}</p>
+  return `<span class="eyebrow">${secLink(id)} · ${id}</span><h2>${esc(N[id])}</h2><p class="note">${esc(c.plain)}</p>
     <p><span class="chip gxp">${esc(c.gxp)}</span></p>
     <h3>Documents</h3><div>${c.docs.map(docLink).join('')}</div>
     <h3>Affects (${out.length})</h3>${out.map(l => linkRow(l, l.b)).join('') || '<p class="note">None.</p>'}
@@ -107,7 +110,7 @@ views.sector = id => {
   const out = L.filter(l => l.a === id).sort((x, y) => y.s - x.s), inn = L.filter(l => l.b === id).sort((x, y) => y.s - x.s);
   const lib = D.library.filter(x => x[3].includes(id));
   const prev = IDS[i - 1], next = IDS[i + 1];
-  return `<section class="stagehead"><div><span class="eyebrow">${PHN[PH[id]]} · process ${i + 1} of ${S.length}${NEW.has(id) ? ' · new in version 1' : ''}</span><h1 style="margin-top:6px">${esc(s[1])}</h1><p class="lead">${esc(c.plain)}</p></div><a class="btn" href="#map/${id}">Show on map</a></section>
+  return `<section class="stagehead"><div><span class="eyebrow">${secLink(id)} · process ${i + 1} of ${S.length}${NEW.has(id) ? ' · new' : ''}</span><h1 style="margin-top:6px">${esc(s[1])}</h1><p class="lead">${esc(c.plain)}</p></div><a class="btn" href="#map/${id}">Show on map</a></section>
   <section class="grid g2">
     <div class="card"><h2>How it works</h2><ol class="steps">${c.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
     <div class="card"><h2>Rules and documents</h2>
@@ -184,7 +187,7 @@ views.about = () => {
     ['All documentation in one place', 'One library filtered by process and GxP. Official texts link to the issuing body; copyrighted books and articles are cited, not copied.']];
   return `<section><h1>About Elixus</h1><p class="lead">Elixus (elixir + nexus) is a pharmaceutical knowledge platform built on one idea: every process in a medicine's life is connected, and documents are the wiring.</p></section>
   <section class="card"><h2>What version 1 contains</h2><ul style="margin:10px 0 0;padding-left:18px">
-    <li>The full lifecycle map: ${S.length} processes in 4 phases, with clickable nodes and the connection matrix.</li>
+    <li>The full lifecycle map: ${S.length} processes in ${SECS.length} sections, with clickable nodes and the connection matrix.</li>
     <li>A page for every process: steps, rules, documents, dependencies both ways, library items and a quiz.</li>
     <li>New process nodes: <a href="#sector/AI">In silico discovery: docking &amp; AI</a> and <a href="#sector/EOL">End of life: disposal &amp; environment</a>.</li>
     <li><a href="#problems">Problems from practice</a>: real cases traced across the map, and a FEFO self-check for pharmacies.</li>
@@ -215,6 +218,7 @@ S.forEach(s => {
 });
 DOCLIST.forEach(d => IDX.push({ k: 'Document', t: d.name, sub: [...d.sectors].map(SHORT).join(', ') || `${d.links.length} link${d.links.length === 1 ? '' : 's'}`, h: `#doc/${d.slug}`, x: d.name, w: 5 }));
 L.forEach(l => IDX.push({ k: 'Link', t: `${SHORT(l.a)} → ${SHORT(l.b)}`, sub: l.e, h: `#map/${l.a}`, x: [N[l.a], N[l.b], l.e, l.d].join(' '), w: 1 }));
+SECS.forEach(x => IDX.push({ k: 'Section', t: x[1], sub: x[3], h: `#section/${x[0]}`, x: [x[1], x[3]].join(' '), w: 7 }));
 S.forEach(st => { const h = D.content[st[0]].history; if (!h) return; h.past.forEach(e => IDX.push({ k: 'History', t: `${e[0]} · ${e[1]}`, sub: SHORT(st[0]), h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); h.today.forEach(e => IDX.push({ k: 'Problem', t: e[0], sub: `${SHORT(st[0])} · today`, h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); });
 PROBS.forEach(p => IDX.push({ k: 'Problem', t: p.title, sub: p.area, h: `#problems/${p.id}`, x: [p.title, p.story, p.fix.join(' '), p.area].join(' '), w: 5 }));
 D.library.forEach(x => IDX.push({ k: x[0], t: x[1], sub: x[2], h: x[5] || `#library`, ext: !!x[5], x: [x[1], x[2], x[4], x[0]].join(' '), w: 3 }));
@@ -239,7 +243,7 @@ const hitAttrs = e => `href="${esc(e.h)}"${e.ext ? ' target="_blank" rel="noopen
 views.search = q => {
   const r = search(q), groups = {};
   r.forEach(e => (groups[e.k] = groups[e.k] || []).push(e));
-  const order = ['Process', 'Problem', 'History', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
+  const order = ['Section', 'Process', 'Problem', 'History', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
   const keys = Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
   return `<section><span class="eyebrow">Search</span><h1 style="margin-top:6px">${r.length} result${r.length === 1 ? '' : 's'} for “${esc(q)}”</h1>${r.length ? '' : '<p class="lead">Try a shorter word, a document name (PSUR, SmPC, CTD) or a GxP (GMP, GVP). Or <a href="#library">browse the library</a>.</p>'}</section>
   ${keys.map(k => `<section class="card sgroup"><h2>${esc(k === 'Process' ? 'Processes' : k + (k.endsWith('s') ? '' : 's'))} <span class="pill">${groups[k].length}</span></h2>${groups[k].map(e => `<a class="hit" ${hitAttrs(e)}><div class="t">${mark(e.t, q)}</div><div class="note">${mark(e.sub || '', q)}</div></a>`).join('')}</section>`).join('')}`;
@@ -264,13 +268,45 @@ views.history = () => {
   <p class="note">A first draft for review. Check dates and figures against official sources before quoting them.</p>`;
 };
 
-views.problems = sel => {
-  const areas = [...new Set(PROBS.map(p => p.area))];
-  return `<section><h1>Problems from practice</h1><p class="lead">Real problems met in regulatory, distribution and pharmacy work. Each one is traced across the lifecycle map, with what goes wrong and how to fix it.</p><p style="margin-top:12px"><a class="btn" href="#history">See the history of past problems and solutions</a></p></section>
-  ${areas.map(a => `<section><h2 style="margin-bottom:12px">${esc(a)}</h2><div class="grid g2">${PROBS.filter(p => p.area === a).map(p => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
+views.sections = () => `<section><h1>Sections</h1><p class="lead">The life of a medicine in ${SECS.length} sections, from research to what happens after the expiry date. Each section groups its processes, history, problems and documents.</p></section>
+  <section class="grid g2">${SECS.map((x, k) => `<a class="card sec" href="#section/${x[0]}" style="--c:${x[2]}"><span class="eyebrow">Section ${k + 1}</span><h2 style="margin-top:2px">${esc(x[1])}</h2><p>${esc(x[3])}</p><div style="margin-top:8px">${x[4].map(i => `<span class="chip">${esc(SHORT(i))}</span>`).join('')}</div></a>`).join('')}</section>`;
+
+views.section = sid => {
+  const x = SEC[sid]; if (!x) return views.notfound();
+  const k = SECS.findIndex(y => y[0] === sid), prev = SECS[k - 1], next = SECS[k + 1];
+  const past = [], today = [];
+  x.ids.forEach(i => { const h = D.content[i].history; if (h) { h.past.forEach(e => past.push([e, i])); h.today.forEach(e => today.push([e, i])); } });
+  past.sort((a, b) => parseInt(a[0][0]) - parseInt(b[0][0]));
+  const own = PROBS.filter(p => p.section === sid), also = PROBS.filter(p => p.section !== sid && p.path.some(i => x.ids.includes(i)));
+  const docs = [...new Set(x.ids.flatMap(i => D.content[i].docs))];
+  const outside = L.filter(l => x.ids.includes(l.a) !== x.ids.includes(l.b));
+  const nb = [...new Set(outside.map(l => PH[x.ids.includes(l.a) ? l.b : l.a]))];
+  return `<section class="stagehead"><div><span class="eyebrow">Section ${k + 1} of ${SECS.length}</span><h1 style="margin-top:6px">${esc(x.name)}</h1><p class="lead">${esc(x.desc)}</p></div><a class="btn" href="#map/${x.ids[0]}">Show on map</a></section>
+  <section><h2 style="margin-bottom:12px">Processes in this section</h2><div class="grid g3">${x.ids.map(i => `<a class="card" href="#sector/${i}"><span class="eyebrow">${i}</span><h3 style="margin-top:4px">${esc(N[i])}</h3><p>${esc(D.content[i].plain)}</p><div style="margin-top:10px"><span class="chip gxp">${esc(D.content[i].gxp)}</span><span class="chip">${neighbours(i)} linked processes</span></div></a>`).join('')}</div></section>
+  <section id="problems"><h2>Problems in this section</h2><p class="note" style="margin:4px 0 12px">Real problems from practice: what goes wrong, which processes it crosses, and how to fix it.</p>
+    ${own.length ? `<div class="grid g2">${own.map(p => probCard(p)).join('')}</div>` : '<p class="note">No problems from practice recorded here yet.</p>'}
+    ${also.length ? `<div class="card" style="margin-top:14px"><h3>Problems from other sections that pass through here</h3><div style="margin-top:6px">${also.map(probChip).join('')}</div></div>` : ''}</section>
+  <section class="grid g2 thennow">
+    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${past.length ? `<ol class="hist">${past.map(([e, i]) => pastItem(e, x.ids.length > 1 ? i : null)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
+    <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">Still unsolved, possible solutions, and what happens if nothing changes.</p>${today.map(([t, i]) => `<div class="today"><h3>${esc(t[0])}${x.ids.length > 1 ? ` <a class="chip" href="#sector/${i}">${esc(SHORT(i))}</a>` : ''}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('') || '<p class="note">No entries yet.</p>'}</div>
+  </section>
+  <section class="grid g2">
+    <div class="card"><h2>Key documents</h2><div>${docs.map(docChip).join('')}</div></div>
+    <div class="card"><h2>Linked sections</h2><p class="note" style="margin:4px 0 8px">${outside.length} links connect this section with others.</p><div>${nb.map(n => `<a class="chip" href="#section/${n}">${esc(PHN[n])}</a>`).join('')}</div></div>
+  </section>
+  <p class="note">History and today's problems are a first draft for review.</p>
+  <nav class="pager">${prev ? `<a class="btn" href="#section/${prev[0]}">← ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#section/${next[0]}">${esc(next[1])} →</a>` : ''}</nav>`;
+};
+
+const probCard = (p, sel) => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
     <p class="eyebrow" style="margin-top:14px">How to fix it</p><ul class="fix">${p.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p class="eyebrow" style="margin-top:10px">Documents involved</p><div>${p.docs.map(docChip).join('')}</div>
-    <div class="ptool"><span><strong>Tool:</strong> ${esc(p.tool[0])} <span class="pill">${esc(p.tool[1])}</span></span>${p.tool[2] ? `<a class="btn" href="${esc(p.tool[2])}">Open</a>` : ''}<a class="btn" href="#map/${p.path[0]}">Show on map</a></div></article>`).join('')}</div></section>`).join('')}
+    <div class="ptool"><span><strong>Tool:</strong> ${esc(p.tool[0])} <span class="pill">${esc(p.tool[1])}</span></span>${p.tool[2] ? `<a class="btn" href="${esc(p.tool[2])}">Open</a>` : ''}<a class="btn" href="#map/${p.path[0]}">Show on map</a></div></article>`;
+
+views.problems = sel => {
+  const secs = SECS.filter(x => PROBS.some(p => p.section === x[0]));
+  return `<section><h1>Problems from practice</h1><p class="lead">Real problems met in regulatory, distribution and pharmacy work. Each one is traced across the lifecycle map, with what goes wrong and how to fix it.</p><p style="margin-top:12px"><a class="btn" href="#history">See the history of past problems and solutions</a></p></section>
+  ${secs.map(x => `<section><h2 style="margin-bottom:12px"><a href="#section/${x[0]}" style="color:inherit">${esc(x[1])}</a></h2><div class="grid g2">${PROBS.filter(p => p.section === x[0]).map(p => `${probCard(p, sel)}`).join('')}</div></section>`).join('')}
   <section class="card"><h2>Add a problem</h2><p class="note">These cases come from practice and are a first draft. Each will get a real, anonymised example. Know another problem that crosses departments? It can be added here.</p></section>`;
 };
 
@@ -394,15 +430,15 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
+const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';
   app.classList.toggle('wide', v === 'map');
   app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
-  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v === 'history' ? 'problems' : v;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-  const t = v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
+  const t = v === 'section' && SEC[arg] ? SEC[arg].name : v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
   document.title = t ? `${t} · Elixus` : 'Elixus';
   wire(v, arg);
 }

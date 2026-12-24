@@ -62,6 +62,11 @@ window.ELIXUS = {
    "Field force, orders, forecasts"
   ],
   [
+   "PAT",
+   "Use by patients",
+   "Prescribing, dispensing, adherence, self-medication, patient reporting"
+  ],
+  [
    "EOL",
    "End of life: disposal & environment",
    "Expired stock, household returns, safe destruction, environmental impact"
@@ -564,6 +569,55 @@ window.ELIXUS = {
    1,
    "Written-off expired stock adds to the real cost of supply",
    "Price structure"
+  ],
+  [
+   "SC",
+   "PAT",
+   3,
+   "Pharmacies dispense the medicine and explain how to take it",
+   "Prescription"
+  ],
+  [
+   "RA",
+   "PAT",
+   2,
+   "The approved leaflet tells patients how to use the medicine",
+   "Patient leaflet"
+  ],
+  [
+   "MK",
+   "PAT",
+   1,
+   "Patient programmes and, where allowed, advertising shape how patients use medicines",
+   "Brand plan"
+  ],
+  [
+   "PAT",
+   "PV",
+   2,
+   "Reports from patients and carers reveal side effects",
+   "Patient side-effect report"
+  ],
+  [
+   "PAT",
+   "EOL",
+   3,
+   "Unused and expired medicines at home should be returned, not thrown away",
+   "Patient leaflet"
+  ],
+  [
+   "PAT",
+   "MED",
+   1,
+   "Patients' questions reach medical information services",
+   "MI log"
+  ],
+  [
+   "PAT",
+   "MA",
+   1,
+   "Real-world use and adherence feed HTA reassessment",
+   "RWE"
   ]
  ],
  "content": {
@@ -1295,6 +1349,66 @@ window.ELIXUS = {
      ]
     ]
    }
+  },
+  "PAT": {
+   "plain": "Patients get the medicine on prescription or over the counter, take it as directed and report side effects. How medicines are really used decides whether they work.",
+   "steps": [
+    "The doctor prescribes, or the patient buys an over-the-counter medicine",
+    "The pharmacist dispenses and explains how to take it",
+    "The patient takes the medicine as directed (adherence)",
+    "The patient or carer reports side effects",
+    "Unused medicine goes back to a pharmacy, not into the bin"
+   ],
+   "gxp": "GPP (counselling) and patient safety",
+   "docs": [
+    "Prescription",
+    "Patient leaflet",
+    "Patient side-effect report"
+   ],
+   "rules": [
+    "National prescription and over-the-counter rules",
+    "WHO guidance on responsible self-medication",
+    "EU GVP Module VI (reports from patients)"
+   ],
+   "quiz": [
+    "A patient stops an antibiotic as soon as they feel better. What is the main risk?",
+    [
+     "The infection returns and resistance grows",
+     "The medicine expires sooner",
+     "There is no risk"
+    ],
+    0
+   ],
+   "history": {
+    "past": [
+     [
+      "2004",
+      "Leaflets tested with patients",
+      "Patient leaflets were written for experts and hard to understand.",
+      "EU Directive 2004/27/EC required leaflets to be tested with patients before approval.",
+      "Clearer leaflets in plain language."
+     ],
+     [
+      "2012",
+      "Patients can report side effects directly",
+      "Only health professionals could report in many EU countries.",
+      "The EU pharmacovigilance legislation (2010, applied 2012) let patients report directly everywhere in the EU.",
+      "More reports, and new kinds of safety signals."
+     ]
+    ],
+    "today": [
+     [
+      "Self-medication and stopping treatment early, especially antibiotics",
+      "Pharmacist counselling; prescription-only rules for antibiotics enforced; simple patient information",
+      "Treatment failure and antimicrobial resistance"
+     ],
+     [
+      "Patients rarely report side effects",
+      "Easy reporting through an app or the pharmacy; awareness campaigns",
+      "Safety problems are found late"
+     ]
+    ]
+   }
   }
  },
  "library": [
@@ -1683,7 +1797,7 @@ window.ELIXUS = {
    "Everyone, start here",
    [
     "What a medicine's life cycle looks like",
-    "The 12 sectors and how they link",
+    "The 8 sections and how they link",
     "What GxP means (GLP, GCP, GMP, GDP, GVP)",
     "How to read a guideline",
     "The CTD in one hour"
@@ -1724,19 +1838,20 @@ window.ELIXUS = {
   ]
  ],
  "phases": {
-  "RD": "dis",
-  "AI": "dis",
-  "PC": "dis",
-  "CL": "dev",
-  "CMC": "dev",
-  "RA": "app",
-  "PV": "app",
-  "SC": "del",
-  "MA": "del",
-  "MED": "del",
-  "MK": "del",
-  "SL": "del",
-  "EOL": "end"
+  "RD": "rd",
+  "AI": "rd",
+  "PC": "rd",
+  "CL": "cl",
+  "CMC": "mf",
+  "RA": "rg",
+  "PV": "rg",
+  "SC": "ds",
+  "MA": "mk",
+  "MED": "mk",
+  "MK": "mk",
+  "SL": "mk",
+  "PAT": "pt",
+  "EOL": "el"
  },
  "problems": [
   {
@@ -1764,7 +1879,8 @@ window.ELIXUS = {
     "Dossier checklist",
     "Planned for phase 3",
     ""
-   ]
+   ],
+   "section": "rg"
   },
   {
    "id": "document-names",
@@ -1787,7 +1903,8 @@ window.ELIXUS = {
     "Document name translator",
     "In progress: send local names to add",
     "#documents"
-   ]
+   ],
+   "section": "rg"
   },
   {
    "id": "registration-samples",
@@ -1812,7 +1929,8 @@ window.ELIXUS = {
     "Impact checker (start from CMC)",
     "Live",
     "#practice"
-   ]
+   ],
+   "section": "rg"
   },
   {
    "id": "unreported-changes",
@@ -1839,7 +1957,8 @@ window.ELIXUS = {
     "Impact checker (start from CMC or RA)",
     "Live",
     "#practice"
-   ]
+   ],
+   "section": "rg"
   },
   {
    "id": "tender-switch",
@@ -1865,7 +1984,8 @@ window.ELIXUS = {
     "Scenario page",
     "Planned",
     ""
-   ]
+   ],
+   "section": "mk"
   },
   {
    "id": "exclusive-distributor",
@@ -1890,7 +2010,8 @@ window.ELIXUS = {
     "Supply-risk scenario",
     "Planned",
     ""
-   ]
+   ],
+   "section": "ds"
   },
   {
    "id": "falsified",
@@ -1915,7 +2036,8 @@ window.ELIXUS = {
     "Falsified medicines page",
     "Planned for phase 3",
     ""
-   ]
+   ],
+   "section": "ds"
   },
   {
    "id": "fefo",
@@ -1938,7 +2060,8 @@ window.ELIXUS = {
     "FEFO self-check",
     "Live",
     "#practice/fefo"
-   ]
+   ],
+   "section": "ds"
   },
   {
    "id": "household-disposal",
@@ -1947,6 +2070,7 @@ window.ELIXUS = {
    "story": "In most countries expired medicines from homes end up in ordinary waste bins instead of a safe collection system.",
    "path": [
     "SC",
+    "PAT",
     "EOL",
     "RA"
    ],
@@ -1963,7 +2087,8 @@ window.ELIXUS = {
     "End of life process page",
     "Live",
     "#sector/EOL"
-   ]
+   ],
+   "section": "el"
   },
   {
    "id": "environment-animals",
@@ -1990,7 +2115,8 @@ window.ELIXUS = {
     "End of life process page",
     "Live",
     "#sector/EOL"
-   ]
+   ],
+   "section": "el"
   }
  ],
  "fefo": [
@@ -2021,6 +2147,86 @@ window.ELIXUS = {
   [
    "Does your pharmacy software warn about near-expiry stock?",
    "Turn on near-expiry alerts in your software, if it has them."
+  ]
+ ],
+ "sections": [
+  [
+   "rd",
+   "R&D",
+   "#7fb8b0",
+   "Finding a target and a molecule, testing it in the lab and in animals, and the new role of AI.",
+   [
+    "RD",
+    "AI",
+    "PC"
+   ]
+  ],
+  [
+   "cl",
+   "Clinical",
+   "#5fa89c",
+   "Testing the medicine in people, from first doses to large trials.",
+   [
+    "CL"
+   ]
+  ],
+  [
+   "mf",
+   "Manufacturing",
+   "#4f9e93",
+   "Turning the molecule into a product made at scale with the same quality every time.",
+   [
+    "CMC"
+   ]
+  ],
+  [
+   "rg",
+   "Regulatory & safety",
+   "#2a8276",
+   "Getting the licence, keeping it up to date, and watching safety for the medicine's whole life.",
+   [
+    "RA",
+    "PV"
+   ]
+  ],
+  [
+   "ds",
+   "Distribution",
+   "#1f6f66",
+   "Storing and moving medicines to hospitals and pharmacies with their quality intact.",
+   [
+    "SC"
+   ]
+  ],
+  [
+   "mk",
+   "Market & sales",
+   "#0f5e55",
+   "Price and reimbursement, medical information, promotion and sales.",
+   [
+    "MA",
+    "MED",
+    "MK",
+    "SL"
+   ]
+  ],
+  [
+   "pt",
+   "Use by patients",
+   "#3f7f6a",
+   "Prescribing, dispensing, taking the medicine as directed, and reporting side effects.",
+   [
+    "PAT"
+   ]
+  ],
+  [
+   "el",
+   "After expiry",
+   "#3f6f5a",
+   "What happens to expired and unused medicines, and the impact on the environment and animals.",
+   [
+    "EOL"
+   ]
   ]
  ]
 };
