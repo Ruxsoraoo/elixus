@@ -181,3 +181,15 @@ ul.fix li{margin:3px 0}
 .yn button.on[data-a="y"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .yn button.on[data-a="n"]{background:var(--amber-soft);border-color:var(--amber)}
 .prob,#fefo{scroll-margin-top:84px}
+/* history */
+ol.hist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.hev{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.hev:first-child{border-top:0;padding-top:4px}
+.yr{font-family:var(--f-mono);font-size:.8rem;font-weight:500;color:var(--accent);padding-top:2px}
+.hev h3 .chip{vertical-align:middle;margin-left:6px;font-family:var(--f-body)}
+dl{margin:6px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:.9rem}
+dt{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:3px}
+dd{margin:0}
+.today{padding:12px 0;border-top:1px solid var(--line)}
+.today:first-of-type{border-top:0;padding-top:0}
+@media(max-width:620px){dl{grid-template-columns:1fr}.hev{grid-template-columns:1fr;gap:2px}}

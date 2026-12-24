@@ -11,6 +11,7 @@ Elixus (elixir + nexus) is a pharmaceutical knowledge platform. It follows a med
 - **New process: In silico discovery (docking & AI)**: virtual screening, co-folding models, FDA–EMA good AI practice principles, the rentosertib case.
 - **Problems from practice** (phase 2): 10 real problems traced across the map with fixes, plus a FEFO self-check for pharmacies.
 - **New process: End of life (disposal & environment)**: expired stock, household returns, environmental and animal welfare rules.
+- **History and problems today** on every process page, plus a [History](#history) timeline of 20 turning points.
 - **Documents index**: every document, where it is produced and which links it carries.
 - **Search** across processes, steps, documents, rules, links and the library (press `/` to focus it).
 - Library, Learn (progress saved in the browser), Practice (impact checker, scenarios) and About.
@@ -37,7 +38,7 @@ All content lives in `js/data.js`:
 |---|---|
 | `stages` | Processes: `[id, name, short description]`, in lifecycle order |
 | `phases` | Which phase each process belongs to |
-| `content` | Per process: plain summary, steps, GxP, documents, rules, quiz (and optional facts, case study) |
+| `content` | Per process: plain summary, steps, GxP, documents, rules, quiz (and optional facts, case study, history: past events and today's problems) |
 | `links` | `[from, to, strength 1–3, effect, carried by (document)]` |
 | `library` | `[type, title, source, [process ids], GxP, URL]` |
 | `paths` | Learning paths and modules |

@@ -594,7 +594,25 @@ window.ELIXUS = {
      "Batch record"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2016",
+      "R&D cost becomes a public debate",
+      "A study estimated about $2.6 billion (2013 dollars) to bring one new medicine to approval, counting failures.",
+      "Companies moved to partnerships, licensing and better target selection, such as genetics-backed targets.",
+      "Costs are still high; most candidates still fail."
+     ]
+    ],
+    "today": [
+     [
+      "Most candidates fail, and each success is expensive",
+      "Genetics-backed targets; AI and in silico screening; sharing failed-trial data",
+      "Fewer new medicines, high prices"
+     ]
+    ]
+   }
   },
   "PC": {
    "plain": "The candidate is tested in the lab and in animals to see how it works, how the body handles it and whether it is safe enough for humans.",
@@ -624,7 +642,25 @@ window.ELIXUS = {
      "Shelf life"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2006",
+      "TGN1412 first-in-human trial, London",
+      "Six healthy volunteers had a severe immune reaction (cytokine storm) after the first doses.",
+      "EMA issued a first-in-human guideline (2007, revised 2017): safer starting doses, one volunteer dosed first.",
+      "First doses are now set more carefully, especially for immune-acting medicines."
+     ]
+    ],
+    "today": [
+     [
+      "Animal studies predict human safety imperfectly, and raise ethical concerns",
+      "3Rs; in silico and cell-based methods; organ-on-chip models",
+      "Late failures in trials; continued animal use"
+     ]
+    ]
+   }
   },
   "CL": {
    "plain": "The medicine is tested in people in three phases, from small safety studies to large trials that prove it works.",
@@ -657,7 +693,32 @@ window.ELIXUS = {
      "OECD GLP"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "1961",
+      "Thalidomide",
+      "A sleeping pill given in pregnancy caused severe birth defects in thousands of children.",
+      "US Kefauver-Harris Amendments (1962): proof of efficacy and informed consent. Europe passed Directive 65/65/EEC (1965).",
+      "Modern trial and approval rules began here."
+     ],
+     [
+      "1996",
+      "ICH E6 Good Clinical Practice",
+      "Trial standards differed by country.",
+      "One international GCP guideline; revised as E6(R3) with risk-based monitoring.",
+      "Trial data can be accepted across regions."
+     ]
+    ],
+    "today": [
+     [
+      "Trials are slow and costly, and Central Asian patients are rarely included",
+      "Decentralised and risk-based trials (ICH E6(R3)); local trial sites",
+      "Evidence gaps for local populations; slower access"
+     ]
+    ]
+   }
   },
   "CMC": {
    "plain": "Chemists and engineers turn the molecule into a stable, consistent product that can be made at scale with the same quality every time.",
@@ -690,7 +751,32 @@ window.ELIXUS = {
      "HTA dossier"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2008",
+      "Contaminated heparin",
+      "A contaminant (oversulfated chondroitin sulfate) in imported heparin was linked to severe reactions and deaths in the US.",
+      "Stricter checks on active substance suppliers and new pharmacopoeia tests.",
+      "Supply-chain audits of API makers became routine."
+     ],
+     [
+      "2018",
+      "Nitrosamines in valsartan",
+      "A probable carcinogen (NDMA) was found in valsartan made after a process change.",
+      "Recalls worldwide; regulators now require nitrosamine risk assessments for medicines.",
+      "A process change upstream became a global recall: a clear example of linked processes."
+     ]
+    ],
+    "today": [
+     [
+      "Uzbekistan requires a national GMP certificate from 1 January 2026; post-registration changes go unreported",
+      "GMP upgrade plans; change control linked to variations",
+      "Products cannot be registered or certified"
+     ]
+    ]
+   }
   },
   "RA": {
    "plain": "Regulatory affairs plans the route to approval, assembles the dossier, talks to agencies and keeps the licence up to date for its whole life.",
@@ -721,7 +807,39 @@ window.ELIXUS = {
      "Batch record"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "1937",
+      "Elixir Sulfanilamide",
+      "A liquid antibiotic made with a toxic solvent (diethylene glycol) killed more than 100 people in the US.",
+      "The 1938 Federal Food, Drug, and Cosmetic Act required proof of safety before marketing.",
+      "Pre-market review began."
+     ],
+     [
+      "2000s",
+      "One dossier format: the CTD",
+      "Every region asked for a different dossier.",
+      "ICH agreed the Common Technical Document (M4), used by the EU, US and Japan from 2003.",
+      "One dossier can be reused across countries."
+     ],
+     [
+      "2025",
+      "Uzbekistan's reliance route (Decree UP-137)",
+      "Registration repeated reviews already done by strict regulators.",
+      "Medicines approved by listed reference regulators can be registered by reliance from 1 October 2025.",
+      "Faster review; the slow part is now preparing the documents."
+     ]
+    ],
+    "today": [
+     [
+      "Gathering documents takes too long, and document names differ",
+      "Dossier checklists; a document name translator; AI-assisted drafting",
+      "Delayed access to medicines"
+     ]
+    ]
+   }
   },
   "PV": {
    "plain": "Pharmacovigilance collects and studies side effects for as long as the medicine is used, and acts when the balance of benefit and risk changes.",
@@ -753,7 +871,32 @@ window.ELIXUS = {
      "IMPD"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "1964–1968",
+      "Systems for reporting side effects",
+      "After thalidomide, there was no way to collect side-effect reports.",
+      "The UK started the Yellow Card scheme (1964); WHO started its international drug monitoring programme (1968).",
+      "Spontaneous reporting became the core of drug safety."
+     ],
+     [
+      "2004",
+      "Rofecoxib (Vioxx) withdrawn",
+      "A widely used painkiller raised heart attack risk.",
+      "Stronger rules: US FDA Amendments Act (2007) and new EU pharmacovigilance legislation (2010, applied 2012) with risk management plans.",
+      "Safety is monitored for the whole life of a medicine."
+     ]
+    ],
+    "today": [
+     [
+      "Health professionals report too few side effects",
+      "Pharmacist training; simple reporting tools; ADR reporting as a licence condition (planned under UP-137)",
+      "Safety signals are missed"
+     ]
+    ]
+   }
   },
   "SC": {
    "plain": "Wholesalers, transporters and pharmacies store and move the medicine so it reaches patients with its quality intact.",
@@ -784,7 +927,25 @@ window.ELIXUS = {
      "GCP"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2011",
+      "EU Falsified Medicines Directive",
+      "Falsified medicines entered the legal supply chain.",
+      "Directive 2011/62/EU; from February 2019 most prescription packs carry a unique code and tamper seal.",
+      "Each pack can be checked before it is dispensed."
+     ]
+    ],
+    "today": [
+     [
+      "Falsified medicines in some regions; exclusive distributors; tender switches",
+      "Digital marking and pack checks; a second qualified distributor; planned contract hand-overs",
+      "Patient harm and shortages"
+     ]
+    ]
+   }
   },
   "MA": {
    "plain": "Market access proves the medicine is worth its price, so payers and health systems agree to buy or reimburse it.",
@@ -814,7 +975,32 @@ window.ELIXUS = {
      "Batch release"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "1993",
+      "Australia requires economic evaluation",
+      "Payers had no way to judge value for money.",
+      "Australia's PBAC made cost-effectiveness evidence mandatory for listing (1993); England founded NICE (1999).",
+      "HTA spread worldwide."
+     ],
+     [
+      "2025",
+      "EU joint clinical assessments",
+      "Each EU country assessed the same evidence separately.",
+      "The EU HTA Regulation applies from January 2025, starting with cancer medicines and advanced therapies.",
+      "One shared clinical assessment for the EU."
+     ]
+    ],
+    "today": [
+     [
+      "New medicines are priced beyond what many health systems can pay",
+      "HTA, price negotiation, reliance on other countries' assessments",
+      "Patients go without effective treatment"
+     ]
+    ]
+   }
   },
   "MED": {
    "plain": "Medical affairs is the scientific voice of the company: it answers doctors' questions, publishes data and gathers insight from clinicians.",
@@ -843,7 +1029,25 @@ window.ELIXUS = {
      "Send it to sales"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2010",
+      "Transparency of payments",
+      "Payments from companies to doctors were hidden.",
+      "The US Physician Payments Sunshine Act (2010) made companies report them publicly.",
+      "Medical affairs work became more transparent."
+     ]
+    ],
+    "today": [
+     [
+      "Doctors get information from many unchecked sources",
+      "Clear medical information services; plain-language summaries",
+      "Wrong use of medicines"
+     ]
+    ]
+   }
   },
   "MK": {
    "plain": "Marketing positions the medicine and explains its approved benefits to doctors and, where allowed, to patients.",
@@ -873,7 +1077,25 @@ window.ELIXUS = {
      "Yes, in other countries"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2012",
+      "Off-label promotion settlement",
+      "Medicines were promoted for uses that were not approved.",
+      "GSK agreed to pay $3 billion in the US (2012), the largest settlement of its kind at the time.",
+      "Stricter medical, legal and regulatory review of promotion."
+     ]
+    ],
+    "today": [
+     [
+      "Promotion moves to social media and influencers",
+      "Clear codes for digital promotion; review of every post against the label",
+      "Misleading claims reach patients"
+     ]
+    ]
+   }
   },
   "SL": {
    "plain": "Sales teams and channels bring the medicine to hospitals and pharmacies, and their forecasts drive how much is produced.",
@@ -902,7 +1124,25 @@ window.ELIXUS = {
      "Nothing"
     ],
     0
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2010",
+      "Transparency of payments",
+      "Hidden payments could influence prescribing.",
+      "The US Sunshine Act (2010) and industry codes limited gifts and made payments public.",
+      "Sales relies more on data and less on gifts."
+     ]
+    ],
+    "today": [
+     [
+      "In public tenders the supplier can change, and demand forecasts are weak",
+      "Planned contract hand-overs; shared demand data",
+      "Shortages and expired stock"
+     ]
+    ]
+   }
   },
   "AI": {
    "plain": "Computers now predict how a molecule fits its target before anyone makes it. Docking and AI models screen millions of virtual compounds and pass only the most promising ones to the lab.",
@@ -960,7 +1200,32 @@ window.ELIXUS = {
     "Rentosertib (Insilico Medicine)",
     "An AI-found target and AI-designed molecule for idiopathic pulmonary fibrosis. Phase IIa results were published in Nature Medicine in 2025, and Phase III started in September 2026. It is not yet approved.",
     "https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx"
-   ]
+   ],
+   "history": {
+    "past": [
+     [
+      "2020",
+      "AlphaFold 2 solves protein structure prediction",
+      "Most drug targets had no experimental 3D structure.",
+      "AlphaFold 2 predicted structures with near-experimental accuracy at CASP14; a public database followed.",
+      "Docking no longer needs a crystal structure for every target."
+     ],
+     [
+      "2026",
+      "FDA and EMA set joint AI principles",
+      "AI was used in submissions without shared rules.",
+      "FDA and EMA published 10 guiding principles of good AI practice (January 2026).",
+      "A common basis for future guidance; not yet binding."
+     ]
+    ],
+    "today": [
+     [
+      "No AI-discovered drug is approved yet; Phase II failure is unchanged",
+      "Validate models for a stated context of use; confirm hits in the lab",
+      "Hype and lost trust if results stay weak"
+     ]
+    ]
+   }
   },
   "EOL": {
    "plain": "Expired, returned and unused medicines must be collected and destroyed safely, so they do not pollute water and soil or reach patients again.",
@@ -1011,7 +1276,25 @@ window.ELIXUS = {
      "Dispensing the stock that expires soonest first cuts waste at the source. Try the FEFO self-check in Practice."
     ]
    ],
-   "factsNote": "General background for review. Check each point against its source before quoting it."
+   "factsNote": "General background for review. Check each point against its source before quoting it.",
+   "history": {
+    "past": [
+     [
+      "2004",
+      "EU collection systems for unused medicines",
+      "Unused medicines were thrown away with household waste.",
+      "Directive 2004/27/EC added Article 127b: every EU country must have a collection system.",
+      "Pharmacy take-back schemes across the EU."
+     ]
+    ],
+    "today": [
+     [
+      "In many countries expired medicines still go into household bins",
+      "Pharmacy collection points; disposal advice in the leaflet; FEFO to cut waste",
+      "Pollution of water and soil; harm to animals; antimicrobial resistance"
+     ]
+    ]
+   }
   }
  },
  "library": [

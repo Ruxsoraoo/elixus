@@ -121,6 +121,7 @@ views.sector = id => {
     <div class="card"><h2>This process affects</h2>${out.map(l => linkRow(l, l.b)).join('') || '<p class="note">No outgoing links.</p>'}</div>
     <div class="card"><h2>This process is affected by</h2>${inn.map(l => linkRow(l, l.a)).join('') || '<p class="note">No incoming links.</p>'}</div>
   </section>
+  ${c.history ? thenNow(c.history) : ''}
   ${problemsFor(id).length ? `<section class="card"><h2>Problems from practice here</h2><p class="note" style="margin:4px 0 8px">Real problems that pass through this process.</p><div>${problemsFor(id).map(probChip).join('')}</div></section>` : ''}
   <section class="grid g2">
     <div class="card"><h2>From the library</h2>${lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'}</div>
@@ -214,6 +215,7 @@ S.forEach(s => {
 });
 DOCLIST.forEach(d => IDX.push({ k: 'Document', t: d.name, sub: [...d.sectors].map(SHORT).join(', ') || `${d.links.length} link${d.links.length === 1 ? '' : 's'}`, h: `#doc/${d.slug}`, x: d.name, w: 5 }));
 L.forEach(l => IDX.push({ k: 'Link', t: `${SHORT(l.a)} → ${SHORT(l.b)}`, sub: l.e, h: `#map/${l.a}`, x: [N[l.a], N[l.b], l.e, l.d].join(' '), w: 1 }));
+S.forEach(st => { const h = D.content[st[0]].history; if (!h) return; h.past.forEach(e => IDX.push({ k: 'History', t: `${e[0]} · ${e[1]}`, sub: SHORT(st[0]), h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); h.today.forEach(e => IDX.push({ k: 'Problem', t: e[0], sub: `${SHORT(st[0])} · today`, h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); });
 PROBS.forEach(p => IDX.push({ k: 'Problem', t: p.title, sub: p.area, h: `#problems/${p.id}`, x: [p.title, p.story, p.fix.join(' '), p.area].join(' '), w: 5 }));
 D.library.forEach(x => IDX.push({ k: x[0], t: x[1], sub: x[2], h: x[5] || `#library`, ext: !!x[5], x: [x[1], x[2], x[4], x[0]].join(' '), w: 3 }));
 
@@ -237,15 +239,34 @@ const hitAttrs = e => `href="${esc(e.h)}"${e.ext ? ' target="_blank" rel="noopen
 views.search = q => {
   const r = search(q), groups = {};
   r.forEach(e => (groups[e.k] = groups[e.k] || []).push(e));
-  const order = ['Process', 'Problem', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
+  const order = ['Process', 'Problem', 'History', 'Document', 'Rule', 'Step', 'Link', 'Fact'];
   const keys = Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
   return `<section><span class="eyebrow">Search</span><h1 style="margin-top:6px">${r.length} result${r.length === 1 ? '' : 's'} for “${esc(q)}”</h1>${r.length ? '' : '<p class="lead">Try a shorter word, a document name (PSUR, SmPC, CTD) or a GxP (GMP, GVP). Or <a href="#library">browse the library</a>.</p>'}</section>
   ${keys.map(k => `<section class="card sgroup"><h2>${esc(k === 'Process' ? 'Processes' : k + (k.endsWith('s') ? '' : 's'))} <span class="pill">${groups[k].length}</span></h2>${groups[k].map(e => `<a class="hit" ${hitAttrs(e)}><div class="t">${mark(e.t, q)}</div><div class="note">${mark(e.sub || '', q)}</div></a>`).join('')}</section>`).join('')}`;
 };
 
+function pastItem(h, sec) {
+  return `<li class="hev"><span class="yr">${esc(h[0])}</span><div><h3>${esc(h[1])}${sec ? ` <a class="chip" href="#sector/${sec}">${esc(SHORT(sec))}</a>` : ''}</h3>
+    <dl><dt>Problem</dt><dd>${esc(h[2])}</dd><dt>What was done</dt><dd>${esc(h[3])}</dd><dt>Result</dt><dd>${esc(h[4])}</dd></dl></div></li>`;
+}
+function thenNow(H) {
+  return `<section class="grid g2 thennow">
+    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p><ol class="hist">${H.past.map(h => pastItem(h)).join('')}</ol></div>
+    <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">What is still unsolved, possible solutions, and what happens if nothing changes.</p>${H.today.map(t => `<div class="today"><h3>${esc(t[0])}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('')}</div>
+  </section><p class="note">History and today's problems are a first draft for review. Check dates and figures against official sources before quoting them.</p>`;
+}
+views.history = () => {
+  const all = [];
+  S.forEach(st => ((D.content[st[0]].history || {}).past || []).forEach(h => all.push([h, st[0]])));
+  all.sort((a, b) => parseInt(a[0][0]) - parseInt(b[0][0]));
+  return `<section><h1>History of the industry</h1><p class="lead">${all.length} turning points, oldest first. Each one began as a problem in one process and changed the rules for others.</p></section>
+  <section class="card"><ol class="hist">${all.map(([h, sec]) => pastItem(h, sec)).join('')}</ol></section>
+  <p class="note">A first draft for review. Check dates and figures against official sources before quoting them.</p>`;
+};
+
 views.problems = sel => {
   const areas = [...new Set(PROBS.map(p => p.area))];
-  return `<section><h1>Problems from practice</h1><p class="lead">Real problems met in regulatory, distribution and pharmacy work. Each one is traced across the lifecycle map, with what goes wrong and how to fix it.</p></section>
+  return `<section><h1>Problems from practice</h1><p class="lead">Real problems met in regulatory, distribution and pharmacy work. Each one is traced across the lifecycle map, with what goes wrong and how to fix it.</p><p style="margin-top:12px"><a class="btn" href="#history">See the history of past problems and solutions</a></p></section>
   ${areas.map(a => `<section><h2 style="margin-bottom:12px">${esc(a)}</h2><div class="grid g2">${PROBS.filter(p => p.area === a).map(p => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
     <p class="eyebrow" style="margin-top:14px">How to fix it</p><ul class="fix">${p.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p class="eyebrow" style="margin-top:10px">Documents involved</p><div>${p.docs.map(docChip).join('')}</div>
@@ -373,13 +394,13 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
+const TITLES = { home: '', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';
   app.classList.toggle('wide', v === 'map');
   app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
-  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v === 'history' ? 'problems' : v;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   const t = v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
   document.title = t ? `${t} · Elixus` : 'Elixus';
