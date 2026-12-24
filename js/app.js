@@ -219,7 +219,7 @@ S.forEach(s => {
 DOCLIST.forEach(d => IDX.push({ k: 'Document', t: d.name, sub: [...d.sectors].map(SHORT).join(', ') || `${d.links.length} link${d.links.length === 1 ? '' : 's'}`, h: `#doc/${d.slug}`, x: d.name, w: 5 }));
 L.forEach(l => IDX.push({ k: 'Link', t: `${SHORT(l.a)} → ${SHORT(l.b)}`, sub: l.e, h: `#map/${l.a}`, x: [N[l.a], N[l.b], l.e, l.d].join(' '), w: 1 }));
 SECS.forEach(x => IDX.push({ k: 'Section', t: x[1], sub: x[3], h: `#section/${x[0]}`, x: [x[1], x[3]].join(' '), w: 7 }));
-S.forEach(st => { const h = D.content[st[0]].history; if (!h) return; h.past.forEach(e => IDX.push({ k: 'History', t: `${e[0]} · ${e[1]}`, sub: SHORT(st[0]), h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); h.today.forEach(e => IDX.push({ k: 'Problem', t: e[0], sub: `${SHORT(st[0])} · today`, h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); });
+S.forEach(st => { const h = D.content[st[0]].history; if (!h) return; h.past.forEach(e => IDX.push({ k: 'History', t: `${e.y} · ${e.t}`, sub: SHORT(st[0]), h: `#sector/${st[0]}`, x: [e.y, e.t, e.problem, e.found, e.done, e.result].join(' '), w: 3 })); h.today.forEach(e => IDX.push({ k: 'Problem', t: e[0], sub: `${SHORT(st[0])} · today`, h: `#sector/${st[0]}`, x: e.join(' '), w: 3 })); });
 PROBS.forEach(p => IDX.push({ k: 'Problem', t: p.title, sub: p.area, h: `#problems/${p.id}`, x: [p.title, p.story, p.fix.join(' '), p.area].join(' '), w: 5 }));
 D.library.forEach(x => IDX.push({ k: x[0], t: x[1], sub: x[2], h: x[5] || `#library`, ext: !!x[5], x: [x[1], x[2], x[4], x[0]].join(' '), w: 3 }));
 
@@ -250,22 +250,23 @@ views.search = q => {
 };
 
 function pastItem(h, sec) {
-  return `<li class="hev"><span class="yr">${esc(h[0])}</span><div><h3>${esc(h[1])}${sec ? ` <a class="chip" href="#sector/${sec}">${esc(SHORT(sec))}</a>` : ''}</h3>
-    <dl><dt>Problem</dt><dd>${esc(h[2])}</dd><dt>What was done</dt><dd>${esc(h[3])}</dd><dt>Result</dt><dd>${esc(h[4])}</dd></dl></div></li>`;
+  return `<li class="hev"><span class="yr">${esc(h.y)}</span><div><h3>${esc(h.t)}${sec ? ` <a class="chip" href="#sector/${sec}">${esc(SHORT(sec))}</a>` : ''}</h3>
+    <dl><dt>Problem</dt><dd>${esc(h.problem)}</dd>${h.found ? `<dt>How it was found</dt><dd>${esc(h.found)}</dd>` : ''}<dt>What was done</dt><dd>${esc(h.done)}</dd><dt>Result</dt><dd>${esc(h.result)}</dd></dl>
+    ${h.src && h.src.length ? `<p class="src"><span>Sources:</span> ${h.src.map((x, k) => `<a href="${esc(x[1])}" target="_blank" rel="noopener">[${k + 1}] ${esc(x[0])}</a>`).join(' ')}</p>` : ''}</div></li>`;
 }
 function thenNow(H) {
   return `<section class="grid g2 thennow">
-    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p><ol class="hist">${H.past.map(h => pastItem(h)).join('')}</ol></div>
+    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${H.past.length ? `<ol class="hist">${H.past.map(h => pastItem(h)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
     <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">What is still unsolved, possible solutions, and what happens if nothing changes.</p>${H.today.map(t => `<div class="today"><h3>${esc(t[0])}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('')}</div>
-  </section><p class="note">History and today's problems are a first draft for review. Check dates and figures against official sources before quoting them.</p>`;
+  </section><p class="note">History entries cite their sources. ${esc(H.basis || '')}</p>`;
 }
 views.history = () => {
   const all = [];
   S.forEach(st => ((D.content[st[0]].history || {}).past || []).forEach(h => all.push([h, st[0]])));
-  all.sort((a, b) => parseInt(a[0][0]) - parseInt(b[0][0]));
+  all.sort((a, b) => parseInt(a[0].y) - parseInt(b[0].y));
   return `<section><h1>History of the industry</h1><p class="lead">${all.length} turning points, oldest first. Each one began as a problem in one process and changed the rules for others.</p></section>
   <section class="card"><ol class="hist">${all.map(([h, sec]) => pastItem(h, sec)).join('')}</ol></section>
-  <p class="note">A first draft for review. Check dates and figures against official sources before quoting them.</p>`;
+  <p class="note">Each entry links to its sources: official pages of regulators and peer-reviewed articles.</p>`;
 };
 
 views.sections = () => `<section><h1>Sections</h1><p class="lead">The life of a medicine in ${SECS.length} sections, from research to what happens after the expiry date. Each section groups its processes, history, problems and documents.</p></section>
@@ -276,7 +277,7 @@ views.section = sid => {
   const k = SECS.findIndex(y => y[0] === sid), prev = SECS[k - 1], next = SECS[k + 1];
   const past = [], today = [];
   x.ids.forEach(i => { const h = D.content[i].history; if (h) { h.past.forEach(e => past.push([e, i])); h.today.forEach(e => today.push([e, i])); } });
-  past.sort((a, b) => parseInt(a[0][0]) - parseInt(b[0][0]));
+  past.sort((a, b) => parseInt(a[0].y) - parseInt(b[0].y));
   const own = PROBS.filter(p => p.section === sid), also = PROBS.filter(p => p.section !== sid && p.path.some(i => x.ids.includes(i)));
   const docs = [...new Set(x.ids.flatMap(i => D.content[i].docs))];
   const outside = L.filter(l => x.ids.includes(l.a) !== x.ids.includes(l.b));
@@ -294,13 +295,14 @@ views.section = sid => {
     <div class="card"><h2>Key documents</h2><div>${docs.map(docChip).join('')}</div></div>
     <div class="card"><h2>Linked sections</h2><p class="note" style="margin:4px 0 8px">${outside.length} links connect this section with others.</p><div>${nb.map(n => `<a class="chip" href="#section/${n}">${esc(PHN[n])}</a>`).join('')}</div></div>
   </section>
-  <p class="note">History and today's problems are a first draft for review.</p>
+  <p class="note">History entries cite their sources. Problems today: Elixus analysis based on those sources and on practice, a draft for review.</p>
   <nav class="pager">${prev ? `<a class="btn" href="#section/${prev[0]}">← ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#section/${next[0]}">${esc(next[1])} →</a>` : ''}</nav>`;
 };
 
 const probCard = (p, sel) => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
     <p class="eyebrow" style="margin-top:14px">How to fix it</p><ul class="fix">${p.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p class="eyebrow" style="margin-top:10px">Documents involved</p><div>${p.docs.map(docChip).join('')}</div>
+    <p class="src"><span>Source:</span> ${esc(p.source || '')}</p>
     <div class="ptool"><span><strong>Tool:</strong> ${esc(p.tool[0])} <span class="pill">${esc(p.tool[1])}</span></span>${p.tool[2] ? `<a class="btn" href="${esc(p.tool[2])}">Open</a>` : ''}<a class="btn" href="#map/${p.path[0]}">Show on map</a></div></article>`;
 
 views.problems = sel => {

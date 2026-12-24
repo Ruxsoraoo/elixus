@@ -651,13 +651,20 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2016",
-      "R&D cost becomes a public debate",
-      "A study estimated about $2.6 billion (2013 dollars) to bring one new medicine to approval, counting failures.",
-      "Companies moved to partnerships, licensing and better target selection, such as genetics-backed targets.",
-      "Costs are still high; most candidates still fail."
-     ]
+     {
+      "y": "2016",
+      "t": "R&D cost becomes a public debate",
+      "problem": "A study estimated about $2.6 billion (2013 dollars) to bring one new medicine to approval, counting failures.",
+      "found": "Researchers analysed confidential R&D cost data from drug companies, counting the cost of failed candidates too.",
+      "done": "Companies moved to partnerships, licensing and better target selection, such as genetics-backed targets.",
+      "result": "Costs are still high; most candidates still fail.",
+      "src": [
+       [
+        "DiMasi, Grabowski, Hansen. J Health Econ 2016;47:20–33",
+        "https://econpapers.repec.org/RePEc:eee:jhecon:v:47:y:2016:i:c:p:20-33"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -665,7 +672,8 @@ window.ELIXUS = {
       "Genetics-backed targets; AI and in silico screening; sharing failed-trial data",
       "Fewer new medicines, high prices"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "PC": {
@@ -699,13 +707,24 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2006",
-      "TGN1412 first-in-human trial, London",
-      "Six healthy volunteers had a severe immune reaction (cytokine storm) after the first doses.",
-      "EMA issued a first-in-human guideline (2007, revised 2017): safer starting doses, one volunteer dosed first.",
-      "First doses are now set more carefully, especially for immune-acting medicines."
-     ]
+     {
+      "y": "2006",
+      "t": "TGN1412 first-in-human trial, London",
+      "problem": "Six healthy volunteers had a severe immune reaction (cytokine storm) after the first doses.",
+      "found": "All volunteers given the drug fell seriously ill within hours. Later work showed why animal tests missed it: in monkeys, the immune cells that caused the reaction lack the drug's target.",
+      "done": "EMA issued a first-in-human guideline (2007, revised 2017): safer starting doses, one volunteer dosed first.",
+      "result": "First doses are now set more carefully, especially for immune-acting medicines.",
+      "src": [
+       [
+        "Pallardy, Hünig. Primate testing of TGN1412: right target, wrong cell. Br J Pharmacol 2010",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2990150"
+       ],
+       [
+        "EMA press release: first-in-man clinical trials guideline (PDF)",
+        "https://ema.europa.eu/documents/press-release/first-man-clinical-trials-guideline-released-public-consultation_en.pdf"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -713,7 +732,8 @@ window.ELIXUS = {
       "3Rs; in silico and cell-based methods; organ-on-chip models",
       "Late failures in trials; continued animal use"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "CL": {
@@ -750,20 +770,38 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "1961",
-      "Thalidomide",
-      "A sleeping pill given in pregnancy caused severe birth defects in thousands of children.",
-      "US Kefauver-Harris Amendments (1962): proof of efficacy and informed consent. Europe passed Directive 65/65/EEC (1965).",
-      "Modern trial and approval rules began here."
-     ],
-     [
-      "1996",
-      "ICH E6 Good Clinical Practice",
-      "Trial standards differed by country.",
-      "One international GCP guideline; revised as E6(R3) with risk-based monitoring.",
-      "Trial data can be accepted across regions."
-     ]
+     {
+      "y": "1961",
+      "t": "Thalidomide",
+      "problem": "A sleeping pill given in pregnancy caused severe birth defects in thousands of children.",
+      "found": "Two doctors, Widukind Lenz in Germany and William McBride in Australia, independently linked the drug to the birth defects in 1961.",
+      "done": "US Kefauver-Harris Amendments (1962) required proof of efficacy from adequate, well-controlled studies. Europe passed Directive 65/65/EEC (1965).",
+      "result": "Modern trial and approval rules began here.",
+      "src": [
+       [
+        "Vargesson. Thalidomide-induced teratogenesis: history and mechanisms. Birth Defects Res C 2015",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4737249"
+       ],
+       [
+        "Greene, Podolsky. Reform, regulation, and pharmaceuticals: the Kefauver–Harris Amendments at 50. NEJM 2012",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4101807"
+       ]
+      ]
+     },
+     {
+      "y": "1996",
+      "t": "ICH E6 Good Clinical Practice",
+      "problem": "Trial standards differed by country.",
+      "found": "",
+      "done": "One international GCP guideline (in force in the EU from January 1997); revised as E6(R2) and E6(R3), with risk-based approaches.",
+      "result": "Trial data can be accepted across regions.",
+      "src": [
+       [
+        "EMA: ICH E6 Good clinical practice, scientific guideline",
+        "https://www.ema.europa.eu/en/ich-e6-r2-good-clinical-practice"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -771,7 +809,8 @@ window.ELIXUS = {
       "Decentralised and risk-based trials (ICH E6(R3)); local trial sites",
       "Evidence gaps for local populations; slower access"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "CMC": {
@@ -808,20 +847,42 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2008",
-      "Contaminated heparin",
-      "A contaminant (oversulfated chondroitin sulfate) in imported heparin was linked to severe reactions and deaths in the US.",
-      "Stricter checks on active substance suppliers and new pharmacopoeia tests.",
-      "Supply-chain audits of API makers became routine."
-     ],
-     [
-      "2018",
-      "Nitrosamines in valsartan",
-      "A probable carcinogen (NDMA) was found in valsartan made after a process change.",
-      "Recalls worldwide; regulators now require nitrosamine risk assessments for medicines.",
-      "A process change upstream became a global recall: a clear example of linked processes."
-     ]
+     {
+      "y": "2008",
+      "t": "Contaminated heparin",
+      "problem": "A contaminant (oversulfated chondroitin sulfate) in imported heparin was linked to severe reactions and deaths in the US.",
+      "found": "A children's hospital in Missouri reported allergic reactions in children on dialysis in January 2008. The CDC then found that 61 of 65 cases had received heparin from one maker.",
+      "done": "FDA required two new screening tests (capillary electrophoresis and proton NMR) for heparin; they entered the USP monograph in June 2008.",
+      "result": "Supply-chain audits of API makers became routine.",
+      "src": [
+       [
+        "CDC MMWR 2008;57(05): acute allergic-type reactions among patients undergoing hemodialysis",
+        "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5705a4.htm"
+       ],
+       [
+        "FDA: Information on heparin",
+        "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-heparin"
+       ]
+      ]
+     },
+     {
+      "y": "2018",
+      "t": "Nitrosamines in valsartan",
+      "problem": "A probable carcinogen (NDMA) was found in valsartan, a blood pressure medicine.",
+      "found": "Detected in mid-2018 in valsartan from one Chinese supplier; an EU inspection then found weaknesses in how the company investigated impurities.",
+      "done": "Recalls; an EU review extended to other sartans; regulators set new requirements to control nitrosamine impurities.",
+      "result": "A problem at one active substance supplier became a worldwide recall: a clear example of linked processes.",
+      "src": [
+       [
+        "EMA: EU inspection finds Zhejiang Huahai site non-compliant (2018)",
+        "https://www.ema.europa.eu/en/news/eu-inspection-finds-zhejiang-huahai-site-non-compliant-manufacture-valsartan"
+       ],
+       [
+        "EMA: lessons learnt from nitrosamines in sartan medicines (2020)",
+        "https://www.ema.europa.eu/fr/news/european-regulators-make-recommendations-drawing-lessons-learnt-presence-nitrosamines-sartan-medicines"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -829,7 +890,8 @@ window.ELIXUS = {
       "GMP upgrade plans; change control linked to variations",
       "Products cannot be registered or certified"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "RA": {
@@ -864,27 +926,48 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "1937",
-      "Elixir Sulfanilamide",
-      "A liquid antibiotic made with a toxic solvent (diethylene glycol) killed more than 100 people in the US.",
-      "The 1938 Federal Food, Drug, and Cosmetic Act required proof of safety before marketing.",
-      "Pre-market review began."
-     ],
-     [
-      "2000s",
-      "One dossier format: the CTD",
-      "Every region asked for a different dossier.",
-      "ICH agreed the Common Technical Document (M4), used by the EU, US and Japan from 2003.",
-      "One dossier can be reused across countries."
-     ],
-     [
-      "2025",
-      "Uzbekistan's reliance route (Decree UP-137)",
-      "Registration repeated reviews already done by strict regulators.",
-      "Medicines approved by listed reference regulators can be registered by reliance from 1 October 2025.",
-      "Faster review; the slow part is now preparing the documents."
-     ]
+     {
+      "y": "1937",
+      "t": "Elixir Sulfanilamide",
+      "problem": "A liquid antibiotic made with a toxic solvent (diethylene glycol) killed more than 100 people in the US.",
+      "found": "Doctors in Tulsa, Oklahoma reported deaths to the American Medical Association, whose laboratory found the toxic solvent. FDA inspectors then traced the shipments.",
+      "done": "The 1938 Federal Food, Drug, and Cosmetic Act required proof of safety before marketing.",
+      "result": "Pre-market review began.",
+      "src": [
+       [
+        "FDA: Sulfanilamide disaster",
+        "https://www.fda.gov/about-fda/histories-product-regulation/sulfanilamide-disaster"
+       ]
+      ]
+     },
+     {
+      "y": "2000s",
+      "t": "One dossier format: the CTD",
+      "problem": "Every region asked for a different dossier.",
+      "found": "",
+      "done": "ICH agreed the Common Technical Document (M4), accepted in the EU, Japan and the US.",
+      "result": "One dossier can be reused across countries.",
+      "src": [
+       [
+        "EMA glossary: Common technical document",
+        "https://www.ema.europa.eu/en/glossary-terms/common-technical-document"
+       ]
+      ]
+     },
+     {
+      "y": "2025",
+      "t": "Uzbekistan's reliance route (Decree UP-137)",
+      "problem": "Registration repeated reviews already done by strict regulators.",
+      "found": "",
+      "done": "Medicines approved by listed reference regulators can be registered by reliance from 1 October 2025.",
+      "result": "Faster review; the slow part is now preparing the documents.",
+      "src": [
+       [
+        "Decree UP-137 of 19 August 2025, national legislation database",
+        "https://lex.uz"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -892,7 +975,8 @@ window.ELIXUS = {
       "Dossier checklists; a document name translator; AI-assisted drafting",
       "Delayed access to medicines"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "PV": {
@@ -928,20 +1012,46 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "1964–1968",
-      "Systems for reporting side effects",
-      "After thalidomide, there was no way to collect side-effect reports.",
-      "The UK started the Yellow Card scheme (1964); WHO started its international drug monitoring programme (1968).",
-      "Spontaneous reporting became the core of drug safety."
-     ],
-     [
-      "2004",
-      "Rofecoxib (Vioxx) withdrawn",
-      "A widely used painkiller raised heart attack risk.",
-      "Stronger rules: US FDA Amendments Act (2007) and new EU pharmacovigilance legislation (2010, applied 2012) with risk management plans.",
-      "Safety is monitored for the whole life of a medicine."
-     ]
+     {
+      "y": "1964–1968",
+      "t": "Systems for reporting side effects",
+      "problem": "After thalidomide, there was no way to collect side-effect reports.",
+      "found": "Thalidomide's harm was spotted by individual doctors; no shared reporting system existed.",
+      "done": "The UK started the Yellow Card scheme (1964); WHO started its international drug monitoring programme (1968).",
+      "result": "Spontaneous reporting became the core of drug safety.",
+      "src": [
+       [
+        "MHRA: Yellow Card scheme 50th anniversary",
+        "https://www.gov.uk/government/news/yellow-card-scheme-looks-to-the-future-at-50th-anniversary-forum"
+       ],
+       [
+        "WHO Programme for International Drug Monitoring",
+        "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance/networks/pidm"
+       ]
+      ]
+     },
+     {
+      "y": "2004",
+      "t": "Rofecoxib (Vioxx) withdrawn",
+      "problem": "A widely used painkiller raised heart attack risk.",
+      "found": "A placebo-controlled trial (APPROVe), testing the drug against colon polyps, showed more heart attacks and strokes after 18 months. Merck withdrew it worldwide on 30 September 2004.",
+      "done": "Stronger rules: the US FDA Amendments Act (2007) and new EU pharmacovigilance legislation, in operation from July 2012, with a new safety committee (PRAC).",
+      "result": "Safety is monitored for the whole life of a medicine.",
+      "src": [
+       [
+        "FDA: Vioxx (rofecoxib) questions and answers",
+        "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/vioxx-rofecoxib-questions-and-answers"
+       ],
+       [
+        "EMA statement following withdrawal of Vioxx",
+        "https://www.ema.europa.eu/es/news/european-medicines-agency-statement-following-withdrawal-vioxx-rofecoxib"
+       ],
+       [
+        "EMA: new pharmacovigilance legislation comes into operation (2012)",
+        "https://www.ema.europa.eu/en/news/new-pharmacovigilance-legislation-comes-operation"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -949,7 +1059,8 @@ window.ELIXUS = {
       "Pharmacist training; simple reporting tools; ADR reporting as a licence condition (planned under UP-137)",
       "Safety signals are missed"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "SC": {
@@ -984,13 +1095,20 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2011",
-      "EU Falsified Medicines Directive",
-      "Falsified medicines entered the legal supply chain.",
-      "Directive 2011/62/EU; from February 2019 most prescription packs carry a unique code and tamper seal.",
-      "Each pack can be checked before it is dispensed."
-     ]
+     {
+      "y": "2011",
+      "t": "EU Falsified Medicines Directive",
+      "problem": "Falsified medicines entered the legal supply chain.",
+      "found": "",
+      "done": "Directive 2011/62/EU; from February 2019 most prescription packs carry a unique code and tamper seal.",
+      "result": "Each pack can be checked before it is dispensed.",
+      "src": [
+       [
+        "EMA: new safety features for medicines sold in the EU",
+        "https://www.ema.europa.eu/en/news/new-safety-features-medicines-sold-eu"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -998,7 +1116,8 @@ window.ELIXUS = {
       "Digital marking and pack checks; a second qualified distributor; planned contract hand-overs",
       "Patient harm and shortages"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "MA": {
@@ -1032,20 +1151,34 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "1993",
-      "Australia requires economic evaluation",
-      "Payers had no way to judge value for money.",
-      "Australia's PBAC made cost-effectiveness evidence mandatory for listing (1993); England founded NICE (1999).",
-      "HTA spread worldwide."
-     ],
-     [
-      "2025",
-      "EU joint clinical assessments",
-      "Each EU country assessed the same evidence separately.",
-      "The EU HTA Regulation applies from January 2025, starting with cancer medicines and advanced therapies.",
-      "One shared clinical assessment for the EU."
-     ]
+     {
+      "y": "1993",
+      "t": "Australia requires economic evaluation",
+      "problem": "Payers had no way to judge value for money.",
+      "found": "",
+      "done": "Australia's PBAC made cost-effectiveness evidence mandatory for listing (1993); England founded NICE (1999).",
+      "result": "HTA spread worldwide.",
+      "src": [
+       [
+        "Australian Prescriber: Economic analysis, is it working?",
+        "https://www.nps.org.au/australian-prescriber/articles/economic-analysis-is-it-working"
+       ]
+      ]
+     },
+     {
+      "y": "2025",
+      "t": "EU joint clinical assessments",
+      "problem": "Each EU country assessed the same evidence separately.",
+      "found": "",
+      "done": "The EU HTA Regulation applies from January 2025, starting with cancer medicines and advanced therapies.",
+      "result": "One shared clinical assessment for the EU.",
+      "src": [
+       [
+        "EMA: new EU rules for health technology assessments become effective",
+        "https://www.ema.europa.eu/en/news/new-eu-rules-health-technology-assessments-become-effective"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -1053,7 +1186,8 @@ window.ELIXUS = {
       "HTA, price negotiation, reliance on other countries' assessments",
       "Patients go without effective treatment"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "MED": {
@@ -1085,22 +1219,15 @@ window.ELIXUS = {
     0
    ],
    "history": {
-    "past": [
-     [
-      "2010",
-      "Transparency of payments",
-      "Payments from companies to doctors were hidden.",
-      "The US Physician Payments Sunshine Act (2010) made companies report them publicly.",
-      "Medical affairs work became more transparent."
-     ]
-    ],
+    "past": [],
     "today": [
      [
       "Doctors get information from many unchecked sources",
       "Clear medical information services; plain-language summaries",
       "Wrong use of medicines"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "MK": {
@@ -1134,13 +1261,20 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2012",
-      "Off-label promotion settlement",
-      "Medicines were promoted for uses that were not approved.",
-      "GSK agreed to pay $3 billion in the US (2012), the largest settlement of its kind at the time.",
-      "Stricter medical, legal and regulatory review of promotion."
-     ]
+     {
+      "y": "2012",
+      "t": "Off-label promotion settlement",
+      "problem": "Medicines were promoted for uses that were not approved.",
+      "found": "Whistleblower lawsuits under the US False Claims Act, followed by a federal investigation.",
+      "done": "GSK agreed to pay $3 billion in the US (2012), the largest settlement of its kind at the time.",
+      "result": "Stricter medical, legal and regulatory review of promotion.",
+      "src": [
+       [
+        "US Department of Justice press release, 2 July 2012",
+        "https://www.justice.gov/archives/opa/pr/glaxosmithkline-plead-guilty-and-pay-3-billion-resolve-fraud-allegations-and-failure-report"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -1148,7 +1282,8 @@ window.ELIXUS = {
       "Clear codes for digital promotion; review of every post against the label",
       "Misleading claims reach patients"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "SL": {
@@ -1181,13 +1316,20 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2010",
-      "Transparency of payments",
-      "Hidden payments could influence prescribing.",
-      "The US Sunshine Act (2010) and industry codes limited gifts and made payments public.",
-      "Sales relies more on data and less on gifts."
-     ]
+     {
+      "y": "2013",
+      "t": "Payments to doctors made public",
+      "problem": "Hidden payments from companies could influence prescribing.",
+      "found": "",
+      "done": "US rules under the Physician Payments Sunshine Act (final rule February 2013) made companies report payments to doctors every year.",
+      "result": "Sales relies more on data and less on gifts.",
+      "src": [
+       [
+        "AAMC: The Physician Payments Sunshine Act",
+        "https://www.aamc.org/about-us/mission-areas/biomedical-research/conflicts-of-interest/sunshine-act"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -1195,7 +1337,8 @@ window.ELIXUS = {
       "Planned contract hand-overs; shared demand data",
       "Shortages and expired stock"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "AI": {
@@ -1257,20 +1400,34 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2020",
-      "AlphaFold 2 solves protein structure prediction",
-      "Most drug targets had no experimental 3D structure.",
-      "AlphaFold 2 predicted structures with near-experimental accuracy at CASP14; a public database followed.",
-      "Docking no longer needs a crystal structure for every target."
-     ],
-     [
-      "2026",
-      "FDA and EMA set joint AI principles",
-      "AI was used in submissions without shared rules.",
-      "FDA and EMA published 10 guiding principles of good AI practice (January 2026).",
-      "A common basis for future guidance; not yet binding."
-     ]
+     {
+      "y": "2020",
+      "t": "AlphaFold 2 solves protein structure prediction",
+      "problem": "Most drug targets had no experimental 3D structure.",
+      "found": "Measured in the blind CASP14 assessment, where predictions are compared with experimental structures not yet published.",
+      "done": "AlphaFold 2 predicted structures with near-experimental accuracy at CASP14; a public database followed.",
+      "result": "Docking no longer needs a crystal structure for every target.",
+      "src": [
+       [
+        "Jumper et al. Highly accurate protein structure prediction with AlphaFold. Nature 2021;596",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/"
+       ]
+      ]
+     },
+     {
+      "y": "2026",
+      "t": "FDA and EMA set joint AI principles",
+      "problem": "AI was used in submissions without shared rules.",
+      "found": "",
+      "done": "FDA and EMA published 10 guiding principles of good AI practice (January 2026).",
+      "result": "A common basis for future guidance; not yet binding.",
+      "src": [
+       [
+        "FDA–EMA Guiding principles of good AI practice in drug development (PDF)",
+        "https://www.ema.europa.eu/en/documents/other/guiding-principles-good-ai-practice-drug-development_en.pdf"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -1278,7 +1435,8 @@ window.ELIXUS = {
       "Validate models for a stated context of use; confirm hits in the lab",
       "Hype and lost trust if results stay weak"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "EOL": {
@@ -1333,13 +1491,20 @@ window.ELIXUS = {
    "factsNote": "General background for review. Check each point against its source before quoting it.",
    "history": {
     "past": [
-     [
-      "2004",
-      "EU collection systems for unused medicines",
-      "Unused medicines were thrown away with household waste.",
-      "Directive 2004/27/EC added Article 127b: every EU country must have a collection system.",
-      "Pharmacy take-back schemes across the EU."
-     ]
+     {
+      "y": "2004",
+      "t": "EU collection systems for unused medicines",
+      "problem": "Unused medicines were thrown away with household waste.",
+      "found": "",
+      "done": "Directive 2004/27/EC added Article 127b: every EU country must have a collection system.",
+      "result": "Pharmacy take-back schemes across the EU.",
+      "src": [
+       [
+        "Directive 2001/83/EC, Article 127b (legislation.gov.uk)",
+        "https://www.legislation.gov.uk/eudr/2001/83/article/127b/data.html"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -1347,7 +1512,8 @@ window.ELIXUS = {
       "Pharmacy collection points; disposal advice in the leaflet; FEFO to cut waste",
       "Pollution of water and soil; harm to animals; antimicrobial resistance"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   },
   "PAT": {
@@ -1381,20 +1547,38 @@ window.ELIXUS = {
    ],
    "history": {
     "past": [
-     [
-      "2004",
-      "Leaflets tested with patients",
-      "Patient leaflets were written for experts and hard to understand.",
-      "EU Directive 2004/27/EC required leaflets to be tested with patients before approval.",
-      "Clearer leaflets in plain language."
-     ],
-     [
-      "2012",
-      "Patients can report side effects directly",
-      "Only health professionals could report in many EU countries.",
-      "The EU pharmacovigilance legislation (2010, applied 2012) let patients report directly everywhere in the EU.",
-      "More reports, and new kinds of safety signals."
-     ]
+     {
+      "y": "2004",
+      "t": "Leaflets tested with patients",
+      "problem": "Patient leaflets were written for experts and hard to understand.",
+      "found": "",
+      "done": "EU Directive 2004/27/EC required leaflets to be tested with patients before approval.",
+      "result": "Clearer leaflets in plain language.",
+      "src": [
+       [
+        "Directive 2004/27/EC (PDF), Article 59(3)",
+        "https://eudravigilance.ema.europa.eu/human/docs/Directives/Dir_2004_27_20040430_EN.pdf"
+       ]
+      ]
+     },
+     {
+      "y": "2012",
+      "t": "Patients can report side effects directly",
+      "problem": "Only health professionals could report in many EU countries.",
+      "found": "",
+      "done": "The EU pharmacovigilance legislation, in operation from July 2012, introduced direct reporting by patients.",
+      "result": "More reports, and new kinds of safety signals.",
+      "src": [
+       [
+        "EMA: new pharmacovigilance legislation comes into operation (2012)",
+        "https://www.ema.europa.eu/en/news/new-pharmacovigilance-legislation-comes-operation"
+       ],
+       [
+        "MHRA: UK patients have reported to the Yellow Card scheme since 2005",
+        "https://www.gov.uk/government/news/yellow-card-scheme-looks-to-the-future-at-50th-anniversary-forum"
+       ]
+      ]
+     }
     ],
     "today": [
      [
@@ -1407,7 +1591,8 @@ window.ELIXUS = {
       "Easy reporting through an app or the pharmacy; awareness campaigns",
       "Safety problems are found late"
      ]
-    ]
+    ],
+    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
    }
   }
  },
@@ -1880,7 +2065,8 @@ window.ELIXUS = {
     "Planned for phase 3",
     ""
    ],
-   "section": "rg"
+   "section": "rg",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "document-names",
@@ -1904,7 +2090,8 @@ window.ELIXUS = {
     "In progress: send local names to add",
     "#documents"
    ],
-   "section": "rg"
+   "section": "rg",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "registration-samples",
@@ -1930,7 +2117,8 @@ window.ELIXUS = {
     "Live",
     "#practice"
    ],
-   "section": "rg"
+   "section": "rg",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "unreported-changes",
@@ -1958,7 +2146,8 @@ window.ELIXUS = {
     "Live",
     "#practice"
    ],
-   "section": "rg"
+   "section": "rg",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "tender-switch",
@@ -1985,7 +2174,8 @@ window.ELIXUS = {
     "Planned",
     ""
    ],
-   "section": "mk"
+   "section": "mk",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "exclusive-distributor",
@@ -2011,7 +2201,8 @@ window.ELIXUS = {
     "Planned",
     ""
    ],
-   "section": "ds"
+   "section": "ds",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "falsified",
@@ -2037,7 +2228,8 @@ window.ELIXUS = {
     "Planned for phase 3",
     ""
    ],
-   "section": "ds"
+   "section": "ds",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "fefo",
@@ -2061,7 +2253,8 @@ window.ELIXUS = {
     "Live",
     "#practice/fefo"
    ],
-   "section": "ds"
+   "section": "ds",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "household-disposal",
@@ -2088,7 +2281,8 @@ window.ELIXUS = {
     "Live",
     "#sector/EOL"
    ],
-   "section": "el"
+   "section": "el",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   },
   {
    "id": "environment-animals",
@@ -2116,7 +2310,8 @@ window.ELIXUS = {
     "Live",
     "#sector/EOL"
    ],
-   "section": "el"
+   "section": "el",
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
   }
  ],
  "fefo": [
