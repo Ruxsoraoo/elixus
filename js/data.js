@@ -2066,7 +2066,18 @@ window.ELIXUS = {
     ""
    ],
    "section": "rg",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "some",
+    "global": "In the EU, 13 of 52 centralised applications (25%) received major objections on quality at day 120, and 1,959 quality questions were raised in total, about 38 per application. How long companies spend gathering documents has not been published.",
+    "src": [
+     [
+      "Review of quality concerns raised at day 120 for EU centralised applications. J Pharm Pharm Sci 2009",
+      "https://www.pubmed.gov/19732496/"
+     ]
+    ],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "document-names",
@@ -2091,7 +2102,13 @@ window.ELIXUS = {
     "#documents"
    ],
    "section": "rg",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "none",
+    "global": "No published data. To measure: count how many questions per dossier are only about what a document is called.",
+    "src": [],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "registration-samples",
@@ -2118,7 +2135,13 @@ window.ELIXUS = {
     "#practice"
    ],
    "section": "rg",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "none",
+    "global": "No published data. To measure: compare registration samples with commercial batches (pack, label, site) for a set of products.",
+    "src": [],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "unreported-changes",
@@ -2147,7 +2170,18 @@ window.ELIXUS = {
     "#practice"
    ],
    "section": "rg",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "some",
+    "global": "Changes after approval are frequent and slow to approve worldwide. In one company's data (2016–2020), 790 manufacturing changes needed 3,575 submissions in 97 countries, and approval can take 3–5 years. During that time the product on the market and the registered dossier can differ.",
+    "src": [
+     [
+      "Deavin et al. A global industry survey on post-approval change management and use of reliance. Ther Innov Regul Sci 2024",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11682004"
+     ]
+    ],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "tender-switch",
@@ -2175,7 +2209,13 @@ window.ELIXUS = {
     ""
    ],
    "section": "mk",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "none",
+    "global": "No published data for Uzbekistan. To measure: count supplier changes per year in public hospital tenders from procurement records.",
+    "src": [],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "exclusive-distributor",
@@ -2202,7 +2242,13 @@ window.ELIXUS = {
     ""
    ],
    "section": "ds",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "none",
+    "global": "No published data for Uzbekistan. To measure: the share of registered products sold through a single distributor.",
+    "src": [],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "falsified",
@@ -2229,7 +2275,18 @@ window.ELIXUS = {
     ""
    ],
    "section": "ds",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "strong",
+    "global": "About 10.5% of medicine samples tested in low- and middle-income countries were substandard or falsified (more than 100 studies, about 48,000 samples, 88 countries). 21% of reports to WHO came from the European Region, which includes Central Asia.",
+    "src": [
+     [
+      "WHO: 1 in 10 medical products in developing countries is substandard or falsified (2017)",
+      "https://www.who.int/news/item/28-11-2017-1-in-10-medical-products-in-developinG-countries-is-substandard-or-falsified"
+     ]
+    ],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "fefo",
@@ -2254,7 +2311,18 @@ window.ELIXUS = {
     "#practice/fefo"
    ],
    "section": "ds",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "some",
+    "global": "In public supply chains in Western Ethiopia, 5% of medicines expired before use; poor store management was the main factor, and first-in-first-out was often not enforced. How often expired or near-expiry packs are dispensed at the counter has not been measured.",
+    "src": [
+     [
+      "Diriba et al. Expired medicines in the public pharmaceutical supply chains of Western Ethiopia. BMC Health Serv Res 2023",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367394/"
+     ]
+    ],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "household-disposal",
@@ -2282,7 +2350,18 @@ window.ELIXUS = {
     "#sector/EOL"
    ],
    "section": "el",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "strong",
+    "global": "A review of 61 studies from 27 countries found that only 13% of people dispose of unused medicines correctly. Household bins were reported in every study, by up to 97% of people.",
+    "src": [
+     [
+      "Chit et al. Global patterns of household medicine storage and disposal: systematic review and meta-analysis. J Pharm Policy Pract 2026",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12821371/"
+     ]
+    ],
+    "local": "Not measured yet in Uzbekistan."
+   }
   },
   {
    "id": "environment-animals",
@@ -2311,7 +2390,18 @@ window.ELIXUS = {
     "#sector/EOL"
    ],
    "section": "el",
-   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added."
+   "source": "From the author's professional practice in Uzbekistan (regulatory, distribution and pharmacy work). Anonymised examples to be added.",
+   "freq": {
+    "level": "strong",
+    "global": "In 1,052 river sites in 104 countries, 25.7% had at least one medicine above the level considered safe for aquatic life or of concern for antibiotic resistance.",
+    "src": [
+     [
+      "Wilkinson et al. Pharmaceutical pollution of the world's rivers. PNAS 2022",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872717"
+     ]
+    ],
+    "local": "Not measured yet in Uzbekistan."
+   }
   }
  ],
  "fefo": [

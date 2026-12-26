@@ -206,3 +206,7 @@ p.src a{margin-right:8px;text-decoration:none}
 p.src a:hover{text-decoration:underline}
 .card.pil{border-top:4px solid var(--c)}
 .card.pil .eyebrow{color:var(--c)}
+.freq{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--bg2,rgba(0,0,0,.03))}
+.freq p{margin:4px 0}
+.lv{display:inline-block;font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.lv.ok{background:#dcefe6;color:#1f6b4a}.lv.mid{background:#f6ead2;color:#8a5a12}.lv.no{background:#eee;color:#666}

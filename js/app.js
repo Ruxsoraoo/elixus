@@ -311,15 +311,19 @@ views.section = sid => {
   <nav class="pager">${prev ? `<a class="btn" href="#section/${prev[0]}">← ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#section/${next[0]}">${esc(next[1])} →</a>` : ''}</nav>`;
 };
 
+const LV = { strong: ['Measured worldwide', 'ok'], some: ['Partly measured', 'mid'], none: ['Not measured yet', 'no'] };
+const freqHtml = f => !f ? '' : `<div class="freq"><p class="eyebrow">How often it happens <span class="lv ${LV[f.level][1]}">${LV[f.level][0]}</span></p><p>${esc(f.global)}</p>${f.src.length ? `<p class="src"><span>Sources:</span> ${f.src.map((x, k) => `<a href="${esc(x[1])}" target="_blank" rel="noopener">[${k + 1}] ${esc(x[0])}</a>`).join(' ')}</p>` : ''}<p class="note" style="margin:6px 0 0">Uzbekistan: ${esc(f.local)}</p></div>`;
+const freqTable = () => `<section class="card"><h2>How often each problem happens</h2><p class="note" style="margin:4px 0 10px">What published studies show, and where there is no data yet. Problems with no data need a local survey or records review.</p><div class="mxwrap"><table class="req"><tr><th>Problem</th><th>Evidence</th><th>What the data show</th></tr>${['strong', 'some', 'none'].flatMap(l => PROBS.filter(p => p.freq && p.freq.level === l)).map(p => `<tr><td><a href="#problems/${p.id}">${esc(p.title)}</a></td><td><span class="lv ${LV[p.freq.level][1]}">${LV[p.freq.level][0]}</span></td><td>${esc(p.freq.global)}</td></tr>`).join('')}</table></div></section>`;
 const probCard = (p, sel) => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
     <p class="eyebrow" style="margin-top:14px">How to fix it</p><ul class="fix">${p.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p class="eyebrow" style="margin-top:10px">Documents involved</p><div>${p.docs.map(docChip).join('')}</div>
-    <p class="src"><span>Source:</span> ${esc(p.source || '')}</p>
+    ${freqHtml(p.freq)}<p class="src"><span>Source of the problem:</span> ${esc(p.source || '')}</p>
     <div class="ptool"><span><strong>Tool:</strong> ${esc(p.tool[0])} <span class="pill">${esc(p.tool[1])}</span></span>${p.tool[2] ? `<a class="btn" href="${esc(p.tool[2])}">Open</a>` : ''}<a class="btn" href="#map/${p.path[0]}">Show on map</a></div></article>`;
 
 views.problems = sel => {
   const secs = SECS.filter(x => PROBS.some(p => p.section === x[0]));
   return `<section><h1>Problems from practice</h1><p class="lead">Real problems met in regulatory, distribution and pharmacy work. Each one is traced across the lifecycle map, with what goes wrong and how to fix it.</p><p style="margin-top:12px"><a class="btn" href="#history">See the history of past problems and solutions</a></p></section>
+  ${freqTable()}
   ${secs.map(x => `<section><h2 style="margin-bottom:12px"><a href="#section/${x[0]}" style="color:inherit">${esc(x[1])}</a></h2><div class="grid g2">${PROBS.filter(p => p.section === x[0]).map(p => `${probCard(p, sel)}`).join('')}</div></section>`).join('')}
   <section class="card"><h2>Add a problem</h2><p class="note">These cases come from practice and are a first draft. Each will get a real, anonymised example. Know another problem that crosses departments? It can be added here.</p></section>`;
 };
