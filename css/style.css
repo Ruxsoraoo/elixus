@@ -246,3 +246,15 @@ table.mx th.rowh .code{font-family:var(--f-mono);font-size:.7rem;color:var(--mut
 nav.main a{padding:6px 7px;font-size:.92rem}
 .search{flex:0 1 200px}
 .maphint{display:none}
+/* grouped menu */
+nav.main{gap:2px;flex-wrap:nowrap}
+.grp{position:relative}
+.gbtn{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:.95rem;padding:7px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.gbtn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7}
+.gbtn[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
+.gbtn:hover,.gbtn.on,.gbtn[aria-expanded="true"]{color:var(--ink);background:var(--accent-soft)}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.12);padding:6px;z-index:20;display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+nav.main .menu a{padding:8px 10px;font-size:.92rem}
+.search{flex:0 1 220px}
+@media (max-width:640px){header.top .bar{flex-wrap:wrap;row-gap:8px}nav.main{order:3;width:100%;justify-content:space-between}.gbtn{padding:7px 8px;font-size:.9rem}.grp:last-child .menu{left:auto;right:0}.search{flex:1 1 140px}}

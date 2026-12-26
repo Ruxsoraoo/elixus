@@ -54,6 +54,15 @@ const neighbours = id => new Set(L.filter(l => l.a === id || l.b === id).map(l =
 /* ---------- views ---------- */
 const howto = (items, ex) => `<details class="howto" open><summary>How to read this</summary><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>${ex ? `<p class="hex"><strong>Example:</strong> ${ex}</p>` : ''}</details>`;
 const EST = 'Link strengths (1 to 3) are Elixus estimates from the process interdependency matrix, not measured data. They will be corrected as practice data come in.';
+function closeMenus(except) { document.querySelectorAll('#nav .grp').forEach(g => { if (g === except) return; g.querySelector('.gbtn').setAttribute('aria-expanded', 'false'); g.querySelector('.menu').hidden = true; }); }
+document.querySelectorAll('#nav .grp').forEach(g => { const b = g.querySelector('.gbtn'), m = g.querySelector('.menu');
+  b.addEventListener('click', e => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true'; closeMenus(g); b.setAttribute('aria-expanded', String(!open)); m.hidden = open; if (!open) m.querySelector('a').focus({ preventScroll: true }); });
+  g.addEventListener('keydown', e => { const as = [...m.querySelectorAll('a')], i = as.indexOf(document.activeElement);
+    if (e.key === 'Escape') { closeMenus(); b.focus(); }
+    if (e.key === 'ArrowDown' && !m.hidden) { e.preventDefault(); as[(i + 1) % as.length].focus(); }
+    if (e.key === 'ArrowUp' && !m.hidden) { e.preventDefault(); as[(i - 1 + as.length) % as.length].focus(); } });
+  m.addEventListener('click', () => closeMenus()); });
+document.addEventListener('click', e => { if (!e.target.closest('#nav')) closeMenus(); });
 const views = {};
 
 const pillars = () => `<section class="grid g3 pillars">
@@ -498,7 +507,9 @@ function render() {
   if (!views[v]) v = 'notfound';
   app.classList.toggle('wide', v === 'map');
   app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
-  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' || v === 'names' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
+  document.querySelectorAll('#nav .grp').forEach(g => g.querySelector('.gbtn').classList.toggle('on', !!g.querySelector(`a[data-v="${nav}"]`)));
+  closeMenus();
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   const t = v === 'section' && SEC[arg] ? SEC[arg].name : v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
   document.title = t ? `${t} · Elixus` : 'Elixus';
