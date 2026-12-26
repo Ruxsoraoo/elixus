@@ -207,7 +207,22 @@ views.library = () => `<section><h1>Library</h1><p class="lead">Official guideli
 views.learn = () => {
   const done = store.get('elixus-done', {});
   return `<section><h1>Learn</h1><p class="lead">Short modules grouped into paths. Tick a module when you finish it; your progress stays in this browser.</p></section>
-  <section class="grid g2">${D.paths.map((p, pi) => { const n = p[2].filter((_, mi) => done[pi + '-' + mi]).length; return `<div class="card"><span class="eyebrow">${esc(p[1])}</span><h2 style="margin-top:4px">${esc(p[0])}</h2><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${p[2].length}" aria-valuenow="${n}"><i style="width:${n / p[2].length * 100}%"></i></div><p class="note" style="margin:0 0 6px">${n} of ${p[2].length} modules done</p><div class="mods">${p[2].map((m, mi) => `<label><input type="checkbox" data-key="${pi}-${mi}" ${done[pi + '-' + mi] ? 'checked' : ''}><span>${esc(m)}</span></label>`).join('')}</div></div>` }).join('')}</section>`;
+  <section class="grid g2">${D.paths.map((p, pi) => { const n = p[2].filter((_, mi) => done[pi + '-' + mi]).length; return `<div class="card"><span class="eyebrow">${esc(p[1])}</span><h2 style="margin-top:4px">${esc(p[0])}</h2><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${p[2].length}" aria-valuenow="${n}"><i style="width:${n / p[2].length * 100}%"></i></div><p class="note" style="margin:0 0 6px">${n} of ${p[2].length} modules done</p><div class="mods">${p[2].map((m, mi) => `<label><input type="checkbox" data-key="${pi}-${mi}" ${done[pi + '-' + mi] ? 'checked' : ''}><span>${(D.lessons || {})[pi + '-' + mi] ? `<a href="#lesson/${pi}-${mi}">${esc(m)}</a>` : `${esc(m)} <span class="note">coming soon</span>`}</span></label>`).join('')}</div></div>` }).join('')}</section>`;
+};
+
+views.lesson = key => {
+  const Ls = D.lessons || {}, x = Ls[key]; if (!x) return views.notfound();
+  const [pi, mi] = key.split('-').map(Number), path = D.paths[pi], title = path[2][mi], done = store.get('elixus-done', {})[key];
+  const nextKey = mi + 1 < path[2].length ? `${pi}-${mi + 1}` : null;
+  return `<section><span class="eyebrow"><a href="#learn">Learn</a> · ${esc(path[0])} · module ${mi + 1} of ${path[2].length}</span><h1 style="margin-top:6px">${esc(title)}</h1></section>
+  <section class="card"><h2>What you will learn</h2><ul style="margin:8px 0 0;padding-left:18px">${x.goal.map(g => `<li>${esc(g)}</li>`).join('')}</ul></section>
+  <section class="card lesson"><h2>The lesson</h2>${x.text.map(t => `<p>${esc(t)}</p>`).join('')}</section>
+  <section class="card"><span class="tag-ex">Example from practice</span><p style="margin-top:6px">${esc(x.example)}</p></section>
+  <section class="grid g2"><div class="card"><h2>Documents in this lesson</h2><p class="note" style="margin:4px 0 8px">Click one for its links and its four labels.</p>${x.docs.map(n => { const d = DOCS.get(slug(n)); return d ? `<div class="ldoc">${docLink(d.name)}<span class="note">${esc(DM.purpose[d.purpose])} · ${d.ctd === 'N' ? 'not in CTD' : 'CTD Module ' + d.ctd} · ${esc(DM.who[d.who])}</span></div>` : ''; }).join('')}${x.docsLink ? '<p style="margin-top:10px"><a href="#documents">Try the four groupings on the Documents page</a></p>' : ''}</div>
+    <div class="card"><h2>See it on Elixus</h2><div style="margin-top:6px">${x.see.map(i => `<a class="chip" href="#sector/${i}">${esc(N[i])}</a>`).join('')}</div>${srcLinks(x.src)}</div></section>
+  <section class="card quiz" id="lquiz"><h2>Check yourself</h2>${x.quiz.map((q, qi) => `<div class="lq" data-q="${qi}"><p style="color:var(--ink);margin:12px 0 6px"><strong>${qi + 1}.</strong> ${esc(q[0])}</p>${q[1].map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}<p class="note qfb" aria-live="polite"></p></div>`).join('')}
+    <p style="margin-top:16px"><button type="button" id="ldone" class="btn ${done ? '' : 'primary'}">${done ? 'Done ✓ (click to undo)' : 'Mark this module as done'}</button> ${nextKey ? (Ls[nextKey] ? `<a class="btn" href="#lesson/${nextKey}">Next: ${esc(path[2][mi + 1])} →</a>` : '') : '<a class="btn" href="#learn">Back to all paths</a>'}</p></section>
+  <p class="note">Lessons are a first draft for review. Check the official text before you rely on it.</p>`;
 };
 
 views.practice = () => `<section><h1>Practice</h1><p class="lead">Check the impact of a change, follow a scenario through the whole chain, and use a template.</p></section>
@@ -488,6 +503,13 @@ function wire(v, arg) {
     document.querySelectorAll('#lf button').forEach(b => b.addEventListener('click', () => { t = b.dataset.t; document.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b)); draw(); }));
     document.getElementById('lstage').addEventListener('change', draw); document.getElementById('lgxp').addEventListener('change', draw); draw();
   }
+  if (v === 'lesson' && D.lessons[arg]) {
+    const x = D.lessons[arg];
+    document.querySelectorAll('.lq').forEach(w => { const q = x.quiz[+w.dataset.q]; w.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const ok = +b.dataset.k === q[2]; w.querySelectorAll('button').forEach(y => y.classList.remove('right', 'wrong')); b.classList.add(ok ? 'right' : 'wrong');
+      w.querySelector('.qfb').textContent = ok ? 'Correct.' : `Not quite. The answer is: ${q[1][q[2]]}.`; })); });
+    document.getElementById('ldone').addEventListener('click', () => { const d = store.get('elixus-done', {}); d[arg] = !d[arg]; store.set('elixus-done', d); render(); });
+  }
   if (v === 'learn') {
     document.querySelectorAll('.mods input').forEach(i => i.addEventListener('change', () => { const d = store.get('elixus-done', {}); d[i.dataset.key] = i.checked; store.set('elixus-done', d); render(); }));
   }
@@ -528,13 +550,13 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', guide: 'How to use Elixus', names: 'Document name translator' };
+const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', lesson: 'Lesson', guide: 'How to use Elixus', names: 'Document name translator' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';
   app.classList.toggle('wide', v === 'map');
   app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
-  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' || v === 'library' || v === 'names' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' || v === 'library' || v === 'names' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v === 'lesson' ? 'learn' : v;
   document.querySelectorAll('#nav .grp').forEach(g => g.querySelector('.gbtn').classList.toggle('on', !!g.querySelector(`a[data-v="${nav}"]`)));
   closeMenus();
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });

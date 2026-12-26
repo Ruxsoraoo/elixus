@@ -267,3 +267,8 @@ nav.main .menu a{padding:8px 10px;font-size:.92rem}
 h3.dgh{margin:18px 0 6px;font-size:1rem}
 .dlabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .dlab .eyebrow{display:block;margin-bottom:4px}
+.lesson p{margin:10px 0;line-height:1.65;max-width:72ch}
+.ldoc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.lq button{margin:0 6px 6px 0}
+.mods a{color:inherit}
+#lquiz #ldone{display:inline-block;width:auto;margin-top:0}

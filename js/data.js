@@ -3513,5 +3513,322 @@ window.ELIXUS = {
     0
    ]
   }
+ },
+ "lessons": {
+  "0-0": {
+   "goal": [
+    "Name the main stages a medicine passes through",
+    "Say which stage produces which key document",
+    "See why a problem late in the chain often starts early"
+   ],
+   "text": [
+    "A medicine's life starts long before it reaches a pharmacy. Researchers choose a biological target and look for a molecule that acts on it (R&D). The best candidate is tested in the laboratory and in animals (preclinical) to see whether it is safe enough to give to people.",
+    "Clinical development follows in phases. Phase I gives the medicine to a small group to study safety and how the body handles it. Phase II looks for the right dose and first signs that it works. Phase III compares it with placebo or a standard treatment in a large group to confirm benefit and safety.",
+    "In parallel, manufacturing turns the molecule into a product that can be made at scale with the same quality every time. All the evidence goes to the regulator in one dossier. After approval the medicine is priced and reimbursed, distributed, prescribed and used. Safety is watched for its whole life (pharmacovigilance), and unused or expired packs must be destroyed safely.",
+    "The whole journey often takes more than ten years. One widely cited study estimated the cost of developing one approved medicine at about 2.6 billion US dollars (2013 dollars), counting the candidates that failed on the way."
+   ],
+   "example": "A new tablet for high blood pressure: a target product profile in R&D sets the goal; toxicology studies in preclinical; a Phase III protocol in clinical; batch records in manufacturing; the CTD dossier for registration; a PSUR after launch; and a destruction certificate for expired stock.",
+   "docs": [
+    "Target product profile",
+    "Protocol",
+    "Batch record",
+    "CTD (Modules 1 to 5)",
+    "PSUR/PBRER",
+    "Destruction certificate"
+   ],
+   "see": [
+    "RD",
+    "PC",
+    "CL",
+    "CMC",
+    "RA",
+    "PV",
+    "EOL"
+   ],
+   "src": [
+    [
+     "DiMasi, Grabowski, Hansen. J Health Econ 2016;47:20–33",
+     "https://econpapers.repec.org/RePEc:eee:jhecon:v:47:y:2016:i:c:p:20-33"
+    ],
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "quiz": [
+    [
+     "Which phase confirms benefit and safety in a large group of patients?",
+     [
+      "Phase I",
+      "Phase II",
+      "Phase III"
+     ],
+     2
+    ],
+    [
+     "What is pharmacovigilance?",
+     [
+      "Watching a medicine's safety for its whole life",
+      "Setting the price",
+      "Checking the factory once"
+     ],
+     0
+    ],
+    [
+     "Why do medicines cost so much to develop?",
+     [
+      "Most candidates fail and their cost is counted too",
+      "Tablets are expensive to press",
+      "Regulators charge billions"
+     ],
+     0
+    ]
+   ]
+  },
+  "0-1": {
+   "goal": [
+    "List the 8 Elixus sections",
+    "Explain what a link between processes is",
+    "Read one link and its carrying document"
+   ],
+   "text": [
+    "Elixus groups the 14 processes into 8 sections: R&D, Clinical, Manufacturing, Regulatory & safety, Distribution, Market & sales, Use by patients, and After expiry.",
+    "A link means that a change or a result in one process affects another. Every link has a strength (3 strong, 2 medium, 1 weak; these are Elixus estimates) and names the document that carries the information across.",
+    "Documents are the wiring. When a document is late, wrong or not updated, the process on the other side of the link is the one that feels it. That is why most problems from practice cross at least two sections."
+   ],
+   "example": "Manufacturing to Regulatory & safety, strength 3: quality data and the GMP status of sites are a condition for approval. The link is carried by CTD Module 3, the quality overall summary (2.3) and the GMP certificate. If the factory changes a process and nobody files a variation, registration and certification break.",
+   "docs": [
+    "CTD Module 3 and 2.3",
+    "GMP certificate",
+    "Variation applications"
+   ],
+   "see": [
+    "CMC",
+    "RA",
+    "SC"
+   ],
+   "src": [
+    [
+     "ICH M4: The Common Technical Document",
+     "https://www.ich.org/page/ctd"
+    ]
+   ],
+   "quiz": [
+    [
+     "What carries a link between two processes in Elixus?",
+     [
+      "A document",
+      "A phone call",
+      "A price"
+     ],
+     0
+    ],
+    [
+     "How many sections does Elixus use?",
+     [
+      "5",
+      "8",
+      "14"
+     ],
+     1
+    ],
+    [
+     "A strength of 3 means…",
+     [
+      "A weak link",
+      "A strong link",
+      "No link"
+     ],
+     1
+    ]
+   ]
+  },
+  "0-2": {
+   "goal": [
+    "Say what each GxP covers",
+    "Match a GxP to its process",
+    "Know which body writes the main text"
+   ],
+   "text": [
+    "GxP is a family of quality rules. The x stands for the area. Each one says how work must be done and recorded so that results can be trusted.",
+    "GLP (Good Laboratory Practice) covers nonclinical safety studies, such as toxicology in animals. The OECD Principles of GLP are the main reference. GCP (Good Clinical Practice) covers trials in people: protecting participants and making data reliable. ICH E6 is the international guideline.",
+    "GMP (Good Manufacturing Practice) makes sure products are consistently made and controlled to quality standards; WHO, the EU and national authorities publish GMP texts. GDP (Good Distribution Practice) keeps quality during storage and transport, including temperature. GVP (Good Pharmacovigilance Practices) covers safety monitoring after approval; the EU GVP modules are the best-known set.",
+    "Pharmacies follow GPP (Good Pharmacy Practice). In Uzbekistan GPP certification is mandatory for pharmacies."
+   ],
+   "example": "A vaccine touches several GxPs: GLP for its animal studies, GCP for its trials, GMP at the factory, GDP for the cold chain to the clinic, and GVP when a side effect is reported after vaccination.",
+   "docs": [
+    "Study reports",
+    "Informed consent form",
+    "Batch record",
+    "Temperature records",
+    "ICSR"
+   ],
+   "see": [
+    "PC",
+    "CL",
+    "CMC",
+    "SC",
+    "PV"
+   ],
+   "src": [
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ],
+    [
+     "EMA: ICH E6 Good clinical practice",
+     "https://www.ema.europa.eu/en/ich-e6-r2-good-clinical-practice"
+    ],
+    [
+     "WHO: Good manufacturing practices",
+     "https://www.who.int/teams/health-product-and-policy-standards/standards-and-specifications/norms-and-standards/gmp"
+    ]
+   ],
+   "quiz": [
+    [
+     "Which GxP covers storage and transport?",
+     [
+      "GMP",
+      "GDP",
+      "GLP"
+     ],
+     1
+    ],
+    [
+     "Which guideline is the international text for GCP?",
+     [
+      "ICH E6",
+      "ICH M4",
+      "ICH Q1A"
+     ],
+     0
+    ],
+    [
+     "GLP applies to…",
+     [
+      "Nonclinical laboratory safety studies",
+      "Pharmacy counters",
+      "Price negotiations"
+     ],
+     0
+    ]
+   ]
+  },
+  "0-3": {
+   "goal": [
+    "Find the scope and legal status of a guideline",
+    "Tell 'must' from 'should'",
+    "Use the four ways Elixus groups documents"
+   ],
+   "text": [
+    "Start with the cover and the first pages: who issued it, the version and date, and its status (draft for consultation or final). ICH guidelines go through steps; Step 4 is final adoption by ICH, and each region then implements it.",
+    "Read the scope next: which products, which stage, which countries. Then the definitions. A guideline is not a law: 'must' or 'shall' usually points to a legal requirement, while 'should' means the expected approach, and a different one needs a justification.",
+    "Finally, find what the guideline asks you to produce. Elixus groups every document four ways: by lifecycle section (where it is made), by purpose (rules, plans and instructions, records and reports, submissions, certificates and approvals, communications), by CTD module (or not part of the CTD), and by who prepares it. A guideline is a Rule; the stability report it asks for is a Record, placed in CTD Module 3, prepared by the manufacturer."
+   ],
+   "example": "ICH Q1A(R2) on stability testing: its scope is new drug substances and products; it sets long-term storage at 25 °C / 60% relative humidity (or 30 °C / 65%) and accelerated testing at 40 °C / 75%. The output is a stability report that supports the shelf life on the label.",
+   "docs": [
+    "Stability report"
+   ],
+   "see": [
+    "CMC",
+    "RA"
+   ],
+   "src": [
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "docsLink": true,
+   "quiz": [
+    [
+     "In a guideline, 'should' usually means…",
+     [
+      "A legal requirement with no exceptions",
+      "The expected approach; another needs justification",
+      "Optional and unimportant"
+     ],
+     1
+    ],
+    [
+     "ICH Step 4 means…",
+     [
+      "The guideline is adopted by ICH",
+      "The draft is published for comments",
+      "The guideline is withdrawn"
+     ],
+     0
+    ],
+    [
+     "In Elixus, a stability report's purpose is…",
+     [
+      "Rules",
+      "Records and reports",
+      "Communications"
+     ],
+     1
+    ]
+   ]
+  },
+  "0-4": {
+   "goal": [
+    "Name the five CTD modules",
+    "Find where quality, nonclinical and clinical data go",
+    "Know why Module 2 matters most to reviewers"
+   ],
+   "text": [
+    "The Common Technical Document (CTD) is the agreed format for registration dossiers in ICH regions, and many other countries use it. It is often drawn as a pyramid.",
+    "Module 1 is regional: application forms, product information (SmPC, leaflet, labels) and local documents. ICH does not define it, so it differs by country. Module 2 holds the summaries: the quality overall summary (2.3), the nonclinical and clinical overviews (2.4 and 2.5) and the written summaries (2.6 and 2.7).",
+    "Module 3 is quality: the drug substance (3.2.S) and the drug product (3.2.P), including manufacture, specifications and stability. Module 4 holds the nonclinical study reports and Module 5 the clinical study reports.",
+    "Reviewers usually start with Module 2. A clear, honest overview that points to the right reports saves weeks of questions."
+   ],
+   "example": "A regulator asks about an impurity in the active substance. The answer sits in Module 3 (drug substance, impurities) and must be reflected in the quality overall summary (2.3). In Uzbekistan the same document is often called 'НД' or 'specification', see the name translator.",
+   "docs": [
+    "CTD (Modules 1 to 5)",
+    "CTD Module 3 and 2.3",
+    "CSR",
+    "SmPC and patient leaflet"
+   ],
+   "see": [
+    "RA",
+    "CMC",
+    "CL"
+   ],
+   "src": [
+    [
+     "ICH M4: The Common Technical Document",
+     "https://www.ich.org/page/ctd"
+    ]
+   ],
+   "quiz": [
+    [
+     "Which module holds the quality data?",
+     [
+      "Module 3",
+      "Module 4",
+      "Module 5"
+     ],
+     0
+    ],
+    [
+     "Which module is regional and not defined by ICH?",
+     [
+      "Module 1",
+      "Module 2",
+      "Module 5"
+     ],
+     0
+    ],
+    [
+     "Where is the clinical overview?",
+     [
+      "2.5",
+      "3.2.P",
+      "4.2"
+     ],
+     0
+    ]
+   ]
+  }
  }
 };
