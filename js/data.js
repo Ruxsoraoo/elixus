@@ -3829,6 +3829,893 @@ window.ELIXUS = {
      0
     ]
    ]
+  },
+  "1-0": {
+   "goal": [
+    "Know the main headings inside Module 3",
+    "Find where each kind of data goes",
+    "Understand why a fixed structure saves time"
+   ],
+   "text": [
+    "Every CTD module has fixed headings, so a reviewer in any country knows where to look. Writers should never rename or reorder them.",
+    "Module 3 is the largest. For the drug substance (3.2.S): S.1 general information, S.2 manufacture, S.3 characterisation (including impurities), S.4 control (specifications and methods), S.5 reference standards, S.6 container closure, S.7 stability.",
+    "For the drug product (3.2.P): P.1 description and composition, P.2 pharmaceutical development, P.3 manufacture, P.4 control of excipients, P.5 control of the drug product, P.6 reference standards, P.7 container closure, P.8 stability.",
+    "Module 4 holds nonclinical study reports (pharmacology, pharmacokinetics, toxicology) and Module 5 the clinical study reports. Today most agencies want the electronic version, eCTD, which adds a set of rules for files and folders."
+   ],
+   "example": "A manufacturer sends one 300-page 'technical file'. The writer splits it: the process description and batch formula go to 3.2.P.3, the release specification and methods to 3.2.P.5, the stability tables to 3.2.P.8. The reviewer can now find each part in seconds.",
+   "docs": [
+    "CTD Module 3 and 2.3",
+    "CTD Module 4 and 2.4/2.6",
+    "CTD Module 5 and 2.5/2.7",
+    "Stability report"
+   ],
+   "see": [
+    "RA",
+    "CMC"
+   ],
+   "src": [
+    [
+     "ICH M4: The Common Technical Document",
+     "https://www.ich.org/page/ctd"
+    ]
+   ],
+   "quiz": [
+    [
+     "Where do the drug product specifications go?",
+     [
+      "3.2.P.5",
+      "3.2.S.2",
+      "3.2.P.8"
+     ],
+     0
+    ],
+    [
+     "What does 3.2.P.8 contain?",
+     [
+      "Excipients",
+      "Stability",
+      "Manufacture"
+     ],
+     1
+    ],
+    [
+     "Module 4 holds…",
+     [
+      "Clinical study reports",
+      "Application forms",
+      "Nonclinical study reports"
+     ],
+     2
+    ]
+   ]
+  },
+  "1-1": {
+   "goal": [
+    "Know the sections of the clinical overview",
+    "Write a benefit-risk conclusion",
+    "Avoid the most common mistakes"
+   ],
+   "text": [
+    "The clinical overview (Module 2.5) is a short critical analysis of the clinical data, written for the reviewer. It is not a summary of every study; that is the job of the clinical summary (2.7).",
+    "ICH M4E sets its headings: product development rationale, overview of biopharmaceutics, overview of clinical pharmacology, overview of efficacy, overview of safety, benefits and risks conclusions, and literature references.",
+    "Good overviews state the evidence honestly, discuss the weaknesses (small subgroups, missing data, differences from the target population) and explain why the benefits still outweigh the risks for the proposed use. Every claim should point to the study report in Module 5 where the data sit."
+   ],
+   "example": "A generic company copies the originator's efficacy claims without discussion. The agency asks why the local population and dosing were not considered. A better overview would discuss the bioequivalence result, the reference product and any differences in use.",
+   "docs": [
+    "CTD Module 5 and 2.5/2.7",
+    "CSR",
+    "SmPC and patient leaflet"
+   ],
+   "see": [
+    "CL",
+    "RA"
+   ],
+   "src": [
+    [
+     "ICH M4: The Common Technical Document",
+     "https://www.ich.org/page/ctd"
+    ]
+   ],
+   "quiz": [
+    [
+     "The clinical overview is…",
+     [
+      "A copy of the protocol",
+      "A critical analysis written for the reviewer",
+      "A list of every adverse event"
+     ],
+     1
+    ],
+    [
+     "Which section ends the analysis?",
+     [
+      "Product development rationale",
+      "Biopharmaceutics",
+      "Benefits and risks conclusions"
+     ],
+     2
+    ],
+    [
+     "Detailed study-by-study summaries belong in…",
+     [
+      "2.7",
+      "2.5",
+      "1.3"
+     ],
+     0
+    ]
+   ]
+  },
+  "1-2": {
+   "goal": [
+    "Know what the SmPC is for",
+    "Know the main SmPC sections",
+    "Explain why the leaflet must be tested with patients"
+   ],
+   "text": [
+    "The Summary of Product Characteristics (SmPC) is the official description of how to use the medicine, written for health professionals. Every promotional claim and the patient leaflet must agree with it.",
+    "Its main sections are: name, composition, pharmaceutical form, clinical particulars (indications, dose, contraindications, warnings, interactions, pregnancy, driving, side effects, overdose), pharmacological properties, pharmaceutical particulars (excipients, shelf life, storage, pack), and the marketing authorisation holder and number.",
+    "The patient leaflet translates the SmPC into plain language. In the EU, the leaflet must reflect consultations with target patient groups, which in practice means user testing: real readers must be able to find and understand key information."
+   ],
+   "example": "A new safety warning is added to SmPC section 4.4. The same change must appear in the leaflet in plain words, in the labels if needed, and in all promotional materials; old stock may need to be relabelled. In Uzbekistan both are often covered by one 'инструкция по медицинскому применению'.",
+   "docs": [
+    "SmPC and patient leaflet",
+    "Patient leaflet",
+    "Promotional materials",
+    "Labelling"
+   ],
+   "see": [
+    "RA",
+    "PAT",
+    "MK"
+   ],
+   "src": [
+    [
+     "Directive 2004/27/EC (PDF), Article 59(3) on patient consultation",
+     "https://eudravigilance.ema.europa.eu/human/docs/Directives/Dir_2004_27_20040430_EN.pdf"
+    ]
+   ],
+   "quiz": [
+    [
+     "Who is the SmPC written for?",
+     [
+      "Patients only",
+      "Tax authorities",
+      "Health professionals"
+     ],
+     2
+    ],
+    [
+     "Where are side effects listed in the SmPC?",
+     [
+      "Clinical particulars",
+      "Pharmaceutical particulars",
+      "Marketing authorisation number"
+     ],
+     0
+    ],
+    [
+     "User testing checks that…",
+     [
+      "The price is fair",
+      "Patients can find and understand key information",
+      "The tablet dissolves"
+     ],
+     1
+    ]
+   ]
+  },
+  "1-3": {
+   "goal": [
+    "Know the variation types",
+    "Plan a change across many countries",
+    "See why unreported changes break certification"
+   ],
+   "text": [
+    "After approval, every change to the product or its documents must be checked against the registration. In the EU, variations are classed by risk: Type IA (minor, implement and then notify), Type IB (minor, notify and wait), and Type II (major, prior approval needed). Some changes need a new application (an extension).",
+    "ICH Q12 adds tools to manage the lifecycle: agreed 'established conditions' that define what must be reported, and post-approval change management protocols agreed in advance.",
+    "The hard part is many countries. One industry dataset showed 790 manufacturing changes needing 3,575 submissions in 97 countries, and approval in some countries can take 3 to 5 years. During that time the product and the registered dossier can differ."
+   ],
+   "example": "A manufacturer moves packaging to a new site and changes the carton. It files in the EU but forgets Uzbekistan. The next shipment does not match the registered mock-up, so conformity certification is refused and pharmacies run out.",
+   "docs": [
+    "Variation applications",
+    "Variation dossier",
+    "Labelling"
+   ],
+   "see": [
+    "RA",
+    "CMC",
+    "SC"
+   ],
+   "src": [
+    [
+     "Deavin et al. Global industry survey on post-approval change management. Ther Innov Regul Sci 2024",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC11682004"
+    ],
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "quiz": [
+    [
+     "A Type II variation needs…",
+     [
+      "Prior approval",
+      "No notification",
+      "Only an email"
+     ],
+     0
+    ],
+    [
+     "What does ICH Q12 add?",
+     [
+      "A price list",
+      "Tools to plan and manage post-approval changes",
+      "A new GCP rule"
+     ],
+     1
+    ],
+    [
+     "The main risk of an unreported change is…",
+     [
+      "Faster approval",
+      "Lower costs",
+      "The product no longer matches its registration"
+     ],
+     2
+    ]
+   ]
+  },
+  "1-4": {
+   "goal": [
+    "Name the two main registration routes in Uzbekistan",
+    "Know the main stages and timelines",
+    "Know which certificates are needed"
+   ],
+   "text": [
+    "Since 1 October 2025, Presidential Decree UP-137 allows registration by reliance for medicines already registered by listed stringent regulatory authorities or WHO-listed authorities. Registration certificates are issued for 5 years.",
+    "The general route follows Cabinet of Ministers Resolution No. 738 of 24 November 2025, in force from 26 February 2026. Its stages are application, primary and specialised expert review, a decision on whether local clinical trials are needed, a GMP check, and the decision. The general timeline is 210 days. Oral generics with proven bioequivalence are exempt from local trials.",
+    "From 1 January 2026 a national GMP certificate is required; reliance-route and WHO-prequalified products are exempt. Rules change often: check lex.uz for the current text before you plan a submission."
+   ],
+   "example": "Illustrative case: a generic tablet approved in the EU. The applicant checks whether the EU approval qualifies for reliance; if not, it takes the general route with a bioequivalence study to avoid local trials, and plans the GMP check of the manufacturing site early, because it is often the longest step.",
+   "docs": [
+    "CTD (Modules 1 to 5)",
+    "GMP certificate",
+    "Registration certificate"
+   ],
+   "see": [
+    "RA",
+    "CMC",
+    "CL"
+   ],
+   "src": [
+    [
+     "Decree UP-137 of 19 August 2025 and Resolution No. 738 of 24 November 2025, national legislation database",
+     "https://lex.uz"
+    ]
+   ],
+   "quiz": [
+    [
+     "When did reliance registration start?",
+     [
+      "It has not started",
+      "1 October 2025",
+      "1 January 2020"
+     ],
+     1
+    ],
+    [
+     "The general route timeline is…",
+     [
+      "30 days",
+      "5 years",
+      "210 days"
+     ],
+     2
+    ],
+    [
+     "Which products are exempt from the national GMP certificate?",
+     [
+      "Reliance-route and WHO-prequalified products",
+      "All generics",
+      "No products"
+     ],
+     0
+    ]
+   ]
+  },
+  "2-0": {
+   "goal": [
+    "Tell an adverse event from an adverse reaction",
+    "Know the four elements of a valid case",
+    "Know what makes a case serious"
+   ],
+   "text": [
+    "An adverse event is any harmful event in a patient taking a medicine, whether or not the medicine caused it. An adverse reaction is one where a causal link is at least a reasonable possibility.",
+    "A report becomes a valid individual case safety report (ICSR) when it has four elements: an identifiable patient, an identifiable reporter, a suspect medicine and an adverse event or reaction. Without all four, the case is followed up, not discarded.",
+    "A case is serious if it results in death, is life-threatening, needs or prolongs hospitalisation, causes lasting disability, is a birth defect, or is otherwise medically important. Serious cases must reach the regulator fast: in the EU, within 15 days. Since 2012 EU patients can also report directly."
+   ],
+   "example": "A pharmacist hears that a patient fainted after a new blood pressure tablet and was kept in hospital overnight. Patient (initials and age), reporter (pharmacist), suspect medicine and event are known, so it is a valid, serious case to send on.",
+   "docs": [
+    "ICSR",
+    "Patient side-effect report",
+    "AE report form"
+   ],
+   "see": [
+    "PV",
+    "PAT"
+   ],
+   "src": [
+    [
+     "EMA: new pharmacovigilance legislation comes into operation (2012)",
+     "https://www.ema.europa.eu/en/news/new-pharmacovigilance-legislation-comes-operation"
+    ],
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "quiz": [
+    [
+     "Which is NOT one of the four minimum elements?",
+     [
+      "The batch price",
+      "An identifiable patient",
+      "A suspect medicine"
+     ],
+     0
+    ],
+    [
+     "Hospitalisation makes a case…",
+     [
+      "Invalid",
+      "Serious",
+      "Non-serious"
+     ],
+     1
+    ],
+    [
+     "Can patients report directly in the EU?",
+     [
+      "No",
+      "Only through lawyers",
+      "Yes, since 2012"
+     ],
+     2
+    ]
+   ]
+  },
+  "2-1": {
+   "goal": [
+    "Define a safety signal",
+    "Know the steps from detection to action",
+    "Know the main data sources"
+   ],
+   "text": [
+    "A signal is information suggesting a new possible causal link between a medicine and an event, or a new aspect of a known link, that needs checking.",
+    "Signals come from spontaneous reports, clinical trials, the literature and real-world data. In large databases, statistics such as the proportional reporting ratio flag events reported more often with one medicine than with others.",
+    "Each signal is validated, prioritised and assessed. The outcome can be no action, more monitoring, a label change, restrictions, or withdrawal. In the EU the safety committee PRAC makes these recommendations."
+   ],
+   "example": "Vioxx: a placebo-controlled trial testing it against colon polyps showed more heart attacks and strokes after 18 months. The signal led to worldwide withdrawal on 30 September 2004.",
+   "docs": [
+    "signal report",
+    "Signal evaluation",
+    "PSUR/PBRER"
+   ],
+   "see": [
+    "PV",
+    "RA"
+   ],
+   "src": [
+    [
+     "FDA: Vioxx (rofecoxib) questions and answers",
+     "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/vioxx-rofecoxib-questions-and-answers"
+    ],
+    [
+     "EMA: new pharmacovigilance legislation comes into operation (2012)",
+     "https://www.ema.europa.eu/en/news/new-pharmacovigilance-legislation-comes-operation"
+    ]
+   ],
+   "quiz": [
+    [
+     "A signal is…",
+     [
+      "A marketing message",
+      "A possible new causal link that needs checking",
+      "A proven side effect"
+     ],
+     1
+    ],
+    [
+     "Which EU committee recommends safety actions?",
+     [
+      "PBAC",
+      "NICE",
+      "PRAC"
+     ],
+     2
+    ],
+    [
+     "A possible outcome of signal assessment is…",
+     [
+      "A label change",
+      "A new brand name",
+      "A lower price"
+     ],
+     0
+    ]
+   ]
+  },
+  "2-2": {
+   "goal": [
+    "Know what a PSUR/PBRER is for",
+    "Know the data lock point",
+    "Write the benefit-risk part"
+   ],
+   "text": [
+    "The periodic safety update report (PSUR), in ICH E2C(R2) format called the periodic benefit-risk evaluation report (PBRER), is a regular, cumulative look at a medicine's benefits and risks after approval.",
+    "It covers a fixed interval ending on the data lock point. It summarises new safety data, exposure, signals and their outcome, risk minimisation, and any new efficacy information, then concludes on the benefit-risk balance.",
+    "The key writing skill is evaluation, not listing: say what changed, why it matters, and whether the SmPC or the risk management plan needs updating."
+   ],
+   "example": "In the reporting interval, three new cases of liver injury are reported. The PBRER discusses them against exposure, checks earlier cases, concludes that the risk is already labelled, and proposes no change, while keeping it under monitoring.",
+   "docs": [
+    "PSUR/PBRER",
+    "RMP",
+    "SmPC"
+   ],
+   "see": [
+    "PV",
+    "RA"
+   ],
+   "src": [
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "quiz": [
+    [
+     "The data lock point is…",
+     [
+      "The day the product launches",
+      "The patent expiry",
+      "The cut-off date for data in the report"
+     ],
+     2
+    ],
+    [
+     "The PBRER ends with…",
+     [
+      "A benefit-risk conclusion",
+      "A price list",
+      "A sales forecast"
+     ],
+     0
+    ],
+    [
+     "Which ICH guideline sets the PBRER format?",
+     [
+      "Q1A",
+      "E2C(R2)",
+      "M4"
+     ],
+     1
+    ]
+   ]
+  },
+  "2-3": {
+   "goal": [
+    "Know the parts of a risk management plan",
+    "Tell identified from potential risks",
+    "Choose risk minimisation measures"
+   ],
+   "text": [
+    "A risk management plan (RMP) describes what is known and not known about a medicine's safety, and how the company will study and reduce risks. ICH E2E describes pharmacovigilance planning.",
+    "The safety specification lists important identified risks (proven), important potential risks (suspected) and missing information (for example no data in pregnancy). The pharmacovigilance plan says how each will be studied. The risk minimisation part says how harm will be prevented.",
+    "Routine measures are the SmPC, leaflet and pack size. Additional measures include educational materials, controlled access or pregnancy prevention programmes, and need checks that they work."
+   ],
+   "example": "A medicine harmful in pregnancy: the RMP lists it as an important identified risk, adds a pregnancy prevention programme with a checklist for prescribers, and plans a study to check the programme is followed.",
+   "docs": [
+    "RMP",
+    "PASS protocol",
+    "SmPC and patient leaflet"
+   ],
+   "see": [
+    "PV",
+    "RA"
+   ],
+   "src": [
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "quiz": [
+    [
+     "'No data in pregnancy' is…",
+     [
+      "Missing information",
+      "An identified risk",
+      "A routine measure"
+     ],
+     0
+    ],
+    [
+     "Which is a routine risk minimisation measure?",
+     [
+      "A patient card",
+      "The SmPC",
+      "A controlled-access programme"
+     ],
+     1
+    ],
+    [
+     "Which ICH guideline covers pharmacovigilance planning?",
+     [
+      "E6",
+      "Q9",
+      "E2E"
+     ],
+     2
+    ]
+   ]
+  },
+  "2-4": {
+   "goal": [
+    "Know when a DHPC is needed",
+    "Know who agrees its content",
+    "Write it clearly"
+   ],
+   "text": [
+    "A direct healthcare professional communication (DHPC) is a letter sent to doctors and pharmacists about an important new safety issue, such as a new contraindication, a restriction, or a supply problem that affects safety.",
+    "Its text and the list of recipients are agreed with the regulator before it is sent. It starts with a short summary of the issue and what to do, then the background, then where to report side effects.",
+    "Good DHPCs are short, say exactly what changes in practice, and are followed by the same update in the SmPC and leaflet."
+   ],
+   "example": "A medicine is now contraindicated with another common drug. The DHPC tells prescribers in its first lines to stop combining them and to review current patients; the SmPC interaction section is updated at the same time.",
+   "docs": [
+    "DHPC letter",
+    "updated SmPC"
+   ],
+   "see": [
+    "PV",
+    "MED",
+    "RA"
+   ],
+   "src": [
+    [
+     "EMA: new pharmacovigilance legislation comes into operation (2012)",
+     "https://www.ema.europa.eu/en/news/new-pharmacovigilance-legislation-comes-operation"
+    ]
+   ],
+   "quiz": [
+    [
+     "Who agrees the DHPC text?",
+     [
+      "The patient",
+      "The company with the regulator",
+      "The sales team alone"
+     ],
+     1
+    ],
+    [
+     "What comes first in a DHPC?",
+     [
+      "The company history",
+      "Sales figures",
+      "A short summary of the issue and what to do"
+     ],
+     2
+    ],
+    [
+     "After a DHPC, the SmPC should…",
+     [
+      "Be updated with the same information",
+      "Stay unchanged",
+      "Be withdrawn"
+     ],
+     0
+    ]
+   ]
+  },
+  "3-0": {
+   "goal": [
+    "Know what GLP covers",
+    "Know the roles in a GLP study",
+    "See why animal data can still mislead"
+   ],
+   "text": [
+    "Good Laboratory Practice applies to nonclinical safety studies, such as toxicology, that support applications to regulators. The OECD Principles of GLP are accepted by many countries.",
+    "Each study has a study director responsible for it, a written protocol, standard operating procedures, a quality assurance unit independent of the study, raw data that can be traced, and archives that keep everything for years.",
+    "In the EU, animal studies also follow Directive 2010/63/EU, which requires replacing, reducing and refining animal use (the 3Rs)."
+   ],
+   "example": "TGN1412 (2006): all six volunteers given the drug fell seriously ill within hours, although monkey studies looked safe. Later work showed that in monkeys the immune cells that caused the reaction lack the drug's target. GLP makes data reliable; it cannot make an animal model relevant.",
+   "docs": [
+    "Study reports",
+    "CTD Module 4 and 2.4/2.6"
+   ],
+   "see": [
+    "PC",
+    "CL"
+   ],
+   "src": [
+    [
+     "Pallardy, Hünig. Primate testing of TGN1412. Br J Pharmacol 2010",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2990150"
+    ]
+   ],
+   "quiz": [
+    [
+     "Who is responsible for a GLP study?",
+     [
+      "The study director",
+      "The sales manager",
+      "The patient"
+     ],
+     0
+    ],
+    [
+     "The quality assurance unit must be…",
+     [
+      "Optional",
+      "Independent of the study",
+      "Run by the study director"
+     ],
+     1
+    ],
+    [
+     "What do the 3Rs stand for?",
+     [
+      "Read, record, report",
+      "Recall, review, repeat",
+      "Replace, reduce, refine"
+     ],
+     2
+    ]
+   ]
+  },
+  "3-1": {
+   "goal": [
+    "Know the core GMP ideas",
+    "Handle a deviation",
+    "Link change control to registration"
+   ],
+   "text": [
+    "GMP makes sure every batch is made and controlled the same way, to the quality in the registration. It covers people, premises, equipment, documents, production, quality control and complaints.",
+    "A deviation is any departure from an approved instruction. It is recorded, its impact on product quality assessed, its root cause found, and corrective and preventive actions (CAPA) agreed. Quality risk management (ICH Q9) decides how deep to go.",
+    "Any planned change goes through change control, which must also ask: does this change need a variation in any country?"
+   ],
+   "example": "Heparin (2008): a contaminant in imported heparin caused severe reactions. A children's hospital reported reactions in January 2008, and investigators found that most cases had received heparin from one maker. New screening tests became mandatory.",
+   "docs": [
+    "Batch record",
+    "Deviation reports",
+    "Complaint records",
+    "GMP certificate"
+   ],
+   "see": [
+    "CMC",
+    "RA",
+    "PV"
+   ],
+   "src": [
+    [
+     "WHO: Good manufacturing practices",
+     "https://www.who.int/teams/health-product-and-policy-standards/standards-and-specifications/norms-and-standards/gmp"
+    ],
+    [
+     "CDC MMWR 2008: reactions among patients undergoing hemodialysis",
+     "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5705a4.htm"
+    ]
+   ],
+   "quiz": [
+    [
+     "A deviation is…",
+     [
+      "A price change",
+      "A departure from an approved instruction",
+      "A new product"
+     ],
+     1
+    ],
+    [
+     "CAPA means…",
+     [
+      "Clinical and pharmacological assessment",
+      "Cost and price analysis",
+      "Corrective and preventive action"
+     ],
+     2
+    ],
+    [
+     "Change control should check…",
+     [
+      "Whether a variation is needed",
+      "The weather",
+      "Staff holidays"
+     ],
+     0
+    ]
+   ]
+  },
+  "3-2": {
+   "goal": [
+    "Know the standard stability conditions",
+    "Know how shelf life is set",
+    "Link stability to storage and transport"
+   ],
+   "text": [
+    "Stability studies show how quality changes over time under heat, humidity and light, and set the shelf life and storage conditions on the label. ICH Q1A(R2) is the main guideline.",
+    "Long-term testing is at 25 °C and 60% relative humidity, or 30 °C and 65%, depending on the climate where the product is sold. Accelerated testing is at 40 °C and 75%. Samples are tested at set time points against the specification.",
+    "The shelf life is the time during which the product stays within specification under the labelled storage conditions. Distribution and pharmacies must then keep those conditions."
+   ],
+   "example": "A syrup is stable at 25 °C but not at 30 °C. Its label says 'store below 25 °C'. In a hot region without air conditioning, the pharmacy cannot meet this, so the medicine may degrade before its expiry date.",
+   "docs": [
+    "Stability report",
+    "Temperature records"
+   ],
+   "see": [
+    "CMC",
+    "SC",
+    "RA"
+   ],
+   "src": [
+    [
+     "ICH guidelines: Quality, Safety, Efficacy and Multidisciplinary",
+     "https://www.ich.org/page/ich-guidelines"
+    ]
+   ],
+   "quiz": [
+    [
+     "The usual accelerated condition is…",
+     [
+      "25 °C / 60% RH",
+      "5 °C",
+      "40 °C / 75% RH"
+     ],
+     2
+    ],
+    [
+     "Shelf life is set from…",
+     [
+      "Stability data",
+      "Sales targets",
+      "The price"
+     ],
+     0
+    ],
+    [
+     "Where are stability data placed in the CTD?",
+     [
+      "2.5",
+      "3.2.P.8",
+      "3.2.P.3"
+     ],
+     1
+    ]
+   ]
+  },
+  "3-3": {
+   "goal": [
+    "Know what GDP requires",
+    "Handle a temperature excursion",
+    "Apply FEFO"
+   ],
+   "text": [
+    "Good Distribution Practice keeps the quality that manufacturing built. It covers qualified premises and vehicles, temperature control and monitoring, documented deliveries, returns, and protection against falsified medicines.",
+    "Cold-chain products are kept at 2 to 8 °C. A temperature excursion is recorded, the product quarantined, and the manufacturer asked whether it can still be used based on stability data.",
+    "Stock is issued first-expired, first-out (FEFO). Where this is not enforced, more stock expires: in one study of public supply chains, 5% of medicines expired before use, with poor store management as the main factor. In the EU, unique identifiers on packs help detect falsified medicines."
+   ],
+   "example": "A vaccine shipment arrives with a logger showing 12 °C for six hours. The pharmacy quarantines it, sends the logger file to the distributor, and waits for the manufacturer's decision before using it.",
+   "docs": [
+    "Temperature records",
+    "Distribution SOPs",
+    "Expiry check log",
+    "Serialisation data"
+   ],
+   "see": [
+    "SC",
+    "SL",
+    "EOL"
+   ],
+   "src": [
+    [
+     "Diriba et al. Expired medicines in public supply chains of Western Ethiopia. BMC Health Serv Res 2023",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367394/"
+    ],
+    [
+     "EMA: new safety features for medicines sold in the EU",
+     "https://www.ema.europa.eu/en/news/new-safety-features-medicines-sold-eu"
+    ]
+   ],
+   "quiz": [
+    [
+     "Cold-chain storage range is…",
+     [
+      "2 to 8 °C",
+      "15 to 25 °C",
+      "Below 0 °C"
+     ],
+     0
+    ],
+    [
+     "After an excursion, the product is first…",
+     [
+      "Thrown away at once",
+      "Quarantined",
+      "Sold quickly"
+     ],
+     1
+    ],
+    [
+     "FEFO means…",
+     [
+      "First entered, first out",
+      "Fast export, fast order",
+      "First expired, first out"
+     ],
+     2
+    ]
+   ]
+  },
+  "3-4": {
+   "goal": [
+    "Know the steps of a recall",
+    "Know recall levels",
+    "Learn from a real case"
+   ],
+   "text": [
+    "A recall removes defective batches from the market. It starts with a signal: a complaint, a failed test or an inspection finding. The company investigates, assesses the risk to patients, and decides with the regulator whether to recall and how far.",
+    "The recall can reach wholesalers, pharmacies and hospitals, or patients if the risk is high. Distribution records must show where every batch went, and each level confirms what it returned. Effectiveness checks confirm the recall worked.",
+    "Afterwards, the root cause is fixed and other products from the same source are checked."
+   ],
+   "example": "Valsartan (2018): a probable carcinogen was found in valsartan from one active substance supplier. Batches were recalled across many countries, the EU review was extended to other sartans, and regulators set new requirements to control such impurities.",
+   "docs": [
+    "Recall procedure",
+    "Recall / deviation reports",
+    "Complaint records",
+    "Destruction certificate"
+   ],
+   "see": [
+    "CMC",
+    "SC",
+    "SL",
+    "EOL"
+   ],
+   "src": [
+    [
+     "EMA: EU inspection finds Zhejiang Huahai site non-compliant (2018)",
+     "https://www.ema.europa.eu/en/news/eu-inspection-finds-zhejiang-huahai-site-non-compliant-manufacture-valsartan"
+    ]
+   ],
+   "quiz": [
+    [
+     "A recall usually starts with…",
+     [
+      "A price change",
+      "A complaint, failed test or inspection finding",
+      "A marketing plan"
+     ],
+     1
+    ],
+    [
+     "Why are distribution records essential?",
+     [
+      "They set the price",
+      "They replace the SmPC",
+      "They show where every batch went"
+     ],
+     2
+    ],
+    [
+     "What happens after a recall?",
+     [
+      "Fix the root cause and check related products",
+      "Nothing",
+      "Increase sales"
+     ],
+     0
+    ]
+   ]
   }
  }
 };
