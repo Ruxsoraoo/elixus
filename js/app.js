@@ -88,8 +88,9 @@ views.map = sel => {
       <label>Show links of strength <select id="minS" aria-label="Minimum link strength"><option value="1">1 and above</option><option value="2">2 and above</option><option value="3">3 only</option></select></label>
       <span class="key" style="--c:var(--accent)"><i></i>affects</span><span class="key" style="--c:var(--amber)"><i></i>is affected by</span>
       <button id="clr" type="button" ${sel ? '' : 'hidden'}>Clear selection</button></div>
+      <p class="maphint" id="mhint">Hover over a process to preview its links. Click it to keep them on screen.</p>
       <div class="mapscroll"><div class="lmap" id="lmap"><svg class="edges" id="edges" aria-hidden="true"></svg>
-      ${PHASES.map(p => `<div class="lcol"><h3 style="--c:${p[2]}"><a href="#section/${p[0]}">${esc(p[1])}</a></h3>${S.filter(s => PH[s[0]] === p[0]).map(s => `<button type="button" class="node${NEW.has(s[0]) ? ' new' : ''}" data-id="${s[0]}" aria-pressed="false"><span class="eyebrow"><span>${s[0]}</span><span title="Drives others / exposed to others">↗${totOut(s[0])} ↙${totIn(s[0])}</span></span>${esc(SHORT(s[0]))}</button>`).join('')}</div>`).join('')}
+      ${PHASES.map((p, k) => `<div class="lcol" style="--c:${p[2]}"><h3><a href="#section/${p[0]}"><span class="num">${k + 1}</span>${esc(p[1])}</a></h3>${S.filter(s => PH[s[0]] === p[0]).map(s => `<button type="button" class="node${NEW.has(s[0]) ? ' new' : ''}" data-id="${s[0]}" aria-pressed="false"><span class="nm">${esc(SHORT(s[0]))}</span><span class="meta"><span class="code">${s[0]}</span><span title="Strength of links out (drives others) and in (exposed to others)">↗ ${totOut(s[0])} · ↙ ${totIn(s[0])}</span></span></button>`).join('')}</div>`).join('')}
       </div></div></div>
     <aside class="card panel" id="panel" aria-live="polite"></aside>
   </section>
@@ -363,7 +364,7 @@ function drawEdges(selected) {
       d = `M${x1} ${A.y} C${x1 + dx} ${A.y},${x2 - dx} ${B.y},${x2} ${B.y}`;
     }
     let cls = '';
-    if (selected) cls = l.a === selected ? 'out' : l.b === selected ? 'in' : 'hide';
+    cls = !selected ? 'hide' : l.a === selected ? 'out' : l.b === selected ? 'in' : 'hide';
     return `<path d="${d}" class="${cls}" stroke-width="${l.s === 3 ? 2.4 : l.s === 2 ? 1.6 : 1}" ${l.s === 1 ? 'stroke-dasharray="3 3"' : ''}${cls === 'out' || cls === 'in' ? ` marker-end="url(#ar-${cls})"` : ''}/>`;
   });
   svg.innerHTML = `<defs>${['out', 'in'].map(c => `<marker id="ar-${c}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:var(--${c === 'out' ? 'accent' : 'amber'});stroke:none;opacity:1"/></marker>`).join('')}</defs>` + paths.join('');
@@ -378,7 +379,7 @@ function selectNode(id) {
     b.classList.toggle('dim', !!id && n !== id && !outs.has(n) && !ins.has(n));
   });
   document.getElementById('panel').innerHTML = panelHtml(id);
-  document.getElementById('clr').hidden = !id;
+  document.getElementById('clr').hidden = !id; const h = document.getElementById('mhint'); if (h) h.hidden = !!id;
   drawEdges(id);
 }
 
@@ -388,7 +389,8 @@ function wire(v, arg) {
   if (v === 'map') {
     let cur = IDS.includes(arg) ? arg : null;
     const set = id => { cur = id; history.replaceState(null, '', id ? `#map/${id}` : '#map'); selectNode(id); };
-    document.querySelectorAll('#lmap button.node').forEach(b => b.addEventListener('click', () => set(cur === b.dataset.id ? null : b.dataset.id)));
+    document.querySelectorAll('#lmap button.node').forEach(b => { b.addEventListener('click', () => set(cur === b.dataset.id ? null : b.dataset.id));
+      b.addEventListener('mouseenter', () => { if (!cur) drawEdges(b.dataset.id); }); b.addEventListener('mouseleave', () => { if (!cur) drawEdges(null); }); });
     document.getElementById('clr').addEventListener('click', () => set(null));
     document.getElementById('minS').addEventListener('change', () => selectNode(cur));
     selectNode(cur);

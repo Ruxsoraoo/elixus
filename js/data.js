@@ -2438,7 +2438,7 @@ window.ELIXUS = {
   [
    "rd",
    "R&D",
-   "#7fb8b0",
+   "#2f6fb0",
    "Finding a target and a molecule, testing it in the lab and in animals, and the new role of AI.",
    [
     "RD",
@@ -2449,7 +2449,7 @@ window.ELIXUS = {
   [
    "cl",
    "Clinical",
-   "#5fa89c",
+   "#7a4fa0",
    "Testing the medicine in people, from first doses to large trials.",
    [
     "CL"
@@ -2458,7 +2458,7 @@ window.ELIXUS = {
   [
    "mf",
    "Manufacturing",
-   "#4f9e93",
+   "#c0632b",
    "Turning the molecule into a product made at scale with the same quality every time.",
    [
     "CMC"
@@ -2467,7 +2467,7 @@ window.ELIXUS = {
   [
    "rg",
    "Regulatory & safety",
-   "#2a8276",
+   "#1f8a70",
    "Getting the licence, keeping it up to date, and watching safety for the medicine's whole life.",
    [
     "RA",
@@ -2477,7 +2477,7 @@ window.ELIXUS = {
   [
    "ds",
    "Distribution",
-   "#1f6f66",
+   "#a07a12",
    "Storing and moving medicines to hospitals and pharmacies with their quality intact.",
    [
     "SC"
@@ -2486,7 +2486,7 @@ window.ELIXUS = {
   [
    "mk",
    "Market & sales",
-   "#0f5e55",
+   "#c2416b",
    "Price and reimbursement, medical information, promotion and sales.",
    [
     "MA",
@@ -2498,7 +2498,7 @@ window.ELIXUS = {
   [
    "pt",
    "Use by patients",
-   "#3f7f6a",
+   "#2f93b8",
    "Prescribing, dispensing, taking the medicine as directed, and reporting side effects.",
    [
     "PAT"
@@ -2507,7 +2507,7 @@ window.ELIXUS = {
   [
    "el",
    "After expiry",
-   "#3f6f5a",
+   "#5c7f3a",
    "What happens to expired and unused medicines, and the impact on the environment and animals.",
    [
     "EOL"
