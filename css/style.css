@@ -210,3 +210,9 @@ p.src a:hover{text-decoration:underline}
 .freq p{margin:4px 0}
 .lv{display:inline-block;font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
 .lv.ok{background:#dcefe6;color:#1f6b4a}.lv.mid{background:#f6ead2;color:#8a5a12}.lv.no{background:#eee;color:#666}
+.uzr{display:grid;gap:14px;margin-top:10px}
+.uzi h3{margin:0 0 4px;font-size:1rem}.uzi p{margin:2px 0}
+td.mono{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap}
+#cases{scroll-margin-top:84px}
+ol.cs{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}
+ol.cs li{display:block}ol.cs li .chip{margin:0 0 4px}

@@ -131,6 +131,7 @@ views.sector = id => {
     <div class="card"><h2>This process affects</h2>${out.map(l => linkRow(l, l.b)).join('') || '<p class="note">No outgoing links.</p>'}</div>
     <div class="card"><h2>This process is affected by</h2>${inn.map(l => linkRow(l, l.a)).join('') || '<p class="note">No incoming links.</p>'}</div>
   </section>
+  ${uzCard(id)}
   ${c.history ? thenNow(c.history) : ''}
   ${problemsFor(id).length ? `<section class="card"><h2>Problems from practice here</h2><p class="note" style="margin:4px 0 8px">Real problems that pass through this process.</p><div>${problemsFor(id).map(probChip).join('')}</div></section>` : ''}
   <section class="grid g2">
@@ -140,7 +141,18 @@ views.sector = id => {
   <nav class="pager">${prev ? `<a class="btn" href="#sector/${prev}">← ${esc(N[prev])}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#sector/${next}">${esc(N[next])} →</a>` : ''}</nav>`;
 };
 
-views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p></section>
+const srcLinks = (arr, lab) => arr && arr.length ? `<p class="src"><span>${lab || 'Sources:'}</span> ${arr.map((x, k) => `<a href="${esc(x[1])}" target="_blank" rel="noopener">[${k + 1}] ${esc(x[0])}</a>`).join(' ')}</p>` : '';
+const uzCard = id => { const u = (D.uz || {})[id]; if (!u) return '';
+  return `<section class="card"><span class="eyebrow">Regulation · Uzbekistan</span><h2 style="margin-top:4px">In Uzbekistan</h2><div class="uzr">${u.map(r => `<div class="uzi"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p>${srcLinks([r[2]], 'Source:')}<p class="note" style="margin:2px 0 0">Last checked: ${esc(r[3])}. Check lex.uz for later changes before relying on it.</p></div>`).join('')}</div></section>`; };
+views.names = () => { const N2 = D.names;
+  return `<section><span class="eyebrow">Regulation · Practice</span><h1 style="margin-top:6px">Document name translator</h1><p class="lead">The same document often has a different name in local practice and in the CTD. Find the local name, then ask the manufacturer for the CTD section and the English name.</p></section>
+  <section class="card"><div class="filters"><input id="nq" type="search" placeholder="Type a name in English, Russian or Uzbek" aria-label="Filter names" style="width:100%;max-width:420px"></div>
+  <div class="mxwrap" style="margin-top:12px"><table class="req" id="ntab"><tr><th>CTD place</th><th>International name</th><th>Russian (CIS practice)</th><th>Uzbek</th><th>Note</th></tr>${N2.rows.map(r => `<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])} <span class="lv mid">check</span></td><td>${esc(r[4])}</td></tr>`).join('')}</table></div>
+  <p class="note" style="margin-top:10px">${esc(N2.note)}</p>${srcLinks(N2.src)}</section>`; };
+const caseCard = c => `<article class="card" id="case-${c.id}"><span class="tag-ex">Illustrative case</span><h3 style="margin-top:4px">${esc(c.title)}</h3>
+  <ol class="cs">${c.steps.map(x => `<li><a class="chip" href="#sector/${x[0]}">${esc(SHORT(x[0]))}</a><div>${esc(x[1])}<br><span class="note">Document: ${esc(x[2])}</span></div></li>`).join('')}</ol>
+  <p><strong>Lesson:</strong> ${esc(c.lesson)}</p><p class="note">Problem: <a href="#problems/${c.problem}">${esc((PROBS.find(p => p.id === c.problem) || {}).title || '')}</a>. Built from typical practice, not a single real case.</p></article>`;
+views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p><p style="margin-top:12px"><a class="btn" href="#names">Document name translator: local name to CTD</a></p></section>
   <section class="card"><div class="filters"><input id="dq" type="search" placeholder="Filter documents" aria-label="Filter documents"></div>
   <p class="note" id="dcount" style="margin:12px 0 6px"></p><div class="doclist" id="dlist"></div></section>`;
 
@@ -183,6 +195,7 @@ views.practice = () => `<section><h1>Practice</h1><p class="lead">Check the impa
        ['AI picks a candidate', ['AI', 'RD', 'PC', 'CL'], 'A docking hit looks strong, but binding is not efficacy. GLP studies and then trials still decide whether it works and is safe.']].map(x => `<div class="card"><span class="tag-ex">Example scenario</span><h3 style="margin-top:4px">${x[0]}</h3><p>${x[2]}</p><div class="trace">${x[1].map((s, k) => `${k ? '<span class="arrow">→</span>' : ''}<a class="chip" href="#sector/${s}">${s}</a>`).join('')}</div></div>`).join('')}
   </div></section>
   <section class="card" id="fefo"><span class="eyebrow">Pharmacy self-check</span><h2 style="margin-top:4px">FEFO: first expired, first out</h2><p class="note" style="margin:4px 0 12px">Answer for your pharmacy. Your answers stay in this browser.</p><div id="fefoq"></div><div id="fefor" aria-live="polite" style="margin-top:14px"></div></section>
+  <section id="cases"><h2 style="margin-bottom:12px">Test cases: one problem, end to end</h2><div class="grid g3">${(D.cases || []).map(caseCard).join('')}</div></section>
   <section class="card"><h2>Templates</h2>${D.library.filter(x => x[0] === 'Template').map(libItem).join('')}</section>`;
 
 views.about = () => {
@@ -221,11 +234,13 @@ views.about = () => {
 
 /* ---------- search ---------- */
 const IDX = [];
+(D.names ? D.names.rows : []).forEach(r => IDX.push({ k: 'Document name', t: `${r[2]} → ${r[1]}`, sub: r[0], h: '#names', x: r.join(' '), w: 4 }));
 S.forEach(s => {
   const c = D.content[s[0]];
   IDX.push({ k: 'Process', t: s[1], sub: s[2], h: `#sector/${s[0]}`, x: [s[1], s[2], c.plain, c.gxp].join(' '), w: 6 });
   c.steps.forEach(st => IDX.push({ k: 'Step', t: st, sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: st, w: 3 }));
   c.rules.forEach(r => IDX.push({ k: 'Rule', t: r, sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: r, w: 4 }));
+  ((D.uz || {})[s[0]] || []).forEach(r => IDX.push({ k: 'Rule (Uzbekistan)', t: r[0], sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: r[0] + ' ' + r[1], w: 4 }));
   (c.facts || []).forEach(f => IDX.push({ k: 'Fact', t: f[0], sub: SHORT(s[0]), h: `#sector/${s[0]}`, x: f.join(' '), w: 2 }));
 });
 DOCLIST.forEach(d => IDX.push({ k: 'Document', t: d.name, sub: [...d.sectors].map(SHORT).join(', ') || `${d.links.length} link${d.links.length === 1 ? '' : 's'}`, h: `#doc/${d.slug}`, x: d.name, w: 5 }));
@@ -412,6 +427,7 @@ function wire(v, arg) {
   if (v === 'learn') {
     document.querySelectorAll('.mods input').forEach(i => i.addEventListener('change', () => { const d = store.get('elixus-done', {}); d[i.dataset.key] = i.checked; store.set('elixus-done', d); render(); }));
   }
+  if (v === 'names') { const q = document.getElementById('nq'); q.addEventListener('input', () => { const t = q.value.toLowerCase(); document.querySelectorAll('#ntab tr').forEach((tr, k) => { if (k) tr.style.display = tr.textContent.toLowerCase().includes(t) ? '' : 'none'; }); }); }
   if (v === 'practice') {
     const sel = document.getElementById('isel');
     const draw = () => {
@@ -435,7 +451,7 @@ function wire(v, arg) {
     };
     fq.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ans[b.dataset.i] = b.dataset.a; store.set('elixus-fefo', ans); fdraw(); });
     fdraw();
-    if (arg === 'fefo') document.getElementById('fefo').scrollIntoView();
+    if (arg && document.getElementById(arg)) document.getElementById(arg).scrollIntoView();
   }
   if (v === 'problems' && arg) { const el = document.getElementById('p-' + arg); if (el) el.scrollIntoView(); }
 }
@@ -448,13 +464,13 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About' };
+const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', names: 'Document name translator' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';
   app.classList.toggle('wide', v === 'map');
   app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
-  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' || v === 'names' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   const t = v === 'section' && SEC[arg] ? SEC[arg].name : v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
   document.title = t ? `${t} · Elixus` : 'Elixus';

@@ -2513,5 +2513,344 @@ window.ELIXUS = {
     "EOL"
    ]
   ]
+ ],
+ "names": {
+  "note": "Russian names are those commonly used in CIS registration practice and in EAEU Decision No. 78. Uzbek names are working translations. Every row is marked for review against the current Uzbek registration rules (Resolution No. 738) and the author's practice.",
+  "src": [
+   [
+    "ICH M4: The Common Technical Document",
+    "https://www.ich.org/page/ctd"
+   ],
+   [
+    "EAEU Council Decision No. 78 of 3 November 2016: rules for registration and expert review of medicines (in Russian)",
+    "https://legalacts.ru/doc/reshenie-soveta-evraziiskoi-ekonomicheskoi-komissii-ot-03112016-n-78/"
+   ]
+  ],
+  "rows": [
+   [
+    "Module 1",
+    "Cover letter and application form",
+    "Сопроводительное письмо; заявление на регистрацию",
+    "Ilova xati; roʻyxatdan oʻtkazish uchun ariza",
+    ""
+   ],
+   [
+    "Module 1",
+    "Power of attorney / letter of authorisation",
+    "Доверенность",
+    "Ishonchnoma",
+    "Often requested with apostille or notarised copy."
+   ],
+   [
+    "Module 1",
+    "Manufacturing authorisation (licence)",
+    "Лицензия на производство",
+    "Ishlab chiqarish litsenziyasi",
+    ""
+   ],
+   [
+    "Module 1",
+    "GMP certificate",
+    "Сертификат GMP; заключение о соответствии GMP",
+    "GMP sertifikati",
+    "Since 1 Jan 2026 Uzbekistan also has a national GMP certificate (UP-137)."
+   ],
+   [
+    "Module 1",
+    "Certificate of a Pharmaceutical Product (CPP, WHO format)",
+    "Сертификат фармацевтического продукта (СФП)",
+    "Farmatsevtik mahsulot sertifikati",
+    "Proves registration in the country of origin."
+   ],
+   [
+    "Module 1.3",
+    "Summary of Product Characteristics (SmPC)",
+    "Общая характеристика лекарственного препарата (ОХЛП)",
+    "Dori vositasining umumiy tavsifi",
+    "Older dossiers call it 'инструкция для специалистов'."
+   ],
+   [
+    "Module 1.3",
+    "Patient information leaflet (PIL)",
+    "Инструкция по медицинскому применению; листок-вкладыш",
+    "Tibbiyotda qoʻllash boʻyicha yoʻriqnoma",
+    "The most common naming mismatch: one Uzbek document can cover both SmPC and PIL."
+   ],
+   [
+    "Module 1.3",
+    "Labelling mock-ups / artwork",
+    "Макеты упаковки; макеты маркировки",
+    "Qadoq maketlari",
+    "Must match the commercial pack, see the 'registration samples' problem."
+   ],
+   [
+    "Module 2.3",
+    "Quality overall summary (QOS)",
+    "Обзор качества; резюме по качеству",
+    "Sifat boʻyicha umumiy xulosa",
+    ""
+   ],
+   [
+    "Module 2.5 / 2.4",
+    "Clinical and nonclinical overviews",
+    "Клинический обзор; доклинический обзор",
+    "Klinik va klinikagacha sharh",
+    ""
+   ],
+   [
+    "3.2.S",
+    "Drug substance (API) data; Active Substance Master File",
+    "Сведения о фармацевтической субстанции; мастер-файл субстанции",
+    "Farmatsevtik substansiya maʼlumotlari; substansiya master-fayli",
+    "A CEP (EDQM certificate) can replace parts of 3.2.S."
+   ],
+   [
+    "3.2.P.3",
+    "Manufacturing process description, batch formula, process validation",
+    "Описание технологического процесса; технологический регламент; отчёт о валидации процесса",
+    "Texnologik jarayon tavsifi; texnologik reglament; validatsiya hisoboti",
+    "'Технологический регламент' is a Soviet-era term with no exact CTD twin."
+   ],
+   [
+    "3.2.P.5",
+    "Specifications and analytical procedures",
+    "Нормативный документ по качеству (НД); спецификация; методики анализа",
+    "Sifat boʻyicha meʼyoriy hujjat (MH); spetsifikatsiya; tahlil usullari",
+    "НД (or фармакопейная статья) is the most common term that manufacturers do not recognise."
+   ],
+   [
+    "3.2.P.5",
+    "Certificate of analysis (CoA)",
+    "Сертификат анализа; протокол анализа",
+    "Tahlil sertifikati",
+    ""
+   ],
+   [
+    "3.2.P.8",
+    "Stability data",
+    "Данные о стабильности; отчёт об изучении стабильности",
+    "Barqarorlik maʼlumotlari",
+    ""
+   ],
+   [
+    "Module 5.3",
+    "Bioequivalence study report",
+    "Отчёт об исследовании биоэквивалентности",
+    "Bioekvivalentlik tadqiqoti hisoboti",
+    "Mandatory for generics under UP-137, Annex 1."
+   ],
+   [
+    "Post-approval",
+    "Variation application",
+    "Заявление о внесении изменений в регистрационное досье",
+    "Roʻyxatdan oʻtkazish hujjatlariga oʻzgartirish kiritish arizasi",
+    "See the 'changes after registration' problem."
+   ],
+   [
+    "Pharmacovigilance",
+    "Periodic safety update report (PSUR/PBRER)",
+    "Периодический отчёт по безопасности (ПООБ)",
+    "Xavfsizlik boʻyicha davriy hisobot",
+    ""
+   ],
+   [
+    "GMP",
+    "Site master file (SMF)",
+    "Досье производственной площадки",
+    "Ishlab chiqarish maydonchasi dosyesi",
+    ""
+   ]
+  ]
+ },
+ "uz": {
+  "RA": [
+   [
+    "Reliance registration",
+    "From 1 October 2025, medicines registered by listed stringent authorities or WHO-listed authorities can be registered by reliance.",
+    [
+     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "https://lex.uz"
+    ],
+    "2026-10-28"
+   ],
+   [
+    "New registration rules",
+    "Resolution No. 738 replaces Resolution No. 213 (2018) from 26 February 2026. Stages: application, primary and specialised expert review, decision on clinical trials, GMP check, decision. General timeline 210 days.",
+    [
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, summary by Vakhidov & Partners (Legal 500)",
+     "https://lex.uz"
+    ],
+    "2026-10-29"
+   ],
+   [
+    "5-year certificates",
+    "Registration certificates are issued for 5 years.",
+    [
+     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "https://lex.uz"
+    ],
+    "2026-10-28"
+   ]
+  ],
+  "CMC": [
+   [
+    "National GMP certificate",
+    "From 1 January 2026 a national GMP certificate is required. Reliance-route and WHO-prequalified products are exempt.",
+    [
+     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "https://lex.uz"
+    ],
+    "2026-10-28"
+   ],
+   [
+    "GMP for conformity certification",
+    "From 1 January 2027 conformity certification requires GMP; medical devices need ISO 13485 from 1 July 2027.",
+    [
+     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "https://lex.uz"
+    ],
+    "2026-10-28"
+   ]
+  ],
+  "CL": [
+   [
+    "Bioequivalence for generics",
+    "Bioequivalence studies become mandatory for generics (Annex 1 of UP-137, from March 2026). Oral generics with proven bioequivalence are exempt from local trials under Resolution No. 738; ICH bioequivalence rules apply from 1 January 2029.",
+    [
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, summary by Vakhidov & Partners (Legal 500)",
+     "https://lex.uz"
+    ],
+    "2026-10-29"
+   ]
+  ],
+  "PV": [
+   [
+    "Adverse reaction reporting",
+    "Annex 1 of UP-137 makes adverse reaction reporting a licence condition. Implementing rules not yet checked.",
+    [
+     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "https://lex.uz"
+    ],
+    "2026-10-28"
+   ]
+  ],
+  "SL": [
+   [
+    "GPP certificate for pharmacies",
+    "GPP (standard O'z DSt 3127:2016) is mandatory: chain pharmacies from 1 January 2025, all others from 1 January 2026. Certificates last 3 years and are issued by the GxP Center of the Pharma Agency. By 3 October 2025, 77% of pharmacies held one.",
+    [
+     "Kun.uz, 9 October 2025: GPP certification progress; Decree UP-20 of 23 January 2024",
+     "https://kun.uz"
+    ],
+    "2026-10-28"
+   ]
+  ],
+  "SC": [
+   [
+    "Licensing body",
+    "UP-137 names CPPS (Ministry of Health) as the licensing body.",
+    [
+     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "https://lex.uz"
+    ],
+    "2026-10-28"
+   ]
+  ]
+ },
+ "cases": [
+  {
+   "id": "label-change",
+   "title": "A label change that was never reported",
+   "problem": "unreported-changes",
+   "steps": [
+    [
+     "CMC",
+     "The manufacturer changes the pack design and moves secondary packaging to a new site.",
+     "Internal change control record"
+    ],
+    [
+     "RA",
+     "No variation is filed in Uzbekistan, so the registered mock-ups still show the old pack.",
+     "Registration dossier, Module 1.3"
+    ],
+    [
+     "SC",
+     "The first shipment with the new pack arrives at customs.",
+     "Certificate of analysis, shipping documents"
+    ],
+    [
+     "RA",
+     "Conformity certification is refused because the pack does not match the registered mock-up.",
+     "Conformity certificate application"
+    ],
+    [
+     "SL",
+     "Pharmacies run out while the variation is filed and reviewed.",
+     "Variation application"
+    ]
+   ],
+   "lesson": "Link the manufacturer's change control to a list of countries that need a variation before the change ships."
+  },
+  {
+   "id": "expiry-fefo",
+   "title": "An expired pack reaches a patient",
+   "problem": "fefo",
+   "steps": [
+    [
+     "SC",
+     "A pharmacy receives a new batch and shelves it in front of the older one.",
+     "Delivery note with expiry dates"
+    ],
+    [
+     "SL",
+     "In a rush, the pharmacist dispenses from the front. The older batch expires on the shelf.",
+     "Stock register"
+    ],
+    [
+     "PAT",
+     "A patient later gets a pack close to expiry and finishes it after the date.",
+     "Patient leaflet: storage and expiry"
+    ],
+    [
+     "PV",
+     "The patient reports the medicine did not work; the report notes the expiry date.",
+     "Adverse reaction report"
+    ],
+    [
+     "EOL",
+     "The expired stock is thrown into household or municipal waste instead of being destroyed.",
+     "Destruction record"
+    ]
+   ],
+   "lesson": "Shelve by expiry date (FEFO), check dates at the counter, and send expired stock to licensed destruction."
+  },
+  {
+   "id": "doc-names",
+   "title": "A dossier delayed by document names",
+   "problem": "document-names",
+   "steps": [
+    [
+     "RA",
+     "The local applicant asks the manufacturer for the 'НД' and the 'технологический регламент'.",
+     "Request letter"
+    ],
+    [
+     "CMC",
+     "The manufacturer does not recognise the names and sends the wrong files.",
+     "CTD 3.2.P.5 and 3.2.P.3"
+    ],
+    [
+     "RA",
+     "Several weeks pass in back-and-forth emails before the right documents arrive.",
+     "Email trail"
+    ],
+    [
+     "MA",
+     "Submission slips, and the product misses a tender window.",
+     "Tender calendar"
+    ]
+   ],
+   "lesson": "Ask for documents by their CTD section number and English name. The Elixus name translator lists the matches."
+  }
  ]
 };
