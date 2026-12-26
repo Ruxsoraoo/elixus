@@ -52,6 +52,8 @@ const linkRow = (l, other) => `<div class="link"><span class="str s${l.s}" title
 const neighbours = id => new Set(L.filter(l => l.a === id || l.b === id).map(l => l.a === id ? l.b : l.a)).size;
 
 /* ---------- views ---------- */
+const howto = (items, ex) => `<details class="howto" open><summary>How to read this</summary><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>${ex ? `<p class="hex"><strong>Example:</strong> ${ex}</p>` : ''}</details>`;
+const EST = 'Link strengths (1 to 3) are Elixus estimates from the process interdependency matrix, not measured data. They will be corrected as practice data come in.';
 const views = {};
 
 const pillars = () => `<section class="grid g3 pillars">
@@ -64,9 +66,9 @@ views.home = () => `
   <section><span class="eyebrow">Pharmaceutical knowledge platform</span>
     <h1 style="margin-top:6px">Where science, regulation and practice meet</h1>
     <p class="lead">Elixus connects what research has proven, what the rules require, and what really happens at work, for every stage of a medicine's life, from the laboratory to disposal after expiry.</p>
-    <p style="margin-top:16px"><a class="btn primary" href="#sections">Explore the sections</a> <a class="btn" href="#map">Open the lifecycle map</a></p></section>
+    <p style="margin-top:16px"><a class="btn primary" href="#sections">Explore the sections</a> <a class="btn" href="#map">Open the lifecycle map</a> <a class="btn" href="#guide">How to use Elixus</a></p></section>
   ${pillars()}
-  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in ${SECS.length} sections. Tap one to open it.</p>${chain()}</section>
+  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in ${SECS.length} sections, in the order a medicine passes through them. Tap one to open its page, or <a href="#guide">read how to use Elixus</a>.</p>${chain()}</section>
   <section><h2 style="margin-bottom:12px">Sections</h2><div class="grid g4">${SECS.map((x, k) => `<a class="card sec" href="#section/${x[0]}" style="--c:${x[2]}"><span class="eyebrow">${k + 1}</span><h3 style="margin-top:2px">${esc(x[1])}</h3><p>${esc(x[3])}</p></a>`).join('')}</div></section>
   <section class="grid g3">
     <a class="card" href="#map"><span class="eyebrow">Explore</span><h3 style="margin-top:4px">Lifecycle map</h3><p>Click a process to light up what it affects and what affects it, with the document that carries each link.</p></a>
@@ -88,13 +90,15 @@ views.map = sel => {
       <label>Show links of strength <select id="minS" aria-label="Minimum link strength"><option value="1">1 and above</option><option value="2">2 and above</option><option value="3">3 only</option></select></label>
       <span class="key" style="--c:var(--accent)"><i></i>affects</span><span class="key" style="--c:var(--amber)"><i></i>is affected by</span>
       <button id="clr" type="button" ${sel ? '' : 'hidden'}>Clear selection</button></div>
+      ${howto(['Each box is a <strong>process</strong> in the life of a medicine. Boxes are grouped into 8 coloured <strong>sections</strong>, from R&amp;D to after expiry.', '<strong>Hover</strong> over a box to preview its links; <strong>click</strong> it to keep them on screen and open its details in the panel on the right.', '<span style="color:var(--accent);font-weight:600">Green</span> lines and boxes are processes this one <strong>affects</strong>. <span style="color:var(--amber);font-weight:600">Amber</span> ones <strong>affect it</strong>.', 'A thick line is a strong link (3), a thin line medium (2), a dashed line weak (1). Use “Show links of strength” to hide weak links.', 'Under each name: ↗ is the total strength of links going out (how much it drives others), ↙ the total coming in (how exposed it is).', EST], 'click <a href="#map/CMC">CMC &amp; manufacturing</a>. A green line runs to Regulatory affairs with strength 3: quality data and GMP status of sites are a condition for approval, carried by CTD Module 3 and the GMP certificate.')}
       <p class="maphint" id="mhint">Hover over a process to preview its links. Click it to keep them on screen.</p>
       <div class="mapscroll"><div class="lmap" id="lmap"><svg class="edges" id="edges" aria-hidden="true"></svg>
       ${PHASES.map((p, k) => `<div class="lcol" style="--c:${p[2]}"><h3><a href="#section/${p[0]}"><span class="num">${k + 1}</span>${esc(p[1])}</a></h3>${S.filter(s => PH[s[0]] === p[0]).map(s => `<button type="button" class="node${NEW.has(s[0]) ? ' new' : ''}" data-id="${s[0]}" aria-pressed="false"><span class="nm">${esc(SHORT(s[0]))}</span><span class="meta"><span class="code">${s[0]}</span><span title="Strength of links out (drives others) and in (exposed to others)">↗ ${totOut(s[0])} · ↙ ${totIn(s[0])}</span></span></button>`).join('')}</div>`).join('')}
       </div></div></div>
     <aside class="card panel" id="panel" aria-live="polite"></aside>
   </section>
-  <section class="card"><h2>All connections</h2><p class="note" style="margin:4px 0 12px">Row affects column. 3 = strong, 2 = medium, 1 = weak. Hover a cell for the effect; click it to open the row's process.</p><div class="mxwrap"><table class="mx"><tr><th></th>${IDS.map(b => `<th title="${esc(N[b])}">${b}</th>`).join('')}<th title="Total strength out">Out</th></tr>${IDS.map(a => `<tr><th title="${esc(N[a])}">${a}</th>${IDS.map(b => { const l = L.find(x => x.a === a && x.b === b); return a === b ? '<td>—</td>' : l ? `<td class="c${l.s}" title="${esc(N[a])} → ${esc(N[b])}: ${esc(l.e)} (${esc(l.d)})"><a href="#map/${a}" style="color:inherit;text-decoration:none;display:block">${l.s}</a></td>` : '<td></td>' }).join('')}<td>${totOut(a)}</td></tr>`).join('')}<tr><th title="Total strength in">In</th>${IDS.map(b => `<td>${totIn(b)}</td>`).join('')}<td></td></tr></table></div></section>`;
+  <section class="card"><h2>All connections</h2><p class="note" style="margin:4px 0 8px">The same links as the map, in one table.</p>
+  ${howto(['Each <strong>row</strong> is the process that changes. Each <strong>column</strong> is the process it affects. Column codes are listed below the table.', 'The number is the strength: <strong>3</strong> strong, <strong>2</strong> medium, <strong>1</strong> weak. An empty cell means no link is listed. Darker cells are stronger.', '<strong>Out</strong> (last column) adds up how much a process affects others. <strong>In</strong> (last row) adds up how much it is affected by others.', 'Hover a cell to see the effect and the document that carries it; click it to open the row\'s process on the map.', EST], 'row <strong>CMC &amp; manufacturing</strong>, column <strong>RA</strong> shows 3: a manufacturing change strongly affects registration. Regulatory affairs has the highest Out (24), so it drives the most; Sales has the highest In (20), so it is the most exposed.')}<div class="mxwrap"><table class="mx"><tr><th></th>${IDS.map(b => `<th title="${esc(N[b])}">${b}</th>`).join('')}<th title="Total strength out">Out</th></tr>${IDS.map(a => `<tr><th class="rowh" title="${esc(N[a])}"><span class="code">${a}</span> ${esc(SHORT(a))}</th>${IDS.map(b => { const l = L.find(x => x.a === a && x.b === b); return a === b ? '<td>—</td>' : l ? `<td class="c${l.s}" title="${esc(N[a])} → ${esc(N[b])}: ${esc(l.e)} (${esc(l.d)})"><a href="#map/${a}" style="color:inherit;text-decoration:none;display:block">${l.s}</a></td>` : '<td></td>' }).join('')}<td>${totOut(a)}</td></tr>`).join('')}<tr><th title="Total strength in">In</th>${IDS.map(b => `<td>${totIn(b)}</td>`).join('')}<td></td></tr></table></div><p class="note" style="margin-top:10px">${IDS.map(i => `<strong>${i}</strong> ${esc(SHORT(i))}`).join(' · ')}</p></section>`;
 };
 
 function panelHtml(id) {
@@ -147,7 +151,7 @@ const uzCard = id => { const u = (D.uz || {})[id]; if (!u) return '';
   return `<section class="card"><span class="eyebrow">Regulation · Uzbekistan</span><h2 style="margin-top:4px">In Uzbekistan</h2><div class="uzr">${u.map(r => `<div class="uzi"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p>${srcLinks([r[2]], 'Source:')}<p class="note" style="margin:2px 0 0">Last checked: ${esc(r[3])}. Check lex.uz for later changes before relying on it.</p></div>`).join('')}</div></section>`; };
 views.names = () => { const N2 = D.names;
   return `<section><span class="eyebrow">Regulation · Practice</span><h1 style="margin-top:6px">Document name translator</h1><p class="lead">The same document often has a different name in local practice and in the CTD. Find the local name, then ask the manufacturer for the CTD section and the English name.</p></section>
-  <section class="card"><div class="filters"><input id="nq" type="search" placeholder="Type a name in English, Russian or Uzbek" aria-label="Filter names" style="width:100%;max-width:420px"></div>
+  <section class="card">${howto(['Type any name you have, in English, Russian or Uzbek. The table keeps only matching rows.', '<strong>CTD place</strong> is the module or section where the document sits in the Common Technical Document. Ask the manufacturer for that section and the English name.', '<span class="lv mid">check</span> means the Uzbek name is a working translation that still needs review.'], 'type “НД”: it is the quality specification and analytical procedures, CTD section 3.2.P.5.')}<div class="filters" style="margin-top:12px"><input id="nq" type="search" placeholder="Type a name in English, Russian or Uzbek" aria-label="Filter names" style="width:100%;max-width:420px"></div>
   <div class="mxwrap" style="margin-top:12px"><table class="req" id="ntab"><tr><th>CTD place</th><th>International name</th><th>Russian (CIS practice)</th><th>Uzbek</th><th>Note</th></tr>${N2.rows.map(r => `<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])} <span class="lv mid">check</span></td><td>${esc(r[4])}</td></tr>`).join('')}</table></div>
   <p class="note" style="margin-top:10px">${esc(N2.note)}</p>${srcLinks(N2.src)}</section>`; };
 const caseCard = c => `<article class="card" id="case-${c.id}"><span class="tag-ex">Illustrative case</span><h3 style="margin-top:4px">${esc(c.title)}</h3>
@@ -185,7 +189,7 @@ views.learn = () => {
 };
 
 views.practice = () => `<section><h1>Practice</h1><p class="lead">Check the impact of a change, follow a scenario through the whole chain, and use a template.</p></section>
-  <section class="card"><h2>Impact checker</h2><p class="note" style="margin:4px 0 12px">Which process is changing?</p>
+  <section class="card"><h2>Impact checker</h2>${howto(['Choose the process where something changes, for example a new manufacturing site or a new safety signal.', 'The list shows every process that must react, strongest first, with what happens and which documents to update.'], 'choose CMC &amp; manufacturing. The strongest effects are on Regulatory affairs (quality data and GMP status are a condition for approval), Supply chain (shelf life and storage define distribution) and Sales (shortages and recalls stop sales).')}<p class="note" style="margin:12px 0 12px">Which process is changing?</p>
     <div class="filters"><select id="isel" aria-label="Process that changes">${S.map(s => `<option value="${s[0]}" ${s[0] === 'CMC' ? 'selected' : ''}>${esc(s[1])}</option>`).join('')}</select></div>
     <div id="iout" style="margin-top:14px"></div></section>
   <section><h2 style="margin-bottom:12px">Scenarios</h2><div class="grid g3">
@@ -196,7 +200,7 @@ views.practice = () => `<section><h1>Practice</h1><p class="lead">Check the impa
        ['AI picks a candidate', ['AI', 'RD', 'PC', 'CL'], 'A docking hit looks strong, but binding is not efficacy. GLP studies and then trials still decide whether it works and is safe.']].map(x => `<div class="card"><span class="tag-ex">Example scenario</span><h3 style="margin-top:4px">${x[0]}</h3><p>${x[2]}</p><div class="trace">${x[1].map((s, k) => `${k ? '<span class="arrow">→</span>' : ''}<a class="chip" href="#sector/${s}">${s}</a>`).join('')}</div></div>`).join('')}
   </div></section>
   <section class="card" id="fefo"><span class="eyebrow">Pharmacy self-check</span><h2 style="margin-top:4px">FEFO: first expired, first out</h2><p class="note" style="margin:4px 0 12px">Answer for your pharmacy. Your answers stay in this browser.</p><div id="fefoq"></div><div id="fefor" aria-live="polite" style="margin-top:14px"></div></section>
-  <section id="cases"><h2 style="margin-bottom:12px">Test cases: one problem, end to end</h2><div class="grid g3">${(D.cases || []).map(caseCard).join('')}</div></section>
+  <section id="cases"><h2 style="margin-bottom:8px">Test cases: one problem, end to end</h2>${howto(['Read each case from top to bottom: it follows one problem as it passes from process to process.', 'The coloured label is the process where the step happens (click it to open that process). Under each step is the document involved.', 'The lesson says what would stop the problem. The cases are illustrative, built from typical practice.'])}<div class="grid g3">${(D.cases || []).map(caseCard).join('')}</div></section>
   <section class="card"><h2>Templates</h2>${D.library.filter(x => x[0] === 'Template').map(libItem).join('')}</section>`;
 
 views.about = () => {
@@ -284,8 +288,8 @@ function pastItem(h, sec) {
 }
 function thenNow(H) {
   return `<section class="grid g2 thennow">
-    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${H.past.length ? `<ol class="hist">${H.past.map(h => pastItem(h)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
-    <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">What is still unsolved, possible solutions, and what happens if nothing changes.</p>${H.today.map(t => `<div class="today"><h3>${esc(t[0])}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('')}</div>
+    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${howto(['Each entry is one turning point: the <strong>problem</strong>, <strong>how it was found</strong>, <strong>what was done</strong> and the <strong>result</strong>.', 'Numbered <strong>sources</strong> link to the official page or peer-reviewed article the entry is based on.'])}${H.past.length ? `<ol class="hist">${H.past.map(h => pastItem(h)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
+    <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">What is still unsolved, possible solutions, and what happens if nothing changes.</p>${howto(['Each block names a problem that is still open, the <strong>possible solutions</strong>, and what happens <strong>if nothing changes</strong>.', 'This part is Elixus analysis based on the history sources and on practice, a draft for review.'])}${H.today.map(t => `<div class="today"><h3>${esc(t[0])}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('')}</div>
   </section><p class="note">History entries cite their sources. ${esc(H.basis || '')}</p>`;
 }
 views.history = () => {
@@ -316,7 +320,7 @@ views.section = sid => {
     ${own.length ? `<div class="grid g2">${own.map(p => probCard(p)).join('')}</div>` : '<p class="note">No problems from practice recorded here yet.</p>'}
     ${also.length ? `<div class="card" style="margin-top:14px"><h3>Problems from other sections that pass through here</h3><div style="margin-top:6px">${also.map(probChip).join('')}</div></div>` : ''}</section>
   <section class="grid g2 thennow">
-    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${past.length ? `<ol class="hist">${past.map(([e, i]) => pastItem(e, x.ids.length > 1 ? i : null)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
+    <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${howto(['Each entry is one turning point: the <strong>problem</strong>, <strong>how it was found</strong>, <strong>what was done</strong> and the <strong>result</strong>.', 'Numbered <strong>sources</strong> link to the official page or peer-reviewed article the entry is based on.'])}${past.length ? `<ol class="hist">${past.map(([e, i]) => pastItem(e, x.ids.length > 1 ? i : null)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
     <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">Still unsolved, possible solutions, and what happens if nothing changes.</p>${today.map(([t, i]) => `<div class="today"><h3>${esc(t[0])}${x.ids.length > 1 ? ` <a class="chip" href="#sector/${i}">${esc(SHORT(i))}</a>` : ''}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('') || '<p class="note">No entries yet.</p>'}</div>
   </section>
   <section class="grid g2">
@@ -329,7 +333,7 @@ views.section = sid => {
 
 const LV = { strong: ['Measured worldwide', 'ok'], some: ['Partly measured', 'mid'], none: ['Not measured yet', 'no'] };
 const freqHtml = f => !f ? '' : `<div class="freq"><p class="eyebrow">How often it happens <span class="lv ${LV[f.level][1]}">${LV[f.level][0]}</span></p><p>${esc(f.global)}</p>${f.src.length ? `<p class="src"><span>Sources:</span> ${f.src.map((x, k) => `<a href="${esc(x[1])}" target="_blank" rel="noopener">[${k + 1}] ${esc(x[0])}</a>`).join(' ')}</p>` : ''}<p class="note" style="margin:6px 0 0">Uzbekistan: ${esc(f.local)}</p></div>`;
-const freqTable = () => `<section class="card"><h2>How often each problem happens</h2><p class="note" style="margin:4px 0 10px">What published studies show, and where there is no data yet. Problems with no data need a local survey or records review.</p><div class="mxwrap"><table class="req"><tr><th>Problem</th><th>Evidence</th><th>What the data show</th></tr>${['strong', 'some', 'none'].flatMap(l => PROBS.filter(p => p.freq && p.freq.level === l)).map(p => `<tr><td><a href="#problems/${p.id}">${esc(p.title)}</a></td><td><span class="lv ${LV[p.freq.level][1]}">${LV[p.freq.level][0]}</span></td><td>${esc(p.freq.global)}</td></tr>`).join('')}</table></div></section>`;
+const freqTable = () => `<section class="card"><h2>How often each problem happens</h2><p class="note" style="margin:4px 0 10px">What published studies show, and where there is no data yet.</p>${howto(['<span class="lv ok">Measured worldwide</span> large studies or reviews give a frequency. <span class="lv mid">Partly measured</span> some data exist, but not for the exact problem. <span class="lv no">Not measured yet</span> no published data.', 'Each problem card below gives the sources. None of the problems has been measured in Uzbekistan yet; a survey is planned.'], 'falsified medicines are measured worldwide: about 10.5% of samples tested in low- and middle-income countries failed (WHO).')}<div class="mxwrap"><table class="req"><tr><th>Problem</th><th>Evidence</th><th>What the data show</th></tr>${['strong', 'some', 'none'].flatMap(l => PROBS.filter(p => p.freq && p.freq.level === l)).map(p => `<tr><td><a href="#problems/${p.id}">${esc(p.title)}</a></td><td><span class="lv ${LV[p.freq.level][1]}">${LV[p.freq.level][0]}</span></td><td>${esc(p.freq.global)}</td></tr>`).join('')}</table></div></section>`;
 const probCard = (p, sel) => `<article class="card prob${p.id === sel ? ' sel' : ''}" id="p-${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${trace(p.path)}
     <p class="eyebrow" style="margin-top:14px">How to fix it</p><ul class="fix">${p.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p class="eyebrow" style="margin-top:10px">Documents involved</p><div>${p.docs.map(docChip).join('')}</div>
@@ -344,6 +348,28 @@ views.problems = sel => {
   <section class="card"><h2>Add a problem</h2><p class="note">These cases come from practice and are a first draft. Each will get a real, anonymised example. Know another problem that crosses departments? It can be added here.</p></section>`;
 };
 
+views.guide = () => `<section><span class="eyebrow">Guide</span><h1 style="margin-top:6px">How to use Elixus</h1><p class="lead">Elixus connects science, regulation and practice for every stage of a medicine's life. Start from the question you have.</p></section>
+  <section class="grid g3">
+    <div class="card"><span class="eyebrow">I want to understand a stage</span><h3 style="margin-top:4px">Start with Sections</h3><p>Open <a href="#sections">Sections</a> and pick one, for example Regulatory &amp; safety. Each section page lists its processes, the problems from practice, the history with sources, and the key documents.</p></div>
+    <div class="card"><span class="eyebrow">Something is changing</span><h3 style="margin-top:4px">Use the map or the impact checker</h3><p>On the <a href="#map">Lifecycle map</a>, click the process that changes to see who it affects. Or use the <a href="#practice">impact checker</a> for a list of who must act and which documents to update.</p></div>
+    <div class="card"><span class="eyebrow">I have a problem at work</span><h3 style="margin-top:4px">Look it up in Problems</h3><p>Each card on <a href="#problems">Problems</a> traces the problem across processes, says how often it happens and how to fix it. The <a href="#practice/cases">test cases</a> follow three problems step by step.</p></div>
+  </section>
+  <section class="card"><h2>Every page, in one line</h2><div class="mxwrap" style="margin-top:8px"><table class="req"><tr><th>Page</th><th>What it shows</th><th>How to read it</th></tr>
+  ${[['<a href="#sections">Sections</a>', 'The 8 stages of a medicine\'s life, from R&amp;D to after expiry.', 'Open a section to see everything about it on one page.'],
+     ['<a href="#map">Lifecycle map</a>', 'The 14 processes and the links between them.', 'Hover or click a process. Green: it affects. Amber: it is affected by. Thicker line: stronger link.'],
+     ['All connections table (on the map page)', 'The same links as a grid of numbers.', 'Row affects column; 3 strong, 2 medium, 1 weak. Out and In are totals.'],
+     ['Process pages', 'Steps, rules (international and Uzbek), documents, links both ways, history, a quiz.', 'Open one from the map or a section. Each Uzbek rule shows its source and the date it was last checked.'],
+     ['<a href="#problems">Problems</a>', 'Real problems from practice, with how often they happen and the fix.', 'The table at the top ranks problems by how well they are measured. Each card lists sources.'],
+     ['<a href="#history">History</a>', 'Turning points from 1937 to today.', 'Each entry: problem, how it was found, what was done, result, numbered sources.'],
+     ['<a href="#documents">Documents</a> and <a href="#names">name translator</a>', 'Every document named in Elixus, and local names matched to CTD names.', 'Search for a document to see where it is made and which links it carries.'],
+     ['<a href="#library">Library</a>', 'Official guidelines and references.', 'Filter by process or GxP. Links go to the issuing body.'],
+     ['<a href="#practice">Practice</a>', 'Impact checker, scenarios, test cases, FEFO self-check, templates.', 'Use these to apply what you read to a real change.'],
+     ['<a href="#learn">Learn</a>', 'Short modules in learning paths.', 'Tick a module when you finish it; progress stays in your browser.']].map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div></section>
+  <section class="card"><h2>What to trust</h2><ul style="margin:10px 0 0;padding-left:18px">
+    <li><strong>History and frequency</strong> cite official sources and peer-reviewed articles. Click the numbered links.</li>
+    <li><strong>Link strengths</strong> on the map and table are Elixus estimates, not measured data.</li>
+    <li><strong>Problems today, test cases and Uzbek names</strong> in the translator are drafts for review.</li>
+    <li>Elixus is not regulatory advice. Check the official text before you act.</li></ul></section>`;
 views.notfound = () => `<section><h1>Page not found</h1><p class="lead"><a href="#home">Go to the home page</a> or <a href="#map">open the lifecycle map</a>.</p></section>`;
 
 /* ---------- behaviour per view ---------- */
@@ -466,7 +492,7 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', names: 'Document name translator' };
+const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', guide: 'How to use Elixus', names: 'Document name translator' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';

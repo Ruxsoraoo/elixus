@@ -237,3 +237,12 @@ button.node{position:relative;z-index:2}
 button.node.out,button.node.in{border-left-color:var(--c)}
 button.node.out.in{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--amber)}
 @media (max-width:640px){.lmap{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;column-gap:18px;row-gap:16px}.lcol{padding:10px}button.node{padding:8px 9px}button.node .nm{font-size:.82rem}button.node .meta{flex-wrap:wrap}}
+details.howto{margin:8px 0 12px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);font-size:.86rem;line-height:1.5}
+details.howto summary{cursor:pointer;font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:600}
+details.howto ul{margin:8px 0 0;padding-left:18px}details.howto li{margin:3px 0}
+details.howto .hex{margin:8px 0 0}
+table.mx th.rowh{text-align:left;white-space:nowrap;font-weight:500}
+table.mx th.rowh .code{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);margin-right:4px}
+nav.main a{padding:6px 7px;font-size:.92rem}
+.search{flex:0 1 200px}
+.maphint{display:none}
