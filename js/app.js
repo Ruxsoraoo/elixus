@@ -36,6 +36,16 @@ L.forEach(l => {
   (parts.length ? parts : [l.d]).forEach(p => doc(p).links.push(l));
 });
 const DOCLIST = [...DOCS.values()].sort((x, y) => x.name.localeCompare(y.name));
+const DM = D.docmeta;
+DOCLIST.forEach(d => { const m = DM.items[d.name] || ['RR', 'N', 'M', 1];
+  d.purpose = m[0]; d.ctd = m[1]; d.who = m[2]; d.check = !!m[3];
+  const ps = d.sectors.size ? [...d.sectors] : [...new Set(d.links.map(l => l.a))];
+  d.secs = [...new Set(ps.map(i => D.phases[i]).filter(Boolean))]; });
+const DIMS = [['section', 'Lifecycle section'], ['purpose', 'Purpose'], ['ctd', 'CTD module'], ['who', 'Who prepares it']];
+const dimVals = dim => dim === 'section' ? D.sections.map(x => [x[0], x[1]]) : Object.entries(DM[dim]);
+const dimLabel = (dim, v) => dim === 'section' ? (SEC[v] ? SEC[v].name : v) : DM[dim][v];
+const docVals = (d, dim) => dim === 'section' ? d.secs : [d[dim]];
+const docLabels = d => DIMS.map(([dim, name]) => `<div class="dlab"><span class="eyebrow">${name}</span>${docVals(d, dim).map(v => `<a class="chip" href="#documents/${dim}=${v}">${esc(dimLabel(dim, v))}</a>`).join('') || '<span class="note">None</span>'}</div>`).join('');
 const docLink = name => `<a class="chip" href="#doc/${slug(name)}">${esc(name)}</a>`;
 const carried = d => d.split(/,\s*/).map(p => p.length > 2 && !/^\d/.test(p) ? `<a href="#doc/${slug(p)}">${esc(p)}</a>` : esc(p)).join(', ');
 
@@ -167,14 +177,17 @@ const caseCard = c => `<article class="card" id="case-${c.id}"><span class="tag-
   <ol class="cs">${c.steps.map(x => `<li><a class="chip" href="#sector/${x[0]}">${esc(SHORT(x[0]))}</a><div>${esc(x[1])}<br><span class="note">Document: ${esc(x[2])}</span></div></li>`).join('')}</ol>
   <p><strong>Lesson:</strong> ${esc(c.lesson)}</p><p class="note">Problem: <a href="#problems/${c.problem}">${esc((PROBS.find(p => p.id === c.problem) || {}).title || '')}</a>. Built from typical practice, not a single real case.</p></article>`;
 views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p><p style="margin-top:12px"><a class="btn" href="#names">Document name translator: local name to CTD</a> <a class="btn" href="#library">Library of guidelines and references</a></p><p class="note" style="margin-top:10px">Each section page also has its own Resources: <a href="#section/rd">R&amp;D</a>, <a href="#section/rg">Regulatory &amp; safety</a> and the others.</p></section>
-  <section class="card"><div class="filters"><input id="dq" type="search" placeholder="Filter documents" aria-label="Filter documents"></div>
-  <p class="note" id="dcount" style="margin:12px 0 6px"></p><div class="doclist" id="dlist"></div></section>`;
+  <section class="card">${howto(['Every document carries four labels: the <strong>lifecycle section</strong> where it is made, its <strong>purpose</strong>, its place in the <strong>CTD</strong> dossier, and <strong>who prepares it</strong>.', '<strong>Group by</strong> changes the headings. The <strong>filters</strong> can be combined; <strong>Clear</strong> resets them.', 'CTD placement follows ICH M4; documents outside the dossier are “Not part of the CTD”. <span class="lv mid">check</span> marks a label that still needs review.'], 'group by <em>Who prepares it</em> and filter <em>CTD module = Module 3: quality</em> to see what to ask the manufacturer for the quality part of a dossier.')}
+  <div class="dtools"><span class="eyebrow">Group by</span><div class="seg" id="dgrp">${DIMS.map(([k, n], i) => `<button type="button" data-g="${k}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div></div>
+  <div class="filters dfil"><input id="dq" type="search" placeholder="Filter by name" aria-label="Filter documents by name">${DIMS.map(([k, n]) => `<select data-f="${k}" aria-label="${n}"><option value="">${n}: all</option>${dimVals(k).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`).join('')}<button type="button" id="dclr">Clear</button></div>
+  <p class="note" id="dcount" style="margin:12px 0 6px"></p><div id="dlist"></div>${srcLinks(DM.src)}</section>`;
 
 views.doc = k => {
   const d = DOCS.get(k); if (!d) return views.notfound();
   const secs = [...d.sectors];
   const rel = DOCLIST.filter(x => x !== d && (x.name.toLowerCase().includes(d.name.toLowerCase()) || d.name.toLowerCase().includes(x.name.toLowerCase()))).slice(0, 12);
   return `<section><span class="eyebrow">Document</span><h1 style="margin-top:6px">${esc(d.name)}</h1><p class="lead">${secs.length ? `A key document of ${secs.map(s => esc(SHORT(s))).join(', ')}.` : 'Named as the carrier of a link between processes.'} ${d.links.length ? `It carries ${d.links.length} link${d.links.length === 1 ? '' : 's'} between processes.` : ''}</p></section>
+  <section class="card"><h2>How this document is classified</h2><p class="note" style="margin:4px 0 10px">Click a label to see similar documents.${d.check ? ' <span class="lv mid">check</span> these labels still need review.' : ''}</p><div class="dlabs">${docLabels(d)}</div></section>
   <section class="grid g2">
     <div class="card"><h2>Produced in</h2>${secs.length ? secs.map(s => `<div class="link"><span class="str s1">${s}</span><div><a href="#sector/${s}">${esc(N[s])}</a><div class="doc">${esc(D.content[s].plain)}</div></div></div>`).join('') : '<p class="note">Not listed as a key document of any process yet.</p>'}</div>
     <div class="card"><h2>Carries these links</h2>${d.links.length ? d.links.sort((x, y) => y.s - x.s).map(l => `<div class="link"><span class="str s${l.s}">${l.s}</span><div><a href="#sector/${l.a}">${esc(SHORT(l.a))}</a> → <a href="#sector/${l.b}">${esc(SHORT(l.b))}</a><div>${esc(l.e)}</div></div></div>`).join('') : '<p class="note">No links name this document yet.</p>'}</div>
@@ -334,7 +347,7 @@ views.section = sid => {
   </section>
   <section id="resources"><h2>Resources</h2><p class="note" style="margin:4px 0 12px">Documents, guidelines and references for this section. Each item also appears in every other section it belongs to.</p>
     <div class="grid g2">
-      <div class="card"><h3>Key documents</h3><p class="note" style="margin:2px 0 8px">Documents the processes here produce. Click one to see which links it carries.</p><div>${docs.map(docChip).join('')}</div>
+      <div class="card"><h3>Documents</h3><p class="note" style="margin:2px 0 8px">Documents made in this section, grouped by purpose. Click one to see its links and labels. <a href="#documents/section=${sid}">See them by CTD module or by who prepares them</a>.</p>${Object.entries(DM.purpose).map(([pk, pl]) => { const g = DOCLIST.filter(d => d.secs.includes(sid) && d.purpose === pk); return g.length ? `<p class="eyebrow" style="margin:10px 0 4px">${esc(pl)}</p><div>${g.map(d => docLink(d.name)).join('')}</div>` : ''; }).join('')}
         ${sid === 'rg' ? `<p style="margin-top:12px"><a class="btn" href="#names">Document name translator: local name to CTD</a></p>` : ''}</div>
       <div class="card"><h3>Guidelines and references</h3><p class="note" style="margin:2px 0 8px">From the Elixus library. Official texts link to the issuing body.</p>${(() => { const lib = D.library.filter(y => y[3].some(i => x.ids.includes(i))); return lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'; })()}</div>
     </div>
@@ -448,13 +461,21 @@ function wire(v, arg) {
     }));
   }
   if (v === 'documents') {
-    const inp = document.getElementById('dq');
+    const inp = document.getElementById('dq'), sels = [...document.querySelectorAll('.dfil select')];
+    let grp = 'section';
+    if (arg && arg.includes('=')) { const [k, v] = arg.split('='); const s = sels.find(x => x.dataset.f === k); if (s) { s.value = v; grp = k === 'section' ? 'purpose' : 'section'; } }
+    const item = d => `<a href="#doc/${d.slug}">${esc(d.name)}${d.check ? ' <span class="lv mid">check</span>' : ''} <span class="n">${esc(DM.purpose[d.purpose])} · ${d.ctd === 'N' ? 'not in CTD' : 'CTD M' + d.ctd} · ${esc(DM.who[d.who])}</span></a>`;
     const draw = () => {
-      const t = inp.value.trim().toLowerCase(), r = DOCLIST.filter(d => !t || d.name.toLowerCase().includes(t));
+      document.querySelectorAll('#dgrp button').forEach(b => b.classList.toggle('on', b.dataset.g === grp));
+      const t = inp.value.trim().toLowerCase(), f = sels.map(s => [s.dataset.f, s.value]).filter(x => x[1]);
+      const r = DOCLIST.filter(d => (!t || d.name.toLowerCase().includes(t)) && f.every(([k, v]) => docVals(d, k).includes(v)));
       document.getElementById('dcount').textContent = `${r.length} document${r.length === 1 ? '' : 's'}`;
-      document.getElementById('dlist').innerHTML = r.map(d => `<a href="#doc/${d.slug}">${esc(d.name)} <span class="n">${[...d.sectors].join(' ')}${d.links.length ? ` · ${d.links.length} link${d.links.length === 1 ? '' : 's'}` : ''}</span></a>`).join('') || '<p class="note">No document matches.</p>';
+      document.getElementById('dlist').innerHTML = r.length ? dimVals(grp).map(([v, l]) => { const g = r.filter(d => docVals(d, grp).includes(v)); return g.length ? `<h3 class="dgh">${esc(l)} <span class="pill">${g.length}</span></h3><div class="doclist">${g.map(item).join('')}</div>` : ''; }).join('') : '<p class="note">No document matches.</p>';
     };
-    inp.addEventListener('input', draw); draw();
+    inp.addEventListener('input', draw); sels.forEach(s => s.addEventListener('change', draw));
+    document.querySelectorAll('#dgrp button').forEach(b => b.addEventListener('click', () => { grp = b.dataset.g; draw(); }));
+    document.getElementById('dclr').addEventListener('click', () => { inp.value = ''; sels.forEach(s => s.value = ''); grp = 'section'; draw(); });
+    draw();
   }
   if (v === 'library') {
     let t = 'All';

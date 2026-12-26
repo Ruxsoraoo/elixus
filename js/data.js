@@ -2852,5 +2852,666 @@ window.ELIXUS = {
    ],
    "lesson": "Ask for documents by their CTD section number and English name. The Elixus name translator lists the matches."
   }
- ]
+ ],
+ "docmeta": {
+  "purpose": {
+   "R": "Rules",
+   "PI": "Plans and instructions",
+   "RR": "Records and reports",
+   "S": "Submissions",
+   "C": "Certificates and approvals",
+   "CM": "Communications"
+  },
+  "ctd": {
+   "1": "Module 1: regional administrative",
+   "2": "Module 2: summaries",
+   "3": "Module 3: quality",
+   "4": "Module 4: nonclinical",
+   "5": "Module 5: clinical",
+   "N": "Not part of the CTD"
+  },
+  "who": {
+   "M": "Manufacturer or MAH",
+   "L": "Laboratory or CRO",
+   "T": "Trial site or investigator",
+   "D": "Distributor or wholesaler",
+   "Ph": "Pharmacy",
+   "P": "Patient or prescriber",
+   "R": "Regulator",
+   "H": "HTA body or payer",
+   "W": "Waste contractor"
+  },
+  "src": [
+   [
+    "ICH M4: The Common Technical Document (CTD placement)",
+    "https://www.ich.org/page/ctd"
+   ]
+  ],
+  "items": {
+   "Target product profile": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "TPP": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Candidate selection report": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Candidate profile": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Patent filing": [
+    "S",
+    "N",
+    "M",
+    0
+   ],
+   "Study reports": [
+    "RR",
+    "4",
+    "L",
+    0
+   ],
+   "Investigator's Brochure (nonclinical part)": [
+    "PI",
+    "N",
+    "M",
+    1
+   ],
+   "CTD Module 4 and 2.4/2.6": [
+    "S",
+    "4",
+    "M",
+    0
+   ],
+   "CTD Module 4": [
+    "S",
+    "4",
+    "M",
+    0
+   ],
+   "Protocol": [
+    "PI",
+    "5",
+    "M",
+    0
+   ],
+   "Investigator's Brochure": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Informed consent form": [
+    "PI",
+    "N",
+    "T",
+    0
+   ],
+   "CSR": [
+    "RR",
+    "5",
+    "M",
+    0
+   ],
+   "CTD Module 5 and 2.5/2.7": [
+    "S",
+    "5",
+    "M",
+    0
+   ],
+   "CTD Module 5": [
+    "S",
+    "5",
+    "M",
+    0
+   ],
+   "CTD Module 3 and 2.3": [
+    "S",
+    "3",
+    "M",
+    0
+   ],
+   "CTD Module 3": [
+    "S",
+    "3",
+    "M",
+    0
+   ],
+   "IMPD (for trials)": [
+    "S",
+    "N",
+    "M",
+    0
+   ],
+   "IMPD": [
+    "S",
+    "N",
+    "M",
+    0
+   ],
+   "Batch record": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Stability report": [
+    "RR",
+    "3",
+    "M",
+    0
+   ],
+   "GMP certificate": [
+    "C",
+    "1",
+    "R",
+    0
+   ],
+   "CTD (Modules 1 to 5)": [
+    "S",
+    "1",
+    "M",
+    0
+   ],
+   "SmPC and patient leaflet": [
+    "CM",
+    "1",
+    "M",
+    0
+   ],
+   "SmPC": [
+    "CM",
+    "1",
+    "M",
+    0
+   ],
+   "updated SmPC": [
+    "CM",
+    "1",
+    "M",
+    0
+   ],
+   "Variation applications": [
+    "S",
+    "1",
+    "M",
+    0
+   ],
+   "Variation dossier": [
+    "S",
+    "1",
+    "M",
+    0
+   ],
+   "Responses to questions": [
+    "S",
+    "1",
+    "M",
+    0
+   ],
+   "ICSR": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "PSUR/PBRER": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "PSUR": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "RMP": [
+    "PI",
+    "1",
+    "M",
+    0
+   ],
+   "Risk Management Plan": [
+    "PI",
+    "1",
+    "M",
+    0
+   ],
+   "DSUR": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "DHPC letter": [
+    "CM",
+    "N",
+    "M",
+    0
+   ],
+   "DHPC": [
+    "CM",
+    "N",
+    "M",
+    0
+   ],
+   "Temperature records": [
+    "RR",
+    "N",
+    "D",
+    0
+   ],
+   "Distribution SOPs": [
+    "PI",
+    "N",
+    "D",
+    0
+   ],
+   "Recall procedure": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Serialisation data": [
+    "RR",
+    "N",
+    "M",
+    1
+   ],
+   "HTA / value dossier": [
+    "S",
+    "N",
+    "M",
+    0
+   ],
+   "Budget impact model": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Cost-effectiveness model": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Medical information letter": [
+    "CM",
+    "N",
+    "M",
+    0
+   ],
+   "medical information": [
+    "CM",
+    "N",
+    "M",
+    0
+   ],
+   "Publication plan": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Advisory board report": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Brand plan": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Promotional materials": [
+    "CM",
+    "N",
+    "M",
+    0
+   ],
+   "Promotional approval record": [
+    "C",
+    "N",
+    "M",
+    0
+   ],
+   "promo review": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Promo approval": [
+    "C",
+    "N",
+    "M",
+    0
+   ],
+   "Sales forecast": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Forecast": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Call reports": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Tender documents": [
+    "S",
+    "N",
+    "H",
+    1
+   ],
+   "Virtual screening report": [
+    "RR",
+    "N",
+    "L",
+    0
+   ],
+   "Model context-of-use and validation record": [
+    "RR",
+    "N",
+    "M",
+    1
+   ],
+   "Hit list with lab confirmation data": [
+    "RR",
+    "N",
+    "L",
+    0
+   ],
+   "Expiry check log": [
+    "RR",
+    "N",
+    "Ph",
+    0
+   ],
+   "Destruction certificate": [
+    "C",
+    "N",
+    "W",
+    0
+   ],
+   "Waste transfer record": [
+    "RR",
+    "N",
+    "W",
+    0
+   ],
+   "Environmental risk assessment (ERA)": [
+    "RR",
+    "1",
+    "M",
+    0
+   ],
+   "Prescription": [
+    "PI",
+    "N",
+    "P",
+    0
+   ],
+   "Patient leaflet": [
+    "CM",
+    "1",
+    "M",
+    0
+   ],
+   "Patient side-effect report": [
+    "RR",
+    "N",
+    "P",
+    0
+   ],
+   "Preformulation report": [
+    "RR",
+    "3",
+    "L",
+    1
+   ],
+   "Regulatory strategy": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Impurity qualification": [
+    "RR",
+    "3",
+    "M",
+    0
+   ],
+   "Publications": [
+    "CM",
+    "N",
+    "M",
+    1
+   ],
+   "supply plan": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "COGS analysis": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Recall / deviation reports": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Deviation reports": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Complaint records": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Scientific advice minutes": [
+    "RR",
+    "N",
+    "R",
+    0
+   ],
+   "CTA": [
+    "S",
+    "N",
+    "M",
+    0
+   ],
+   "Marketing authorisation": [
+    "C",
+    "N",
+    "R",
+    0
+   ],
+   "Registration certificate": [
+    "C",
+    "N",
+    "R",
+    0
+   ],
+   "MA conditions": [
+    "C",
+    "N",
+    "R",
+    0
+   ],
+   "Labelling": [
+    "CM",
+    "1",
+    "M",
+    0
+   ],
+   "artwork": [
+    "CM",
+    "1",
+    "M",
+    0
+   ],
+   "signal report": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "Signal evaluation": [
+    "RR",
+    "N",
+    "R",
+    1
+   ],
+   "PASS protocol": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "RWE": [
+    "RR",
+    "N",
+    "M",
+    1
+   ],
+   "Inventory reports": [
+    "RR",
+    "N",
+    "D",
+    0
+   ],
+   "Price structure": [
+    "S",
+    "N",
+    "M",
+    1
+   ],
+   "Early HTA advice": [
+    "RR",
+    "N",
+    "H",
+    0
+   ],
+   "Reimbursement decision": [
+    "C",
+    "N",
+    "H",
+    0
+   ],
+   "Reimbursement list": [
+    "C",
+    "N",
+    "H",
+    0
+   ],
+   "IIS proposals": [
+    "S",
+    "N",
+    "T",
+    1
+   ],
+   "Medical review sign-off": [
+    "C",
+    "N",
+    "M",
+    0
+   ],
+   "MI log": [
+    "RR",
+    "N",
+    "M",
+    0
+   ],
+   "PSP/MR AE reconciliation": [
+    "RR",
+    "N",
+    "M",
+    1
+   ],
+   "Lifecycle plan": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "S&OP plan": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "AE report form": [
+    "RR",
+    "N",
+    "P",
+    1
+   ],
+   "Sales data": [
+    "RR",
+    "N",
+    "D",
+    1
+   ],
+   "Budget": [
+    "PI",
+    "N",
+    "M",
+    0
+   ],
+   "Target validation report": [
+    "RR",
+    "N",
+    "L",
+    0
+   ],
+   "ICH M7 assessment": [
+    "RR",
+    "3",
+    "M",
+    0
+   ],
+   "FDA–EMA AI principles": [
+    "R",
+    "N",
+    "R",
+    0
+   ]
+  }
+ }
 };
