@@ -166,7 +166,7 @@ views.names = () => { const N2 = D.names;
 const caseCard = c => `<article class="card" id="case-${c.id}"><span class="tag-ex">Illustrative case</span><h3 style="margin-top:4px">${esc(c.title)}</h3>
   <ol class="cs">${c.steps.map(x => `<li><a class="chip" href="#sector/${x[0]}">${esc(SHORT(x[0]))}</a><div>${esc(x[1])}<br><span class="note">Document: ${esc(x[2])}</span></div></li>`).join('')}</ol>
   <p><strong>Lesson:</strong> ${esc(c.lesson)}</p><p class="note">Problem: <a href="#problems/${c.problem}">${esc((PROBS.find(p => p.id === c.problem) || {}).title || '')}</a>. Built from typical practice, not a single real case.</p></article>`;
-views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p><p style="margin-top:12px"><a class="btn" href="#names">Document name translator: local name to CTD</a></p></section>
+views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p><p style="margin-top:12px"><a class="btn" href="#names">Document name translator: local name to CTD</a> <a class="btn" href="#library">Library of guidelines and references</a></p><p class="note" style="margin-top:10px">Each section page also has its own Resources: <a href="#section/rd">R&amp;D</a>, <a href="#section/rg">Regulatory &amp; safety</a> and the others.</p></section>
   <section class="card"><div class="filters"><input id="dq" type="search" placeholder="Filter documents" aria-label="Filter documents"></div>
   <p class="note" id="dcount" style="margin:12px 0 6px"></p><div class="doclist" id="dlist"></div></section>`;
 
@@ -332,8 +332,14 @@ views.section = sid => {
     <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${howto(['Each entry is one turning point: the <strong>problem</strong>, <strong>how it was found</strong>, <strong>what was done</strong> and the <strong>result</strong>.', 'Numbered <strong>sources</strong> link to the official page or peer-reviewed article the entry is based on.'])}${past.length ? `<ol class="hist">${past.map(([e, i]) => pastItem(e, x.ids.length > 1 ? i : null)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
     <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">Still unsolved, possible solutions, and what happens if nothing changes.</p>${today.map(([t, i]) => `<div class="today"><h3>${esc(t[0])}${x.ids.length > 1 ? ` <a class="chip" href="#sector/${i}">${esc(SHORT(i))}</a>` : ''}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('') || '<p class="note">No entries yet.</p>'}</div>
   </section>
-  <section class="grid g2">
-    <div class="card"><h2>Key documents</h2><div>${docs.map(docChip).join('')}</div></div>
+  <section id="resources"><h2>Resources</h2><p class="note" style="margin:4px 0 12px">Documents, guidelines and references for this section. Each item also appears in every other section it belongs to.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Key documents</h3><p class="note" style="margin:2px 0 8px">Documents the processes here produce. Click one to see which links it carries.</p><div>${docs.map(docChip).join('')}</div>
+        ${sid === 'rg' ? `<p style="margin-top:12px"><a class="btn" href="#names">Document name translator: local name to CTD</a></p>` : ''}</div>
+      <div class="card"><h3>Guidelines and references</h3><p class="note" style="margin:2px 0 8px">From the Elixus library. Official texts link to the issuing body.</p>${(() => { const lib = D.library.filter(y => y[3].some(i => x.ids.includes(i))); return lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'; })()}</div>
+    </div>
+    <p class="note" style="margin-top:10px"><a href="#documents">All documents</a> · <a href="#library">Full library</a></p></section>
+  <section>
     <div class="card"><h2>Linked sections</h2><p class="note" style="margin:4px 0 8px">${outside.length} links connect this section with others.</p><div>${nb.map(n => `<a class="chip" href="#section/${n}">${esc(PHN[n])}</a>`).join('')}</div></div>
   </section>
   <p class="note">History entries cite their sources. Problems today: Elixus analysis based on those sources and on practice, a draft for review.</p>
@@ -507,7 +513,7 @@ function render() {
   if (!views[v]) v = 'notfound';
   app.classList.toggle('wide', v === 'map');
   app.innerHTML = `<div class="view">${views[v](arg)}</div>`;
-  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
+  const nav = v === 'sector' || v === 'map' ? 'map' : v === 'doc' || v === 'library' || v === 'names' ? 'documents' : v === 'history' ? 'problems' : v === 'section' ? 'sections' : v;
   document.querySelectorAll('#nav .grp').forEach(g => g.querySelector('.gbtn').classList.toggle('on', !!g.querySelector(`a[data-v="${nav}"]`)));
   closeMenus();
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });

@@ -258,3 +258,4 @@ nav.main{gap:2px;flex-wrap:nowrap}
 nav.main .menu a{padding:8px 10px;font-size:.92rem}
 .search{flex:0 1 220px}
 @media (max-width:640px){header.top .bar{flex-wrap:wrap;row-gap:8px}nav.main{order:3;width:100%;justify-content:space-between}.gbtn{padding:7px 8px;font-size:.9rem}.grp:last-child .menu{left:auto;right:0}.search{flex:1 1 140px}}
+#resources .grid{align-items:start}
