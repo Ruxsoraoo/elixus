@@ -5231,6 +5231,498 @@ window.ELIXUS = {
     "Expired packs left on the shelf after the check"
    ],
    "sample": "EXPIRY CHECK LOG (illustrative)\nPharmacy: Example Pharmacy No. 3 · Month: June 2027\n\nShelf  Product              Batch    Expiry    Action\nA3     Exampril 10 mg       EX25-11  08/2027   moved to front (FEFO)\nB1     Paracetamol syrup    PS24-07  06/2027   expired, quarantined\nChecked by: N.A. 01.06.2027"
+  },
+  "FDA–EMA AI principles": {
+   "what": "Joint principles published by the US FDA and the EMA in January 2026 on good practice when AI is used to generate evidence across a medicine's life cycle.",
+   "when": "Used when a company plans to use an AI model whose output supports a regulatory decision, for example to select candidates, analyse trial data or detect safety signals.",
+   "who": [
+    "Written by FDA and EMA",
+    "Applied by companies developing or using AI models",
+    "Used by regulators when they assess evidence produced with AI"
+   ],
+   "contents": [
+    "A clear context of use for each model",
+    "Risk-based approach to credibility",
+    "Data quality and governance",
+    "Documentation and transparency",
+    "Life-cycle management and monitoring of models"
+   ],
+   "rules": [
+    "Guiding principles of good AI practice in drug development (FDA–EMA, January 2026)",
+    "FDA draft guidance on AI to support regulatory decision making (January 2025)"
+   ],
+   "mistakes": [
+    "Using a model without defining what question it answers",
+    "No record of the training data and versions used"
+   ],
+   "sample": "MODEL CONTEXT OF USE (illustrative)\nModel: DockRank v2.1 (virtual screening)\nQuestion answered: which of 50,000 compounds to test first against target X\nDecision influenced: choice of 200 compounds for lab assays (low regulatory impact)\nData: public PDB structures; ChEMBL activities (version 34)\nValidation: retrospective enrichment, AUC 0.81 on 120 known actives\nLimits: not used to predict toxicity or human dose"
+  },
+  "IMPD (for trials)": {
+   "what": "The Investigational Medicinal Product Dossier: quality, nonclinical and clinical data on the medicine used in a clinical trial.",
+   "when": "Submitted with a clinical trial application in the EU and updated when the trial product changes.",
+   "who": [
+    "Prepared by the sponsor (CMC, nonclinical and clinical teams)",
+    "Assessed by the regulator as part of the trial application"
+   ],
+   "contents": [
+    "Quality data for the investigational product (and placebo or comparator)",
+    "Summary of nonclinical data",
+    "Summary of clinical data so far",
+    "Overall risk-benefit for the trial"
+   ],
+   "rules": [
+    "EU Clinical Trials Regulation (EU) No 536/2014",
+    "EMA guideline on quality documentation for investigational medicinal products"
+   ],
+   "mistakes": [
+    "Quality data for the placebo forgotten",
+    "Formulation used in the trial differs from the one described"
+   ],
+   "sample": "IMPD: QUALITY PART (excerpt, illustrative)\nProduct: Exampril 10 mg film-coated tablets and matching placebo\nP.1 Composition: Exampril 10 mg; lactose; cellulose; magnesium stearate; film coat\nP.5 Release specification: assay 95–105%; total impurities ≤ 1.0%\nP.8 Stability: 12 months at 25 °C/60% RH supports a 24-month retest for the trial"
+  },
+  "CTD Module 4 and 2.4/2.6": {
+   "what": "The nonclinical part of the dossier: study reports on pharmacology, pharmacokinetics and toxicology (Module 4), with the overview (2.4) and written summaries (2.6).",
+   "when": "Part of every new application; also used when the regulator asks about animal findings.",
+   "who": [
+    "Studies run by laboratories or CROs, mostly under GLP",
+    "Overview written by the sponsor's nonclinical experts",
+    "Reviewed by the regulator's nonclinical assessors"
+   ],
+   "contents": [
+    "Pharmacology (primary, secondary, safety pharmacology)",
+    "Pharmacokinetics",
+    "Toxicology (single and repeat dose, genotoxicity, carcinogenicity, reproductive toxicity)",
+    "Overview linking findings to human risk"
+   ],
+   "rules": [
+    "ICH M4S",
+    "ICH M3(R2) and the ICH S series",
+    "OECD GLP"
+   ],
+   "mistakes": [
+    "Overview lists studies instead of interpreting findings for humans",
+    "Exposure margins not calculated"
+   ],
+   "sample": "2.4 NONCLINICAL OVERVIEW (excerpt, illustrative)\nRepeat-dose toxicity: in 26-week rat studies, the no-observed-adverse-effect level was 30 mg/kg/day, giving an exposure margin of about 15 times the human dose of 10 mg.\nReproductive toxicity: foetal kidney effects in rabbits at maternally toxic doses. Reflected in SmPC 4.6: contraindicated in the second and third trimesters."
+  },
+  "CTD Module 5 and 2.5/2.7": {
+   "what": "The clinical part of the dossier: all clinical study reports (Module 5), the clinical overview (2.5) and the clinical summaries (2.7).",
+   "when": "Part of every new application and of variations that add an indication or change dosing.",
+   "who": [
+    "Study reports from the sponsor",
+    "Overview and summaries written by medical writers",
+    "Reviewed by the regulator's clinical assessors"
+   ],
+   "contents": [
+    "Biopharmaceutic and pharmacokinetic studies",
+    "Efficacy and safety studies",
+    "Post-marketing experience",
+    "Clinical overview and summaries",
+    "Literature references"
+   ],
+   "rules": [
+    "ICH M4E",
+    "ICH E3 (study reports)"
+   ],
+   "mistakes": [
+    "Numbers in 2.7 do not match the CSRs",
+    "Overview too long and not critical"
+   ],
+   "sample": "MODULE 5 TABLE OF STUDIES (illustrative)\nStudy     | Type              | Design          | Subjects | Location\nEXA-101   | Phase I PK        | Single dose     | 36       | 5.3.3.1\nEXA-201   | Phase II dose     | 4 arms, 8 weeks | 240      | 5.3.5.1\nEXA-301   | Phase III         | vs placebo, 12 w| 612      | 5.3.5.1\nEXA-BE-01 | Bioequivalence    | Crossover       | 48       | 5.3.1.2"
+  },
+  "Registration certificate": {
+   "what": "The official document that a medicine is registered and may be sold in the country, with its registration number and validity.",
+   "when": "Issued at the end of registration; needed for import, tenders and certification; renewed before it expires.",
+   "who": [
+    "Issued by the regulator",
+    "Held by the marketing authorisation holder or applicant",
+    "Checked by customs, distributors and tender commissions"
+   ],
+   "contents": [
+    "Product name, strength, form, pack",
+    "Holder and manufacturer(s)",
+    "Registration number",
+    "Date of issue and validity"
+   ],
+   "rules": [
+    "National registration rules (in Uzbekistan: Decree UP-137, Resolution No. 738; certificates valid 5 years)"
+   ],
+   "mistakes": [
+    "Certificate expires during a long renewal",
+    "Pack or site sold differs from what the certificate lists"
+   ],
+   "sample": "REGISTRATION CERTIFICATE (illustrative layout)\nNo. UZ-0000-27 · Date of issue: 10.09.2027 · Valid until: 10.09.2032\nProduct: Exampril, 10 mg film-coated tablets, No. 28\nHolder: Example Pharma LLC\nManufacturer: Example Pharma LLC, City Y\nIssued by: [regulatory authority], [signature, stamp]"
+  },
+  "Marketing authorisation": {
+   "what": "The legal permission to place a medicine on the market, with the approved product information and any conditions.",
+   "when": "Granted after a positive assessment; changed by variations and renewed as the law requires.",
+   "who": [
+    "Granted by the regulator",
+    "Held by the marketing authorisation holder (MAH)"
+   ],
+   "contents": [
+    "Decision and authorisation number",
+    "Approved SmPC, leaflet and labelling",
+    "Conditions or obligations (for example post-authorisation studies)"
+   ],
+   "rules": [
+    "Directive 2001/83/EC (EU)",
+    "National medicines laws"
+   ],
+   "mistakes": [
+    "Conditions of the authorisation not tracked after approval"
+   ],
+   "sample": "MARKETING AUTHORISATION DECISION (illustrative)\nThe authority grants a marketing authorisation for Exampril 10 mg film-coated tablets.\nHolder: Example Pharma LLC\nAnnexes: I SmPC · II Conditions · III Labelling and package leaflet\nCondition: submit the final report of study EXA-PASS-01 by 31.12.2030"
+  },
+  "CTA": {
+   "what": "The clinical trial application: the request to the regulator (and ethics committee) to start a trial.",
+   "when": "Submitted before a trial starts, and again for substantial modifications.",
+   "who": [
+    "Prepared and submitted by the sponsor",
+    "Assessed by the regulator and ethics committee"
+   ],
+   "contents": [
+    "Cover letter and application form",
+    "Protocol and Investigator's Brochure",
+    "IMPD",
+    "Consent forms and recruitment materials",
+    "Site and investigator information"
+   ],
+   "rules": [
+    "EU Clinical Trials Regulation (EU) No 536/2014",
+    "ICH E6",
+    "National clinical trial rules"
+   ],
+   "mistakes": [
+    "Documents in different versions across the application",
+    "Consent form not in local language"
+   ],
+   "sample": "CTA CONTENTS LIST (illustrative)\nTrial: EXA-301 · Sponsor: Example Pharma LLC\nA. Cover letter          B. Application form\nC. Protocol v3.0        D. Investigator's Brochure ed. 5\nE. IMPD (quality, nonclinical, clinical)\nF. Consent form and patient information (local language)\nG. Site list and investigator CVs\nH. Proof of insurance"
+  },
+  "Scientific advice minutes": {
+   "what": "The written record of advice a regulator gives a company on its development plan, for example on trial design or the quality package.",
+   "when": "Requested before key trials or before submission; referred to later in the dossier.",
+   "who": [
+    "Questions prepared by the company",
+    "Advice given and recorded by the regulator"
+   ],
+   "contents": [
+    "Company questions and proposed positions",
+    "Regulator's answers",
+    "Points to address in the dossier"
+   ],
+   "rules": [
+    "EMA scientific advice procedures; FDA meeting procedures"
+   ],
+   "mistakes": [
+    "Advice not followed and the difference not explained in the dossier"
+   ],
+   "sample": "SCIENTIFIC ADVICE (excerpt, illustrative)\nQuestion 3: Does the agency agree that a 12-week placebo-controlled study is sufficient to show efficacy?\nAnswer: The 12-week design is acceptable for the primary endpoint. Long-term safety data in at least 300 patients for 6 months and 100 for 12 months should be provided."
+  },
+  "Serialisation data": {
+   "what": "Data on the unique identifier printed on each pack (a 2D code with product code, serial number, batch and expiry), used to check packs are genuine.",
+   "when": "Generated at packaging, uploaded to a national or regional repository, and checked at dispensing or along the supply chain.",
+   "who": [
+    "Generated by the manufacturer",
+    "Checked by wholesalers and pharmacies",
+    "Repository run by stakeholder organisations or the state"
+   ],
+   "contents": [
+    "Product code (GTIN)",
+    "Serial number",
+    "Batch number",
+    "Expiry date"
+   ],
+   "rules": [
+    "EU Falsified Medicines Directive 2011/62/EU and Delegated Regulation (EU) 2016/161 (from 9 February 2019)",
+    "National traceability rules"
+   ],
+   "mistakes": [
+    "Codes not uploaded before the batch ships",
+    "Pack decommissioned twice"
+   ],
+   "sample": "UNIQUE IDENTIFIER ON PACK (illustrative)\n(01) 04600000000000   product code\n(21) A1B2C3D4E5F6     serial number\n(10) EX27-014          batch\n(17) 290430            expiry (30 April 2029)\nStatus in repository: active → decommissioned at dispensing"
+  },
+  "Distribution SOPs": {
+   "what": "The written procedures a wholesaler or distributor follows to receive, store, pick, transport and deliver medicines.",
+   "when": "In force at all times; checked in GDP inspections and audits.",
+   "who": [
+    "Written by the distributor's quality team",
+    "Approved by the responsible person",
+    "Followed by warehouse and transport staff"
+   ],
+   "contents": [
+    "Receipt and checks",
+    "Storage and temperature control",
+    "Picking by FEFO",
+    "Transport and cold chain",
+    "Returns, recalls, falsified medicines"
+   ],
+   "rules": [
+    "WHO Good Distribution Practices; EU GDP guidelines"
+   ],
+   "mistakes": [
+    "Procedure says FEFO, staff pick by shelf position",
+    "No procedure for suspected falsified packs"
+   ],
+   "sample": "SOP-WH-007 PICKING (excerpt, illustrative)\n1. The system proposes the batch with the earliest expiry (FEFO).\n2. The picker scans the batch; a different batch is blocked unless the supervisor overrides.\n3. Packs with less than 6 months to expiry are not sent to hospitals unless agreed in writing."
+  },
+  "Tender documents": {
+   "what": "The documents for public procurement of medicines: the call for tender, technical specification, and the supplier's bid.",
+   "when": "Used when government hospitals or agencies buy medicines; bids are prepared within the tender deadline.",
+   "who": [
+    "Call prepared by the buying organisation",
+    "Bid prepared by the supplier or distributor",
+    "Evaluated by the tender commission"
+   ],
+   "contents": [
+    "Specification (INN, strength, form, quantity, delivery)",
+    "Required documents (registration certificate, GMP, licence)",
+    "Price offer",
+    "Delivery and payment terms"
+   ],
+   "rules": [
+    "National public procurement law",
+    "WHO good procurement practices"
+   ],
+   "mistakes": [
+    "Registration certificate expires during the contract",
+    "Specification written around one brand"
+   ],
+   "sample": "TENDER LOT (illustrative)\nLot 12: Enalapril 10 mg tablets (or equivalent ACE inhibitor), 120,000 tablets\nRequired: valid registration certificate; GMP certificate; shelf life ≥ 70% at delivery\nDelivery: 4 deliveries, quarterly, to Regional Hospital No. 1\nEvaluation: lowest price among compliant bids"
+  },
+  "Complaint records": {
+   "what": "Records of complaints about a product's quality (for example broken tablets, wrong label, odd smell) and how they were investigated.",
+   "when": "Opened for every complaint and closed after investigation; reviewed for trends and in product quality reviews.",
+   "who": [
+    "Received by the manufacturer, MAH or distributor",
+    "Investigated by quality assurance",
+    "Shared with pharmacovigilance if a patient was harmed"
+   ],
+   "contents": [
+    "Complaint details and product, batch",
+    "Retained sample checks",
+    "Root cause and risk assessment",
+    "Action (for example recall) and reply"
+   ],
+   "rules": [
+    "WHO GMP; EU GMP Chapter 8"
+   ],
+   "mistakes": [
+    "Complaints closed without checking the batch",
+    "Adverse events in complaints not passed to pharmacovigilance"
+   ],
+   "sample": "COMPLAINT RECORD C-27-031 (illustrative)\nReceived: 12.05.2027 from Pharmacy No. 3\nProduct: Exampril 10 mg · Batch EX27-014\nDescription: 2 broken tablets in one blister\nInvestigation: retained samples intact; hardness within limits; likely transport damage\nAction: none for the batch; transport supplier informed · Closed: 26.05.2027"
+  },
+  "Deviation reports": {
+   "what": "Reports of any departure from an approved procedure or specification, with the investigation and corrective actions.",
+   "when": "Opened as soon as a deviation is found; batch release waits until it is assessed.",
+   "who": [
+    "Raised by any staff member",
+    "Investigated by the department with quality assurance",
+    "Approved by quality assurance"
+   ],
+   "contents": [
+    "What happened and when",
+    "Immediate actions",
+    "Impact on product quality",
+    "Root cause",
+    "Corrective and preventive actions (CAPA)"
+   ],
+   "rules": [
+    "WHO GMP; EU GMP Chapter 1 and 8",
+    "ICH Q9 (quality risk management), ICH Q10"
+   ],
+   "mistakes": [
+    "Root cause given as 'human error' with no deeper analysis",
+    "CAPA not checked for effectiveness"
+   ],
+   "sample": "DEVIATION DV-27-118 (illustrative)\nDate: 18.04.2027 · Area: compression room 2\nEvent: room humidity 68% for 3 hours (limit ≤ 60%)\nImpact: batch EX27-014 tablets tested for hardness and dissolution: within limits\nRoot cause: dehumidifier filter blocked\nCAPA: filter change added to weekly maintenance; alarm set at 58%\nDecision: batch may be released"
+  },
+  "Promotional materials": {
+   "what": "Materials used to promote a medicine to health professionals (and, where allowed, to the public): leaflets, slides, websites, ads.",
+   "when": "Created by marketing and used by sales; must be approved before use and withdrawn when the SmPC changes.",
+   "who": [
+    "Created by marketing",
+    "Reviewed by medical and regulatory (and legal)",
+    "Used by the sales force"
+   ],
+   "contents": [
+    "Key messages",
+    "Data and references",
+    "Prescribing information (abridged SmPC)",
+    "Date and approval code"
+   ],
+   "rules": [
+    "Directive 2001/83/EC Title VIII (advertising)",
+    "National advertising rules; IFPMA Code of Practice"
+   ],
+   "mistakes": [
+    "Claims beyond the SmPC",
+    "References that do not support the claim",
+    "Old material still in use"
+   ],
+   "sample": "DETAIL AID PAGE (illustrative)\nExampril 10 mg: lowered systolic blood pressure by 8 mmHg more than placebo at 12 weeks (1)\nOne tablet, once a day (2)\n(1) Clinical study report EXA-301 (2) Exampril SmPC section 4.2\nPrescribing information overleaf · Approval code EXA-UZ-0012 · June 2027"
+  },
+  "Labelling": {
+   "what": "The text and artwork on the outer carton and the inner pack (blister, bottle label).",
+   "when": "Approved with the marketing authorisation; changed by variation; printed for every batch.",
+   "who": [
+    "Text drafted by regulatory affairs",
+    "Artwork prepared by packaging or artwork teams",
+    "Approved by the regulator; checked at batch release"
+   ],
+   "contents": [
+    "Name, strength, form, active substance",
+    "Pack size, route",
+    "Batch and expiry",
+    "Storage conditions",
+    "Holder, registration number",
+    "Unique identifier where required"
+   ],
+   "rules": [
+    "Directive 2001/83/EC Title V",
+    "National labelling rules"
+   ],
+   "mistakes": [
+    "Printed artwork differs from the approved mock-up",
+    "Translations not updated"
+   ],
+   "sample": "OUTER CARTON TEXT (illustrative)\nExampril 10 mg film-coated tablets\nEach tablet contains 10 mg exampril\n28 tablets · For oral use\nRead the package leaflet before use\nDo not store above 30 °C\nBatch: EX27-014   Exp: 04/2029\nReg. No. UZ-0000-27 · Example Pharma LLC"
+  },
+  "Prescription": {
+   "what": "A prescriber's written or electronic order for a patient to receive a medicine.",
+   "when": "Written at consultation; checked and dispensed by the pharmacy; kept as the law requires.",
+   "who": [
+    "Written by a doctor or other authorised prescriber",
+    "Checked and dispensed by the pharmacist"
+   ],
+   "contents": [
+    "Patient details",
+    "Medicine (preferably by INN), strength, form",
+    "Dose and duration",
+    "Prescriber details and signature, date"
+   ],
+   "rules": [
+    "National prescription rules",
+    "WHO Guide to Good Prescribing"
+   ],
+   "mistakes": [
+    "Unclear dose or duration",
+    "Brand written where INN prescribing is required"
+   ],
+   "sample": "PRESCRIPTION (illustrative)\nPatient: A. Example, 64 years\nRx: Exampril 10 mg film-coated tablets\n    1 tablet once daily, in the morning · 28 days\nDoctor: Dr B. Example, Clinic No. 5 · Signature · 03.05.2027"
+  },
+  "Patient side-effect report": {
+   "what": "A report sent by a patient or carer about a suspected side effect of a medicine.",
+   "when": "Sent any time a patient suspects a side effect, to the regulator or the company. In the EU patients can report directly since 2012.",
+   "who": [
+    "Completed by the patient or carer",
+    "Received by the regulator or the marketing authorisation holder",
+    "Processed into an ICSR"
+   ],
+   "contents": [
+    "Who had the side effect (age, sex)",
+    "Medicine and dose",
+    "What happened and when",
+    "Outcome",
+    "Contact for follow-up"
+   ],
+   "rules": [
+    "EU pharmacovigilance legislation (2010/2012); national reporting rules"
+   ],
+   "mistakes": [
+    "No contact details, so no follow-up",
+    "Medicine name or batch missing"
+   ],
+   "sample": "PATIENT REPORT FORM (illustrative)\nWho: me, woman, 68 years\nMedicine: Exampril 10 mg, one tablet a day, started 3 May\nWhat happened: I felt dizzy and fainted on 6 May; I stayed one night in hospital\nNow: better, I stopped the tablets\nContact: phone [number]"
+  },
+  "Environmental risk assessment (ERA)": {
+   "what": "An assessment of the risk a medicine's active substance poses to the environment when it reaches water and soil after use.",
+   "when": "Required with EU marketing authorisation applications; updated when new data appear.",
+   "who": [
+    "Prepared by the applicant (environmental experts)",
+    "Assessed by the regulator"
+   ],
+   "contents": [
+    "Predicted environmental concentration",
+    "Fate and effects studies (for example in water organisms)",
+    "Risk ratio",
+    "Precautions for use and disposal"
+   ],
+   "rules": [
+    "EMA guideline on the environmental risk assessment of medicinal products for human use"
+   ],
+   "mistakes": [
+    "Assessment stops at screening when the trigger value is exceeded",
+    "Disposal advice missing from the leaflet"
+   ],
+   "sample": "ERA SUMMARY (illustrative)\nPhase I: predicted concentration in surface water 0.02 µg/L (action limit 0.01 µg/L) → Phase II needed\nPhase II: no-effect concentration for fish 5 µg/L\nRisk ratio: 0.004 (< 1, low risk)\nLabelling: 'Do not throw away medicines via wastewater or household waste.'"
+  },
+  "Waste transfer record": {
+   "what": "A record that pharmaceutical waste was handed to a licensed waste carrier, with type and quantity.",
+   "when": "Made at each handover of expired, returned or rejected stock for destruction.",
+   "who": [
+    "Completed by the pharmacy, distributor or manufacturer",
+    "Signed by the licensed carrier"
+   ],
+   "contents": [
+    "Type of waste and quantity",
+    "Date",
+    "Producer and carrier details",
+    "Carrier licence number",
+    "Signatures"
+   ],
+   "rules": [
+    "National waste law",
+    "WHO guidelines for safe disposal of unwanted pharmaceuticals"
+   ],
+   "mistakes": [
+    "Carrier not licensed",
+    "Quantities not reconciled with the destruction certificate"
+   ],
+   "sample": "WASTE TRANSFER NOTE (illustrative)\nNo. WT-27-044 · Date: 01.08.2027\nFrom: Example Distributor LLC, Warehouse 2\nTo: Licensed carrier Example Waste LLC, licence no. 000\nWaste: expired medicines (non-hazardous), 3 boxes, 42 kg\nSigned: [sender] [carrier]"
+  },
+  "HTA / value dossier": {
+   "what": "The dossier that presents a medicine's clinical and economic value to a health technology assessment body or payer for pricing and reimbursement.",
+   "when": "Submitted after or around approval to get the medicine reimbursed or listed.",
+   "who": [
+    "Prepared by market access and health economics teams",
+    "Assessed by the HTA body or payer"
+   ],
+   "contents": [
+    "Disease burden and unmet need",
+    "Clinical evidence against the relevant comparator",
+    "Cost-effectiveness and budget impact",
+    "Proposed price and patient population"
+   ],
+   "rules": [
+    "EU HTA Regulation (EU) 2021/2282 (joint clinical assessments from 12 January 2025 for cancer medicines and ATMPs)",
+    "National HTA guidelines"
+   ],
+   "mistakes": [
+    "Comparator differs from local standard of care",
+    "Economic model not transparent"
+   ],
+   "sample": "VALUE DOSSIER SUMMARY (illustrative)\nPopulation: adults with hypertension not controlled on one medicine\nComparator: enalapril 10 mg\nClinical: SBP -3 mmHg vs enalapril; less cough (2% vs 9%)\nCost per QALY: [value] · Budget impact year 3: [value]\nRequest: listing with price [value] per 28 tablets"
   }
+ },
+ "docalias": {
+  "TPP": "Target product profile",
+  "PSUR": "PSUR/PBRER",
+  "SmPC": "SmPC and patient leaflet",
+  "updated SmPC": "SmPC and patient leaflet",
+  "Patient leaflet": "SmPC and patient leaflet",
+  "Risk Management Plan": "RMP",
+  "DHPC": "DHPC letter",
+  "CTD Module 3": "CTD Module 3 and 2.3",
+  "Variation dossier": "Variation applications",
+  "IMPD": "IMPD (for trials)",
+  "CTD Module 4": "CTD Module 4 and 2.4/2.6",
+  "CTD Module 5": "CTD Module 5 and 2.5/2.7",
+  "Promo approval": "Promotional approval record",
+  "Forecast": "Sales forecast",
+  "Recall / deviation reports": "Deviation reports",
+  "Candidate profile": "Candidate selection report"
  }
 };
