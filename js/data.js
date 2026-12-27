@@ -5705,6 +5705,793 @@ window.ELIXUS = {
     "Economic model not transparent"
    ],
    "sample": "VALUE DOSSIER SUMMARY (illustrative)\nPopulation: adults with hypertension not controlled on one medicine\nComparator: enalapril 10 mg\nClinical: SBP -3 mmHg vs enalapril; less cough (2% vs 9%)\nCost per QALY: [value] · Budget impact year 3: [value]\nRequest: listing with price [value] per 28 tablets"
+  },
+  "Target validation report": {
+   "what": "A report showing the evidence that a biological target is linked to the disease and that acting on it could help patients.",
+   "when": "Written early in R&D before a screening programme starts.",
+   "who": [
+    "Prepared by discovery biologists",
+    "Reviewed by the R&D portfolio committee"
+   ],
+   "contents": [
+    "Genetic and clinical evidence linking target to disease",
+    "Results from cell or animal models",
+    "Safety concerns of hitting the target",
+    "Druggability"
+   ],
+   "rules": [
+    "No regulatory format; internal research standard"
+   ],
+   "mistakes": [
+    "Evidence from one model only",
+    "Safety of the target not considered"
+   ],
+   "sample": "TARGET VALIDATION SUMMARY (illustrative)\nTarget: enzyme X in blood pressure regulation\nHuman genetics: loss-of-function carriers have lower blood pressure\nAnimal model: knockout mice -15 mmHg, no major toxicity\nDruggability: known binding pocket, crystal structure available\nDecision: start screening"
+  },
+  "Candidate selection report": {
+   "what": "The report that compares lead molecules and recommends one candidate to enter preclinical development.",
+   "when": "At the end of lead optimisation; the decision point for large investment.",
+   "who": [
+    "Prepared by the R&D project team",
+    "Approved by the development committee"
+   ],
+   "contents": [
+    "Potency and selectivity",
+    "Pharmacokinetics and predicted human dose",
+    "Early safety findings",
+    "Manufacturability and patent position",
+    "Fit with the target product profile"
+   ],
+   "rules": [
+    "No regulatory format"
+   ],
+   "mistakes": [
+    "Choosing on potency alone",
+    "Ignoring formulation or cost problems"
+   ],
+   "sample": "CANDIDATE SELECTION (illustrative)\n            EX-104   EX-117   EX-122\nPotency     12 nM    8 nM     20 nM\nHalf-life   14 h     3 h      11 h\nhERG risk   low      medium   low\nSynthesis   6 steps  11 steps 7 steps\nRecommendation: EX-104 (once-daily dosing, low risk)"
+  },
+  "Patent filing": {
+   "what": "The application to protect an invention (a new molecule, use or process) for a limited time.",
+   "when": "Filed early in R&D, usually before results are published.",
+   "who": [
+    "Prepared by patent attorneys with the inventors",
+    "Examined by the patent office"
+   ],
+   "contents": [
+    "Description of the invention",
+    "Claims (what is protected)",
+    "Examples and data"
+   ],
+   "rules": [
+    "National and regional patent laws; Patent Cooperation Treaty (PCT)"
+   ],
+   "mistakes": [
+    "Publishing before filing",
+    "Claims too narrow"
+   ],
+   "sample": "PATENT CLAIM (illustrative)\n1. A compound of formula (I) or a pharmaceutically acceptable salt thereof.\n2. A pharmaceutical composition comprising the compound of claim 1.\n3. The compound of claim 1 for use in the treatment of hypertension."
+  },
+  "Study reports": {
+   "what": "Reports of nonclinical studies (pharmacology, pharmacokinetics, toxicology) that support trials and registration.",
+   "when": "Written after each study; placed in CTD Module 4.",
+   "who": [
+    "Studies run by laboratories or CROs, usually under GLP",
+    "Signed by the study director; checked by quality assurance"
+   ],
+   "contents": [
+    "Objective and test system",
+    "Methods and dosing",
+    "Results and statistics",
+    "Conclusion",
+    "GLP compliance and QA statements"
+   ],
+   "rules": [
+    "OECD GLP",
+    "ICH M3(R2), ICH S series"
+   ],
+   "mistakes": [
+    "Raw data that do not match the report",
+    "Missing GLP statement"
+   ],
+   "sample": "TOXICOLOGY STUDY REPORT (illustrative)\nStudy: 26-week oral toxicity in rats · Test item: EX-104\nDoses: 0, 10, 30, 100 mg/kg/day · 20 rats/sex/group\nFindings: kidney changes at 100 mg/kg/day\nNOAEL: 30 mg/kg/day\nGLP: conducted in compliance with OECD GLP"
+  },
+  "Preformulation report": {
+   "what": "A report on the physical and chemical properties of the active substance that guide how the medicine will be formulated.",
+   "when": "Before formulation development starts.",
+   "who": [
+    "Prepared by pharmaceutical development scientists"
+   ],
+   "contents": [
+    "Solubility and pH profile",
+    "Stability and degradation",
+    "Particle size and polymorphs",
+    "Compatibility with excipients"
+   ],
+   "rules": [
+    "ICH Q8 (pharmaceutical development) principles"
+   ],
+   "mistakes": [
+    "Polymorphs not studied, causing problems later"
+   ],
+   "sample": "PREFORMULATION SUMMARY (illustrative)\nSolubility: 0.2 mg/mL at pH 7; 5 mg/mL at pH 1.2\nPolymorphs: two forms; Form A stable\nDegradation: sensitive to light → opaque blister\nExcipients: incompatible with lactose at 40 °C/75% RH → use mannitol"
+  },
+  "Impurity qualification": {
+   "what": "The justification that impurities in the medicine are safe at the levels found, using limits or toxicology data.",
+   "when": "When an impurity is above the qualification threshold, or a new impurity appears.",
+   "who": [
+    "Prepared by CMC and toxicology experts",
+    "Assessed by the regulator's quality assessors"
+   ],
+   "contents": [
+    "Impurities found and their levels",
+    "Thresholds that apply",
+    "Safety data or literature",
+    "Proposed limit"
+   ],
+   "rules": [
+    "ICH Q3A/Q3B (impurities)",
+    "ICH M7 (mutagenic impurities)"
+   ],
+   "mistakes": [
+    "Mutagenic impurities treated like ordinary ones"
+   ],
+   "sample": "IMPURITY QUALIFICATION (illustrative)\nImpurity B: found up to 0.25% (qualification threshold 0.15%)\nQualified by: 26-week rat study containing 0.4% impurity B, no extra findings\nProposed limit: NMT 0.3%"
+  },
+  "ICH M7 assessment": {
+   "what": "An assessment of DNA-reactive (mutagenic) impurities, which need much stricter limits than ordinary impurities.",
+   "when": "During development and whenever the synthesis changes; nitrosamines are a current example.",
+   "who": [
+    "Prepared by CMC and genetic toxicology experts",
+    "Assessed by the regulator"
+   ],
+   "contents": [
+    "List of actual and potential impurities",
+    "Computer (QSAR) predictions and Ames test results",
+    "Class of each impurity",
+    "Control strategy and limits"
+   ],
+   "rules": [
+    "ICH M7(R2)"
+   ],
+   "mistakes": [
+    "Potential impurities from reagents not considered"
+   ],
+   "sample": "M7 ASSESSMENT (illustrative)\nImpurity     QSAR       Ames      Class   Control\nIntermediate 3  positive  negative  5       ordinary limit\nNitrosamine N1  positive  not tested 1/2    limit 26.5 ng/day\nOption: test at release, limit ≤ 0.03 ppm"
+  },
+  "Regulatory strategy": {
+   "what": "A plan for how and where a medicine will be registered: routes, countries, timing, and key regulatory risks.",
+   "when": "Drafted in development and updated before submission and after major advice.",
+   "who": [
+    "Prepared by regulatory affairs",
+    "Approved by project leadership"
+   ],
+   "contents": [
+    "Target countries and routes (for example reliance)",
+    "Data needed for each",
+    "Timeline",
+    "Risks and mitigations"
+   ],
+   "rules": [
+    "No regulatory format; based on each country's rules"
+   ],
+   "mistakes": [
+    "Country rules assumed the same as in the EU"
+   ],
+   "sample": "REGULATORY STRATEGY (illustrative)\nWave 1: EU (centralised), 2028\nWave 2: Uzbekistan by reliance on EU approval, 2028–29\nRisk: local GMP certificate needed if reliance not possible → plan inspection early"
+  },
+  "Responses to questions": {
+   "what": "The applicant's answers to the regulator's questions during assessment.",
+   "when": "Sent within the deadline the regulator sets; the clock is often stopped until then.",
+   "who": [
+    "Prepared by regulatory affairs with the experts concerned",
+    "Assessed by the regulator"
+   ],
+   "contents": [
+    "Each question repeated",
+    "The answer and supporting data",
+    "Updated dossier sections"
+   ],
+   "rules": [
+    "Procedural rules of each regulator"
+   ],
+   "mistakes": [
+    "Answers that do not address the question",
+    "Dossier not updated to match the answer"
+   ],
+   "sample": "RESPONSE TO QUESTION 7 (illustrative)\nQuestion: justify the dissolution limit Q = 80% at 30 minutes.\nResponse: data from 12 batches (Annex 3) show 92–98% at 30 minutes. The limit discriminates batches with 10% larger particle size (Annex 4).\nUpdated sections: 3.2.P.5.1, 3.2.P.5.6"
+  },
+  "DSUR": {
+   "what": "The development safety update report: a yearly safety review of a medicine still in clinical trials.",
+   "when": "Submitted every year from the first trial authorisation.",
+   "who": [
+    "Prepared by the sponsor's safety team",
+    "Submitted to regulators and ethics committees"
+   ],
+   "contents": [
+    "Exposure in trials",
+    "Serious adverse reactions",
+    "New safety findings",
+    "Overall safety evaluation"
+   ],
+   "rules": [
+    "ICH E2F"
+   ],
+   "mistakes": [
+    "Not linked to updates of the Investigator's Brochure"
+   ],
+   "sample": "DSUR (illustrative)\nReporting period: 01.01–31.12.2027\nExposure: 1,250 subjects in 4 trials\nSerious adverse reactions: 6 (hyperkalaemia 3)\nConclusion: risk acceptable; IB reference safety information updated"
+  },
+  "signal report": {
+   "what": "The record of a safety signal: what was detected, how it was assessed and what was decided.",
+   "when": "Opened when a possible new risk is detected; closed after assessment.",
+   "who": [
+    "Prepared by the pharmacovigilance team",
+    "Reviewed by the safety committee; shared with regulators as required"
+   ],
+   "contents": [
+    "Source of the signal",
+    "Cases and analysis",
+    "Assessment of causality",
+    "Recommendation (for example update SmPC)"
+   ],
+   "rules": [
+    "EU GVP Module IX"
+   ],
+   "mistakes": [
+    "Signal closed without documenting the reasoning"
+   ],
+   "sample": "SIGNAL REPORT (illustrative)\nSignal: angioedema with Exampril\nSource: 14 spontaneous cases; disproportionality ROR 3.1\nAssessment: plausible (class effect); time to onset consistent\nDecision: add to SmPC 4.4 and 4.8; variation filed"
+  },
+  "PASS protocol": {
+   "what": "The protocol of a post-authorisation safety study, done after approval to study a safety question.",
+   "when": "Written when the RMP or a regulator asks for a study; approved before the study starts.",
+   "who": [
+    "Prepared by the marketing authorisation holder",
+    "Reviewed by the regulator (in the EU, PRAC for imposed studies)"
+   ],
+   "contents": [
+    "Research question and objectives",
+    "Design and data source",
+    "Population and size",
+    "Analysis plan"
+   ],
+   "rules": [
+    "EU GVP Module VIII"
+   ],
+   "mistakes": [
+    "Data source too small to answer the question"
+   ],
+   "sample": "PASS PROTOCOL (illustrative)\nQuestion: is Exampril used in pregnancy despite the contraindication?\nDesign: drug utilisation study in electronic health records, 2028–2030\nPopulation: women 15–49 years prescribed Exampril\nOutcome: proportion with a pregnancy recorded during use"
+  },
+  "RWE": {
+   "what": "Real-world evidence: evidence on use, benefits or risks of a medicine from real-world data such as health records, registries or claims.",
+   "when": "Used after approval for safety studies, HTA, and sometimes to support new indications.",
+   "who": [
+    "Generated by companies, academic groups or regulators",
+    "Assessed by regulators and HTA bodies"
+   ],
+   "contents": [
+    "Data source and quality",
+    "Study design",
+    "Analysis and bias control",
+    "Results"
+   ],
+   "rules": [
+    "FDA real-world evidence framework; EMA DARWIN EU"
+   ],
+   "mistakes": [
+    "Confounding not addressed",
+    "Data not fit for the question"
+   ],
+   "sample": "RWE STUDY SUMMARY (illustrative)\nData: national prescription and hospital records, 50,000 users\nQuestion: rate of hyperkalaemia in patients over 75\nResult: 1.8 per 100 patient-years vs 1.1 in younger patients\nUse: supports SmPC monitoring advice"
+  },
+  "Budget impact model": {
+   "what": "A model that estimates how much a new medicine will cost the health budget over a few years.",
+   "when": "Submitted with the HTA or reimbursement dossier.",
+   "who": [
+    "Prepared by health economists",
+    "Reviewed by the payer or HTA body"
+   ],
+   "contents": [
+    "Eligible population",
+    "Uptake and displaced treatments",
+    "Prices and costs",
+    "Yearly budget impact"
+   ],
+   "rules": [
+    "ISPOR budget impact guidelines; national HTA rules"
+   ],
+   "mistakes": [
+    "Uptake assumptions too optimistic or too low"
+   ],
+   "sample": "BUDGET IMPACT (illustrative)\n            Year 1   Year 2   Year 3\nPatients    2,000    5,000    8,000\nNet cost    [value]  [value]  [value]"
+  },
+  "Cost-effectiveness model": {
+   "what": "A model comparing the costs and health effects of a medicine with the current treatment, often as cost per QALY.",
+   "when": "Submitted with HTA dossiers.",
+   "who": [
+    "Prepared by health economists",
+    "Assessed by the HTA body"
+   ],
+   "contents": [
+    "Comparator",
+    "Model structure and time horizon",
+    "Clinical inputs and costs",
+    "Results and sensitivity analysis"
+   ],
+   "rules": [
+    "National HTA methods guides; CHEERS reporting checklist"
+   ],
+   "mistakes": [
+    "Wrong comparator",
+    "Uncertainty not explored"
+   ],
+   "sample": "COST-EFFECTIVENESS RESULT (illustrative)\nComparator: enalapril\nIncremental cost: [value] · Incremental QALYs: 0.05\nICER: [value] per QALY\nMost sensitive input: rate of cough-related switching"
+  },
+  "Early HTA advice": {
+   "what": "Advice from an HTA body during development on the evidence it will need for a positive assessment.",
+   "when": "Before Phase III, ideally together with regulatory scientific advice.",
+   "who": [
+    "Requested by the company",
+    "Given by HTA bodies (in the EU also joint scientific consultations)"
+   ],
+   "contents": [
+    "Questions on comparator, endpoints, population",
+    "HTA body's answers"
+   ],
+   "rules": [
+    "EU HTA Regulation (EU) 2021/2282 (joint scientific consultation)"
+   ],
+   "mistakes": [
+    "Advice not reflected in trial design"
+   ],
+   "sample": "EARLY HTA ADVICE (illustrative)\nQ: Is placebo an acceptable comparator?\nA: No. The relevant comparator is an ACE inhibitor at the usual dose."
+  },
+  "Reimbursement decision": {
+   "what": "The payer's decision whether a medicine will be paid for, at what price and for which patients.",
+   "when": "After the HTA or price negotiation; reviewed when new evidence appears.",
+   "who": [
+    "Issued by the payer or ministry",
+    "Listed in the reimbursement list"
+   ],
+   "contents": [
+    "Decision and conditions",
+    "Price and patient group",
+    "Start date"
+   ],
+   "rules": [
+    "National reimbursement law"
+   ],
+   "mistakes": [
+    "Conditions of use not followed in prescribing"
+   ],
+   "sample": "REIMBURSEMENT DECISION (illustrative)\nProduct: Exampril 10 mg, 28 tablets\nDecision: listed for adults with hypertension not controlled on one medicine\nReimbursed price: [value] · From: 01.01.2029"
+  },
+  "Price structure": {
+   "what": "The breakdown of a medicine's price from the manufacturer's price to the price the patient pays, with margins and taxes.",
+   "when": "Used in price registration, tenders and reimbursement.",
+   "who": [
+    "Prepared by the manufacturer or importer",
+    "Checked by the pricing authority"
+   ],
+   "contents": [
+    "Ex-factory price",
+    "Wholesale and pharmacy margins",
+    "Taxes",
+    "Retail price"
+   ],
+   "rules": [
+    "National price regulation"
+   ],
+   "mistakes": [
+    "Margins above legal caps"
+   ],
+   "sample": "PRICE STRUCTURE (illustrative)\nEx-factory price        100\n+ wholesale margin 10%  110\n+ pharmacy margin 20%   132\n+ VAT                   [value]\nRetail price            [value]"
+  },
+  "COGS analysis": {
+   "what": "An analysis of the cost of goods: what it costs to make one pack.",
+   "when": "In development and before pricing, to set the lowest acceptable price.",
+   "who": [
+    "Prepared by manufacturing and finance"
+   ],
+   "contents": [
+    "Materials and active substance",
+    "Labour and overheads",
+    "Packaging",
+    "Quality control and release"
+   ],
+   "rules": [
+    "Internal standard"
+   ],
+   "mistakes": [
+    "Ignoring the cost of failed batches"
+   ],
+   "sample": "COGS (illustrative, per pack of 28)\nActive substance  [value]\nExcipients        [value]\nPackaging         [value]\nQC and release    [value]\nTotal             [value]"
+  },
+  "supply plan": {
+   "what": "The plan for how much product to make and ship, when and where.",
+   "when": "Monthly, linked to the sales forecast and stock levels.",
+   "who": [
+    "Prepared by supply chain planning",
+    "Agreed in the S&OP meeting"
+   ],
+   "contents": [
+    "Demand forecast",
+    "Production plan",
+    "Stock targets",
+    "Shipments by market"
+   ],
+   "rules": [
+    "Internal standard; GDP for distribution"
+   ],
+   "mistakes": [
+    "Ignoring shelf-life requirements of tenders"
+   ],
+   "sample": "SUPPLY PLAN (illustrative)\nMonth    Demand  Production  Stock  Cover\nJul 27   40,000  50,000      90,000 2.2 m\nAug 27   45,000  0           45,000 1.0 m (below target)"
+  },
+  "S&OP plan": {
+   "what": "The sales and operations plan that aligns sales forecast, production and supply each month.",
+   "when": "Agreed at a monthly meeting of sales, supply, finance and quality.",
+   "who": [
+    "Prepared by supply chain",
+    "Approved by management"
+   ],
+   "contents": [
+    "Demand",
+    "Supply capacity",
+    "Gaps and decisions"
+   ],
+   "rules": [
+    "Internal standard"
+   ],
+   "mistakes": [
+    "Sales and supply using different numbers"
+   ],
+   "sample": "S&OP DECISIONS (illustrative)\n1. Add one batch in September to cover the tender in Region 2.\n2. Delay launch of the 5 mg strength by one month (packaging site)."
+  },
+  "Inventory reports": {
+   "what": "Reports of stock on hand by product, batch and expiry at a warehouse or pharmacy.",
+   "when": "Weekly or monthly; used for ordering, FEFO and expiry control.",
+   "who": [
+    "Produced by the warehouse system",
+    "Reviewed by the responsible person"
+   ],
+   "contents": [
+    "Product, batch, quantity",
+    "Expiry date",
+    "Location",
+    "Quarantine status"
+   ],
+   "rules": [
+    "GDP and GPP requirements"
+   ],
+   "mistakes": [
+    "Short-expiry stock not flagged"
+   ],
+   "sample": "INVENTORY REPORT (illustrative)\nProduct        Batch    Qty    Expiry   Flag\nExampril 10 mg EX26-03  1,200  10/2027  < 6 months\nExampril 10 mg EX27-14  8,000  04/2029"
+  },
+  "Sales forecast": {
+   "what": "An estimate of how much of a product will be sold, by month and market.",
+   "when": "Prepared yearly and updated monthly; drives supply plans and budgets.",
+   "who": [
+    "Prepared by sales and marketing",
+    "Agreed in S&OP"
+   ],
+   "contents": [
+    "Volume by market",
+    "Tenders and launches",
+    "Assumptions"
+   ],
+   "rules": [
+    "Internal standard"
+   ],
+   "mistakes": [
+    "Tender losses not reflected"
+   ],
+   "sample": "SALES FORECAST (illustrative)\nMarket     Q1      Q2      Q3      Q4\nRetail     20,000  22,000  24,000  25,000\nHospital   10,000  0       15,000  0   (tender dependent)"
+  },
+  "Sales data": {
+   "what": "Data on actual sales by product, customer, region and period.",
+   "when": "Collected continuously; compared with forecasts and used in market access and tenders.",
+   "who": [
+    "Collected by sales, distributors or data providers"
+   ],
+   "contents": [
+    "Units and value",
+    "Customer and region",
+    "Period"
+   ],
+   "rules": [
+    "Data protection and competition rules"
+   ],
+   "mistakes": [
+    "Mixing shipments to distributors with sales to patients"
+   ],
+   "sample": "SALES DATA (illustrative)\nRegion     Units Jun 27   vs forecast\nTashkent   12,400         +4%\nSamarkand  3,100          -12%"
+  },
+  "Budget": {
+   "what": "The financial plan for a product, department or project for the year.",
+   "when": "Set yearly and reviewed quarterly.",
+   "who": [
+    "Prepared by the department with finance",
+    "Approved by management"
+   ],
+   "contents": [
+    "Planned income and costs",
+    "Investments",
+    "Assumptions"
+   ],
+   "rules": [
+    "Internal standard"
+   ],
+   "mistakes": [
+    "Not updated after big changes"
+   ],
+   "sample": "BUDGET LINE (illustrative)\nMedical education events 2027: [value]\nAdvisory boards: [value]\nPublications: [value]"
+  },
+  "Brand plan": {
+   "what": "The yearly marketing plan for a product: targets, messages, activities and budget.",
+   "when": "Written yearly before the budget; must stay within the SmPC.",
+   "who": [
+    "Prepared by marketing",
+    "Reviewed by medical and compliance"
+   ],
+   "contents": [
+    "Market and competitor analysis",
+    "Target customers",
+    "Key messages",
+    "Activities and budget",
+    "Measures of success"
+   ],
+   "rules": [
+    "National advertising rules; IFPMA Code"
+   ],
+   "mistakes": [
+    "Messages beyond the approved indication"
+   ],
+   "sample": "BRAND PLAN 2028 (illustrative)\nObjective: become first-choice add-on therapy in uncontrolled hypertension\nKey message: once daily, less cough than ACE inhibitors (SmPC 4.8, study EXA-302)\nActivities: congress symposium; pharmacist training"
+  },
+  "Promotional approval record": {
+   "what": "The record that a promotional material was reviewed and approved by medical, regulatory and legal before use.",
+   "when": "Created for every material before it is used; kept for inspections.",
+   "who": [
+    "Reviewed by medical and regulatory (and legal)",
+    "Signed by the approver (sometimes a named signatory)"
+   ],
+   "contents": [
+    "Material and version",
+    "Reviewers and comments",
+    "Approval date and code",
+    "Expiry or review date"
+   ],
+   "rules": [
+    "Directive 2001/83/EC Title VIII; national codes"
+   ],
+   "mistakes": [
+    "Material changed after approval"
+   ],
+   "sample": "APPROVAL RECORD (illustrative)\nMaterial: Exampril detail aid v3 · Code EXA-UZ-0012\nMedical review: approved 02.06.2027 (claims match SmPC 4.2, 4.8)\nRegulatory review: approved 03.06.2027\nValid until: 03.06.2029 or SmPC change"
+  },
+  "Call reports": {
+   "what": "Records of visits by sales representatives to doctors or pharmacies.",
+   "when": "After every visit; reviewed by managers.",
+   "who": [
+    "Written by sales representatives"
+   ],
+   "contents": [
+    "Who was visited, when",
+    "Topics discussed",
+    "Materials used",
+    "Adverse events or complaints heard"
+   ],
+   "rules": [
+    "National codes; company pharmacovigilance rules"
+   ],
+   "mistakes": [
+    "Side effects mentioned by the doctor not passed to pharmacovigilance"
+   ],
+   "sample": "CALL REPORT (illustrative)\nDate: 14.06.2027 · Doctor: cardiologist, Clinic No. 5\nDiscussed: Exampril dosing in elderly patients\nMaterial: detail aid EXA-UZ-0012\nAE heard: patient with dizziness → forwarded to PV within 24 h"
+  },
+  "Publication plan": {
+   "what": "The plan for publishing a medicine's research results in journals and at congresses.",
+   "when": "From late development onwards; updated as results come in.",
+   "who": [
+    "Prepared by medical affairs",
+    "Authors are the researchers"
+   ],
+   "contents": [
+    "Planned papers and abstracts",
+    "Target journals and congresses",
+    "Timelines",
+    "Authorship"
+   ],
+   "rules": [
+    "ICMJE authorship rules; GPP (Good Publication Practice)"
+   ],
+   "mistakes": [
+    "Negative results not published"
+   ],
+   "sample": "PUBLICATION PLAN (illustrative)\n1. EXA-301 primary results · target journal: [cardiology journal] · Q2 2028\n2. EXA-301 elderly subgroup · congress abstract · Q3 2028"
+  },
+  "Advisory board report": {
+   "what": "The report of a meeting where external experts advise the company on a medical or scientific question.",
+   "when": "After each advisory board.",
+   "who": [
+    "Written by medical affairs"
+   ],
+   "contents": [
+    "Questions asked",
+    "Experts' advice",
+    "Actions"
+   ],
+   "rules": [
+    "National codes on interactions with health professionals"
+   ],
+   "mistakes": [
+    "Advisory board used as hidden promotion"
+   ],
+   "sample": "ADVISORY BOARD REPORT (illustrative)\nQuestion: which patients need potassium monitoring?\nAdvice: patients over 75 and with eGFR < 60; check at 2 weeks\nAction: add to medical information response"
+  },
+  "Medical information letter": {
+   "what": "A written answer from the company's medical information service to a question from a health professional or patient.",
+   "when": "Sent when a question is received; questions and answers are logged.",
+   "who": [
+    "Written by medical information staff",
+    "Approved by medical affairs"
+   ],
+   "contents": [
+    "The question",
+    "A balanced answer with references",
+    "Off-label statement if relevant"
+   ],
+   "rules": [
+    "National codes; GVP (adverse events found in enquiries)"
+   ],
+   "mistakes": [
+    "Answer turns into promotion",
+    "Adverse event in the question not reported"
+   ],
+   "sample": "MEDICAL INFORMATION RESPONSE (illustrative)\nQuestion: can Exampril be crushed for a patient who cannot swallow?\nAnswer: no data are available on crushed tablets; the SmPC does not cover this use. (1) Exampril SmPC 4.2"
+  },
+  "IIS proposals": {
+   "what": "Proposals from independent researchers for investigator-initiated studies that the company may support.",
+   "when": "Submitted by researchers; reviewed by the company.",
+   "who": [
+    "Written by the independent investigator",
+    "Reviewed by medical affairs"
+   ],
+   "contents": [
+    "Question and design",
+    "Budget",
+    "Support requested (drug, funding)"
+   ],
+   "rules": [
+    "ICH E6 if a trial; company IIS policy"
+   ],
+   "mistakes": [
+    "Company controlling the study design"
+   ],
+   "sample": "IIS PROPOSAL (illustrative)\nTitle: Exampril in patients on dialysis, pilot\nInvestigator: university hospital nephrology\nRequest: study drug for 40 patients"
+  },
+  "PSP/MR AE reconciliation": {
+   "what": "A check that all adverse events heard in patient support programmes or market research reached pharmacovigilance.",
+   "when": "Regularly (for example monthly) for each programme.",
+   "who": [
+    "Done by pharmacovigilance with the programme team"
+   ],
+   "contents": [
+    "Events recorded by the programme",
+    "Events received by PV",
+    "Differences and follow-up"
+   ],
+   "rules": [
+    "EU GVP Module VI"
+   ],
+   "mistakes": [
+    "Programme vendor not trained to report adverse events"
+   ],
+   "sample": "RECONCILIATION (illustrative)\nProgramme: nurse support line · Month: June 2027\nEvents logged by vendor: 9 · Received by PV: 8\nGap: 1 case, sent late → vendor retrained"
+  },
+  "Lifecycle plan": {
+   "what": "The plan for a medicine after launch: new indications, strengths, forms, markets and patent expiry.",
+   "when": "Updated yearly.",
+   "who": [
+    "Prepared by marketing, medical and regulatory"
+   ],
+   "contents": [
+    "Planned new indications or forms",
+    "Country launches",
+    "Patent and exclusivity timeline"
+   ],
+   "rules": [
+    "Internal standard"
+   ],
+   "mistakes": [
+    "Not linked to regulatory timelines"
+   ],
+   "sample": "LIFECYCLE PLAN (illustrative)\n2028: launch 10 mg (EU)\n2029: add 5 mg strength; reliance registration in Central Asia\n2031: fixed-dose combination\n2036: patent expiry"
+  },
+  "Virtual screening report": {
+   "what": "A report of a computer screen (for example docking) that ranks compounds for testing against a target.",
+   "when": "In early discovery, before lab tests.",
+   "who": [
+    "Prepared by computational chemists"
+   ],
+   "contents": [
+    "Target structure and preparation",
+    "Compound library",
+    "Method and validation",
+    "Ranked hits"
+   ],
+   "rules": [
+    "FDA–EMA AI principles when AI models support decisions"
+   ],
+   "mistakes": [
+    "Method not validated on known actives"
+   ],
+   "sample": "VIRTUAL SCREEN (illustrative)\nTarget: enzyme X (PDB structure)\nLibrary: 50,000 compounds\nValidation: 120 known actives, enrichment factor 12 at 1%\nOutput: top 200 compounds for lab assays"
+  },
+  "Model context-of-use and validation record": {
+   "what": "The record of what an AI or computer model is used for, how it was validated and how it is controlled.",
+   "when": "Before a model's output is used in a decision; updated with each new model version.",
+   "who": [
+    "Prepared by the modelling team",
+    "Reviewed by quality or regulatory when outputs reach regulators"
+   ],
+   "contents": [
+    "Context of use and question",
+    "Data and version",
+    "Validation results",
+    "Limits and monitoring"
+   ],
+   "rules": [
+    "FDA–EMA guiding principles of good AI practice (2026)"
+   ],
+   "mistakes": [
+    "Model used beyond its validated scope"
+   ],
+   "sample": "See the sample under FDA–EMA AI principles."
+  },
+  "Hit list with lab confirmation data": {
+   "what": "The list of compounds that passed screening, with laboratory results that confirm activity.",
+   "when": "After virtual or lab screening, before hit-to-lead work.",
+   "who": [
+    "Prepared by discovery chemists and biologists"
+   ],
+   "contents": [
+    "Compounds and structures",
+    "Assay results",
+    "Selectivity",
+    "Next steps"
+   ],
+   "rules": [
+    "No regulatory format"
+   ],
+   "mistakes": [
+    "Hits not confirmed with a second assay"
+   ],
+   "sample": "HIT LIST (illustrative)\nCompound   Docking rank  IC50 (assay 1)  Confirmed (assay 2)\nC-0012     3             0.8 µM          yes\nC-0457     11            2.5 µM          yes\nC-1021     1             > 50 µM         no"
+  },
+  "MA conditions": {
+   "what": "Conditions attached to a marketing authorisation, such as studies to complete or measures to take.",
+   "when": "Set at approval; tracked until fulfilled.",
+   "who": [
+    "Set by the regulator",
+    "Fulfilled by the marketing authorisation holder"
+   ],
+   "contents": [
+    "Condition",
+    "Deadline",
+    "Status"
+   ],
+   "rules": [
+    "Directive 2001/83/EC; national rules"
+   ],
+   "mistakes": [
+    "Deadline missed without informing the regulator"
+   ],
+   "sample": "CONDITIONS (illustrative)\n1. Submit final report of PASS EXA-PASS-01 by 31.12.2030 · status: ongoing\n2. Distribute prescriber guide before launch · status: done"
   }
  },
  "docalias": {
@@ -5723,6 +6510,325 @@ window.ELIXUS = {
   "Promo approval": "Promotional approval record",
   "Forecast": "Sales forecast",
   "Recall / deviation reports": "Deviation reports",
-  "Candidate profile": "Candidate selection report"
+  "Candidate profile": "Candidate selection report",
+  "promo review": "Promotional approval record",
+  "Medical review sign-off": "Promotional approval record",
+  "artwork": "Labelling",
+  "medical information": "Medical information letter",
+  "MI log": "Medical information letter",
+  "Signal evaluation": "signal report",
+  "Investigator's Brochure (nonclinical part)": "Investigator's Brochure",
+  "AE report form": "ICSR",
+  "Reimbursement list": "Reimbursement decision",
+  "Publications": "Publication plan"
+ },
+ "collect": {
+  "intro": "A step-by-step path for gathering the documents of a registration dossier: what to ask the manufacturer for, who provides each document, and what to check before you submit. It follows the international CTD structure (ICH M4), so it works for any country. Notes marked Uzbekistan come from Decree UP-137 and Resolution No. 738; always check the agency's current list before you submit.",
+  "routes": [
+   [
+    "full",
+    "Full registration",
+    "A new product or one not approved by a reference authority. The full CTD (Modules 1 to 5) is needed."
+   ],
+   [
+    "generic",
+    "Generic with bioequivalence",
+    "A copy of a medicine already on the market. Clinical data are replaced by a bioequivalence study; Module 4 and most of Module 5 point to the published literature on the reference medicine."
+   ],
+   [
+    "reliance",
+    "Reliance registration",
+    "The product is already approved by a reference authority. In Uzbekistan, possible from 1 October 2025 under Decree UP-137. You add proof of the reference approval and that the product is the same."
+   ]
+  ],
+  "steps": [
+   {
+    "t": "Plan the route and the list",
+    "why": "Most delays come from asking for documents late or asking for the wrong ones. One list at the start, agreed with the manufacturer, saves weeks.",
+    "do": [
+     "Choose the route above and write it in the regulatory strategy",
+     "Download the agency's current document list and form for that route",
+     "Set a target date for each document, working back from your submission date",
+     "Name one contact person at the manufacturer for each module (regulatory, quality, clinical)"
+    ],
+    "docs": [
+     [
+      "Regulatory strategy",
+      "You, with the manufacturer",
+      "all",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Send the manufacturer one clear request",
+    "why": "Manufacturers often use different names for the same document. Name each document by its CTD place and its international name, not only the local name.",
+    "do": [
+     "Send the request list below (use Copy request list)",
+     "Use the document name translator for names that differ",
+     "Ask which documents already exist and which must be prepared, and by when",
+     "Ask for the commercial-scale process, not the development one"
+    ],
+    "docs": []
+   },
+   {
+    "t": "Administrative documents (Module 1)",
+    "why": "These are country-specific and often the last to arrive because they need signatures, stamps or legalisation.",
+    "do": [
+     "Check every certificate is valid at the planned submission date and for at least the review period",
+     "Check names and addresses of holder and sites are spelled the same everywhere",
+     "Ask early for any document that needs notarisation or legalisation"
+    ],
+    "docs": [
+     [
+      "Application form",
+      "You (signed by the applicant)",
+      "all",
+      ""
+     ],
+     [
+      "Letter of authorisation / power of attorney",
+      "Manufacturer or holder",
+      "all",
+      "Lets you act for the holder in the country"
+     ],
+     [
+      "GMP certificate",
+      "Manufacturer (issued by its regulator)",
+      "all",
+      "Uzbekistan: national GMP certificate required from 1 January 2026, with exemptions for reliance and WHO-prequalified products"
+     ],
+     [
+      "Manufacturing licence",
+      "Manufacturer",
+      "all",
+      ""
+     ],
+     [
+      "Certificate of pharmaceutical product (CPP)",
+      "Holder (issued by the authority of the exporting country)",
+      "all",
+      "WHO certification scheme format"
+     ],
+     [
+      "Reference approval and assessment report",
+      "Holder",
+      "reliance",
+      "Proof that a reference authority approved the product, and its assessment report"
+     ],
+     [
+      "Sameness declaration",
+      "Holder",
+      "reliance",
+      "States the product is identical to the one the reference authority approved (formula, sites, specifications)"
+     ],
+     [
+      "SmPC and patient leaflet",
+      "Holder; you check and translate",
+      "all",
+      "In the local languages"
+     ],
+     [
+      "Labelling",
+      "Holder; you check the local text",
+      "all",
+      "Mock-ups of carton and blister with local text"
+     ]
+    ]
+   },
+   {
+    "t": "Quality documents (Module 3 and 2.3)",
+    "why": "The largest part of the dossier, and where most questions come from. It must describe the batches that will be sold, not only the registration batches.",
+    "do": [
+     "Check composition, sites and pack in Module 3 match Module 1 and the labels",
+     "Check the stability data cover the shelf life you claim, in the climate zone of the country",
+     "Ask whether the process or label changed since the reference approval or last dossier version"
+    ],
+    "docs": [
+     [
+      "CTD Module 3 and 2.3",
+      "Manufacturer (quality and CMC)",
+      "all",
+      "Drug substance (3.2.S), drug product (3.2.P), summary (2.3)"
+     ],
+     [
+      "Stability report",
+      "Manufacturer",
+      "all",
+      "Long-term and accelerated data; Uzbekistan sits in climatic zone II per WHO"
+     ],
+     [
+      "Batch record",
+      "Manufacturer",
+      "all",
+      "Often asked for one commercial batch"
+     ],
+     [
+      "Certificates of analysis",
+      "Manufacturer",
+      "all",
+      "For the batches tested and the samples you will submit"
+     ],
+     [
+      "ICH M7 assessment",
+      "Manufacturer",
+      "all",
+      "Mutagenic impurities, including nitrosamines"
+     ]
+    ]
+   },
+   {
+    "t": "Nonclinical and clinical documents (Modules 4, 5, 2.4 to 2.7)",
+    "why": "What you need depends most on the route.",
+    "do": [
+     "Full route: all study reports and overviews",
+     "Generic route: the bioequivalence study report and a literature-based overview",
+     "Reliance route: ask the agency whether summaries are enough or full reports are needed"
+    ],
+    "docs": [
+     [
+      "CTD Module 4 and 2.4/2.6",
+      "Holder (nonclinical team)",
+      "full",
+      ""
+     ],
+     [
+      "CTD Module 5 and 2.5/2.7",
+      "Holder (clinical team)",
+      "full",
+      ""
+     ],
+     [
+      "CSR",
+      "Holder",
+      "full",
+      "One per clinical study"
+     ],
+     [
+      "Bioequivalence study report",
+      "Holder (study done by a CRO)",
+      "generic",
+      "Uzbekistan: bioequivalence becomes mandatory for generics under UP-137"
+     ],
+     [
+      "Clinical overview based on literature",
+      "Holder",
+      "generic",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Safety documents",
+    "why": "Regulators check that safety will be monitored after approval in their country too.",
+    "do": [
+     "Check the pharmacovigilance contact for the country is named",
+     "Check the RMP covers local risk minimisation if needed"
+    ],
+    "docs": [
+     [
+      "RMP",
+      "Holder (pharmacovigilance)",
+      "all",
+      ""
+     ],
+     [
+      "PSUR/PBRER",
+      "Holder",
+      "generic",
+      "Latest report, if the product is already marketed"
+     ],
+     [
+      "Pharmacovigilance system summary",
+      "Holder",
+      "all",
+      "Who does pharmacovigilance and where the master file is kept"
+     ]
+    ]
+   },
+   {
+    "t": "Samples and reference standards",
+    "why": "Samples are tested by the agency's laboratory. A common problem: registration samples differ from the batches later sold.",
+    "do": [
+     "Send samples made by the commercial process, at the commercial site, in the commercial pack",
+     "Include reference standards and the test methods",
+     "Keep the shipping and temperature records"
+    ],
+    "docs": [
+     [
+      "Samples of the product",
+      "Manufacturer",
+      "all",
+      "Quantity set by the agency for the tests"
+     ],
+     [
+      "Reference standards",
+      "Manufacturer",
+      "all",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Check before you submit",
+    "why": "A final check prevents most questions and refusals at the first (primary) expert review.",
+    "do": [
+     "Same product name, strength, composition, sites and pack in every document",
+     "Every certificate valid; every signature and stamp present",
+     "Translations complete and matching the source",
+     "Page numbering and table of contents follow the CTD",
+     "Version of each document recorded, so you can answer questions quickly"
+    ],
+    "docs": []
+   },
+   {
+    "t": "Submit and answer questions",
+    "why": "Uzbekistan's Resolution No. 738 sets the stages: application, primary expertise, specialised expertise, decision on clinical trials, GMP check, decision; 210 days in general.",
+    "do": [
+     "Keep a tracker of every question, who answers it and the deadline",
+     "Update the dossier itself, not only the answer",
+     "After approval, keep the dossier current when anything changes (variations)"
+    ],
+    "docs": [
+     [
+      "Responses to questions",
+      "You, with the manufacturer",
+      "all",
+      ""
+     ],
+     [
+      "Registration certificate",
+      "Issued by the regulator",
+      "all",
+      "Uzbekistan: valid 5 years"
+     ],
+     [
+      "Variation applications",
+      "Holder",
+      "all",
+      "For every later change to process, sites or labels"
+     ]
+    ]
+   }
+  ],
+  "letter": "Dear [name],\n\nWe are preparing the registration of [product, strength, form] in [country] by the [route] route. We plan to submit on [date]. Please send the documents below by [date], or tell us which ones need more time. Names follow the CTD (ICH M4).",
+  "src": [
+   [
+    "ICH M4: The Common Technical Document",
+    "https://www.ich.org/page/ctd"
+   ],
+   [
+    "WHO certification scheme on the quality of pharmaceutical products (CPP)",
+    "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/rss/certification-scheme"
+   ],
+   [
+    "Decree UP-137 and Resolution No. 738, national legislation database",
+    "https://lex.uz"
+   ],
+   [
+    "WHO stability testing guideline (climatic zones), TRS 1010 Annex 10",
+    "https://www.who.int/publications/m/item/trs1010-annex10"
+   ]
+  ]
  }
 };
