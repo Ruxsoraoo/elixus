@@ -1974,6 +1974,73 @@ window.ELIXUS = {
    ],
    "GLP",
    "https://eur-lex.europa.eu"
+  ],
+  [
+   "Regulation",
+   "Resolution No. 738 (2025): Regulation on state registration of medicines",
+   "Cabinet of Ministers of Uzbekistan",
+   [
+    "RA"
+   ],
+   "",
+   "https://lex.uz"
+  ],
+  [
+   "Book",
+   "New Drug Approval Process, 5th edition (2009)",
+   "Guarino (ed.), Informa Healthcare",
+   [
+    "RA",
+    "CL"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Book",
+   "FDA Regulatory Affairs, 2nd edition (2008)",
+   "Pisano, Mantus (eds.), Informa Healthcare",
+   [
+    "RA",
+    "PV"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Book",
+   "International Pharmaceutical Product Registration, 2nd edition (2009)",
+   "Cartwright, Matthews (eds.), Informa Healthcare",
+   [
+    "RA",
+    "CMC"
+   ],
+   "",
+   ""
+  ],
+  [
+   "Book",
+   "Pharmaceutical Reform: A Guide to Improving Performance and Equity (2011)",
+   "Roberts, Reich, World Bank",
+   [
+    "MA",
+    "SC",
+    "PAT"
+   ],
+   "",
+   "https://doi.org/10.1596/978-0-8213-8760-3"
+  ],
+  [
+   "Book",
+   "A Practical Approach to Pharmaceutical Policy (2010)",
+   "Seiter, World Bank",
+   [
+    "MA",
+    "SC",
+    "RA"
+   ],
+   "",
+   "https://doi.org/10.1596/978-0-8213-8386-5"
   ]
  ],
  "paths": [
@@ -2613,6 +2680,13 @@ window.ELIXUS = {
    ],
    [
     "3.2.P.5",
+    "Company pharmacopoeial monograph (the product's specification and test methods, approved by the Centre)",
+    "Фармакопейная статья предприятия (ФСП)",
+    "Korxona farmakopeya maqolasi (KFM)",
+    "Resolution No. 738 uses this term; the draft goes in item 1.9 of the document list and the approved one comes back with the certificate."
+   ],
+   [
+    "3.2.P.5",
     "Specifications and analytical procedures",
     "Нормативный документ по качеству (НД); спецификация; методики анализа",
     "Sifat boʻyicha meʼyoriy hujjat (MH); spetsifikatsiya; tahlil usullari",
@@ -2665,31 +2739,58 @@ window.ELIXUS = {
  "uz": {
   "RA": [
    [
-    "Reliance registration",
-    "From 1 October 2025, medicines registered by listed stringent authorities or WHO-listed authorities can be registered by reliance.",
+    "Two routes",
+    "Medicines are registered by the general route or by reliance. Reliance is open to medicines registered by WHO-Listed Authorities or by authorities at WHO Global Benchmarking Tool maturity level 4 (para 3).",
     [
-     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1 (full text read)",
      "https://lex.uz"
     ],
-    "2026-10-28"
+    "2026-12-27"
    ],
    [
-    "New registration rules",
-    "Resolution No. 738 replaces Resolution No. 213 (2018) from 26 February 2026. Stages: application, primary and specialised expert review, decision on clinical trials, GMP check, decision. General timeline 210 days.",
+    "Review times",
+    "210 days general route; 60 days reliance and WHO-prequalified; 45 days drug substances; 30 days pandemic vaccines. Time to fix findings (45 and 90 days), clinical trials and GMP assessment are not counted (para 19).",
     [
-     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, summary by Vakhidov & Partners (Legal 500)",
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1 (full text read)",
      "https://lex.uz"
     ],
-    "2026-10-29"
+    "2026-12-27"
    ],
    [
-    "5-year certificates",
-    "Registration certificates are issued for 5 years.",
+    "Documents and samples",
+    "Electronic CTD dossier signed with an electronic signature, uploaded in the order of Annex 3. Samples from one industrial batch with at least 50% shelf life left, plus reference standards; for reliance one consumer pack and no laboratory tests (paras 14 to 16).",
     [
-     "Presidential Decree UP-137 of 19 August 2025 (full text read by the author)",
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1 (full text read)",
      "https://lex.uz"
     ],
-    "2026-10-28"
+    "2026-12-27"
+   ],
+   [
+    "GMP certificate",
+    "A national GMP certificate is required at registration and renewal; inspection of a foreign site may run alongside the registration. Reliance and WHO-prequalified medicines are exempt (para 11).",
+    [
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1 (full text read)",
+     "https://lex.uz"
+    ],
+    "2026-12-27"
+   ],
+   [
+    "Certificate and renewal",
+    "Certificates are valid 5 years. Renewal is applied for within the 9 months before expiry; the medicine must reach the market within 3 years of registration (paras 11, 13, 34).",
+    [
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1 (full text read)",
+     "https://lex.uz"
+    ],
+    "2026-12-27"
+   ],
+   [
+    "In force",
+    "Resolution No. 738 enters into force three months after official publication and replaces earlier rules, including Resolution No. 213 of 2018.",
+    [
+     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1 (full text read)",
+     "https://lex.uz"
+    ],
+    "2026-12-27"
    ]
   ],
   "CMC": [
@@ -4071,11 +4172,12 @@ window.ELIXUS = {
    "goal": [
     "Name the two main registration routes in Uzbekistan",
     "Know the main stages and timelines",
-    "Know which certificates are needed"
+    "Know which certificates are needed",
+    "Know where the full document list is"
    ],
    "text": [
-    "Since 1 October 2025, Presidential Decree UP-137 allows registration by reliance for medicines already registered by listed stringent regulatory authorities or WHO-listed authorities. Registration certificates are issued for 5 years.",
-    "The general route follows Cabinet of Ministers Resolution No. 738 of 24 November 2025, in force from 26 February 2026. Its stages are application, primary and specialised expert review, a decision on whether local clinical trials are needed, a GMP check, and the decision. The general timeline is 210 days. Oral generics with proven bioequivalence are exempt from local trials.",
+    "Since 1 October 2025, Presidential Decree UP-137 allows registration by reliance. Resolution No. 738 defines who qualifies: medicines registered by WHO-Listed Authorities or by authorities at WHO Global Benchmarking Tool maturity level 4. Reliance takes 60 days, with no laboratory testing. Registration certificates are issued for 5 years.",
+    "The general route follows Cabinet of Ministers Resolution No. 738 of 24 November 2025, in force three months after publication. Its stages are a primary review (completeness, foreign certificates, intellectual property), laboratory tests and specialised expert review at the same time, a GMP check, and the decision. The general timeline is 210 days, not counting the 45 and 90 days given to fix findings, any local clinical trials, or the GMP assessment. Generics submit parts 1 to 3 of the dossier plus bioequivalence reports.",
     "From 1 January 2026 a national GMP certificate is required; reliance-route and WHO-prequalified products are exempt. Rules change often: check lex.uz for the current text before you plan a submission."
    ],
    "example": "Illustrative case: a generic tablet approved in the EU. The applicant checks whether the EU approval qualifies for reliance; if not, it takes the general route with a bioequivalence study to avoid local trials, and plans the GMP check of the manufacturing site early, because it is often the longest step.",
@@ -4091,7 +4193,7 @@ window.ELIXUS = {
    ],
    "src": [
     [
-     "Decree UP-137 of 19 August 2025 and Resolution No. 738 of 24 November 2025, national legislation database",
+     "Decree UP-137 of 19 August 2025 and Resolution No. 738 of 24 November 2025 (Annex 1, paras 3, 11, 14, 19, 22; Annex 3), national legislation database",
      "https://lex.uz"
     ]
    ],
@@ -4122,6 +4224,15 @@ window.ELIXUS = {
       "No products"
      ],
      0
+    ],
+    [
+     "How many days does the reliance route take under Resolution No. 738?",
+     [
+      "210 days",
+      "60 days",
+      "5 years"
+     ],
+     1
     ]
    ]
   },
@@ -6523,33 +6634,33 @@ window.ELIXUS = {
   "Publications": "Publication plan"
  },
  "collect": {
-  "intro": "A step-by-step path for gathering the documents of a registration dossier: what to ask the manufacturer for, who provides each document, and what to check before you submit. It follows the international CTD structure (ICH M4), so it works for any country. Notes marked Uzbekistan come from Decree UP-137 and Resolution No. 738; always check the agency's current list before you submit.",
+  "intro": "A step-by-step path for gathering the documents of a registration dossier in Uzbekistan: what to ask the manufacturer for, who provides each document, and what to check before you submit. It follows Cabinet of Ministers Resolution No. 738 of 24 November 2025 (Regulation on state registration of medicines, Annex 1) and its document list (Annex 3 to that Regulation), which uses the international CTD structure (ICH M4). Numbers like 1.10 are the item numbers in that list.",
   "routes": [
    [
     "full",
-    "Full registration",
-    "A new product or one not approved by a reference authority. The full CTD (Modules 1 to 5) is needed."
+    "General route: original medicine",
+    "A new medicine, or one not approved by a reference authority. All five parts of the list are needed. Review time: 210 days."
    ],
    [
     "generic",
-    "Generic with bioequivalence",
-    "A copy of a medicine already on the market. Clinical data are replaced by a bioequivalence study; Module 4 and most of Module 5 point to the published literature on the reference medicine."
+    "General route: generic",
+    "A copy of a medicine already on the market. Parts 1 to 3 of the list, plus bioequivalence reports against the reference (original) medicine. Review time: 210 days."
    ],
    [
     "reliance",
-    "Reliance registration",
-    "The product is already approved by a reference authority. In Uzbekistan, possible from 1 October 2025 under Decree UP-137. You add proof of the reference approval and that the product is the same."
+    "Reliance route (tan olish)",
+    "The medicine is registered by a WHO-Listed Authority or by an authority at WHO Global Benchmarking Tool maturity level 4. The same document list applies (current drug substance master files excepted), but there is no laboratory testing, no national GMP certificate is needed, and only one consumer pack is sent as a sample. Review time: 60 days."
    ]
   ],
   "steps": [
    {
     "t": "Plan the route and the list",
-    "why": "Most delays come from asking for documents late or asking for the wrong ones. One list at the start, agreed with the manufacturer, saves weeks.",
+    "why": "Most delays come from asking for documents late or asking for the wrong ones. The Centre may not ask for documents that are not on its list (Regulation, para 14), so the list below is the whole job.",
     "do": [
      "Choose the route above and write it in the regulatory strategy",
-     "Download the agency's current document list and form for that route",
+     "Check whether the medicine qualifies for priority review: no registered analogue in Uzbekistan, orphan medicine, high demand named by the Ministry of Health, or first generic of an original (para 9)",
      "Set a target date for each document, working back from your submission date",
-     "Name one contact person at the manufacturer for each module (regulatory, quality, clinical)"
+     "Name one contact person at the manufacturer for each part (regulatory, quality, clinical, pharmacovigilance)"
     ],
     "docs": [
      [
@@ -6562,149 +6673,183 @@ window.ELIXUS = {
    },
    {
     "t": "Send the manufacturer one clear request",
-    "why": "Manufacturers often use different names for the same document. Name each document by its CTD place and its international name, not only the local name.",
+    "why": "Manufacturers often use different names for the same document. Name each document by its item number and its international name, not only the local name.",
     "do": [
      "Send the request list below (use Copy request list)",
-     "Use the document name translator for names that differ",
+     "Use the document name translator for names that differ, for example 'корхона фармакопея мақоласи' (company pharmacopoeial monograph)",
      "Ask which documents already exist and which must be prepared, and by when",
-     "Ask for the commercial-scale process, not the development one"
+     "Ask for the commercial-scale process and site, not the development one"
     ],
     "docs": []
    },
    {
-    "t": "Administrative documents (Module 1)",
-    "why": "These are country-specific and often the last to arrive because they need signatures, stamps or legalisation.",
+    "t": "General documents (part 1 of the list)",
+    "why": "These are country-specific and often the last to arrive, because some need the Uzbek language, apostille or consular legalisation.",
     "do": [
-     "Check the expiry date of every certificate and licence when it arrives. Do not accept an expired document.",
-     "If a document expires before the registration is likely to end, ask the manufacturer now to send the renewed document as soon as it is issued. Registration takes months, and a document valid today can expire before the final stage. (From practice)",
-     "Check names and addresses of holder and sites are spelled the same everywhere",
-     "Ask early for any document that needs notarisation or legalisation"
+     "Check the expiry date of every certificate and licence when it arrives. Do not accept an expired document. (From practice)",
+     "If a document will expire before registration is likely to end, ask the manufacturer now to send the renewed one as soon as it is issued. A document valid today can expire before the final stage. (From practice)",
+     "Foreign official documents in items 1.3 and 1.10 must carry an apostille or consular legalisation (para 14)",
+     "Items 1.4, 1.6 and 1.8 must be in Uzbek (other languages may be added); items 1.5, 1.9, 1.11, 1.13 and 1.14 may be in English or Russian",
+     "Check names and addresses of holder and sites are spelled the same everywhere"
     ],
     "docs": [
      [
-      "Application form",
-      "You (signed by the applicant)",
+      "Application and power of attorney",
+      "You (application form in Annex 5); holder signs the power of attorney",
       "all",
-      ""
+      "1.1. Power of attorney only if a representative applies"
      ],
      [
-      "Letter of authorisation / power of attorney",
-      "Manufacturer or holder",
+      "Proof of fee payment",
+      "You",
       "all",
-      "Lets you act for the holder in the country"
+      "1.2. Fee set by the Ministry of Health; not refunded if the application is withdrawn or refused"
      ],
      [
-      "GMP certificate",
-      "Manufacturer (issued by its regulator)",
+      "Registration certificate",
+      "Holder (issued by the foreign authority)",
       "all",
-      "Uzbekistan: national GMP certificate required from 1 January 2026, with exemptions for reliance and WHO-prequalified products"
-     ],
-     [
-      "Manufacturing licence",
-      "Manufacturer",
-      "all",
-      ""
+      "1.3. Registration certificate from the foreign authority and/or a CPP in WHO format. If the CPP says the medicine is not registered in the country of manufacture, add a notarised or apostilled certificate from another country. For reliance, this is the proof of approval by the reference authority."
      ],
      [
       "Certificate of pharmaceutical product (CPP)",
-      "Holder (issued by the authority of the exporting country)",
+      "Holder (issued by the exporting country's authority)",
       "all",
-      "WHO certification scheme format"
+      "1.3. Apostille or consular legalisation"
      ],
      [
-      "Reference approval and assessment report",
-      "Holder",
-      "reliance",
-      "Proof that a reference authority approved the product, and its assessment report"
+      "General description in Uzbek",
+      "Holder; you translate",
+      "all",
+      "1.4. Use, status in other countries (including any suspension) and known side effects"
      ],
      [
-      "Sameness declaration",
-      "Holder",
-      "reliance",
-      "States the product is identical to the one the reference authority approved (formula, sites, specifications)"
+      "Prion (TSE) statement",
+      "Manufacturer",
+      "all",
+      "1.5. For any substance of animal origin"
+     ],
+     [
+      "Labelling",
+      "Holder; you check the Uzbek text",
+      "all",
+      "1.6 and 1.7. Primary, secondary and intermediate pack texts in Uzbek, plus colour mock-ups. For reliance, the pack may be in the language made for another country."
      ],
      [
       "SmPC and patient leaflet",
       "Holder; you check and translate",
       "all",
-      "In the local languages"
+      "1.8. Draft SmPC, instruction for use and leaflet in Uzbek"
      ],
      [
-      "Labelling",
-      "Holder; you check the local text",
+      "SmPC comparison table",
+      "Holder",
+      "generic",
+      "1.8. Generics and biosimilars: table comparing the SmPC with the reference medicine's current SmPC"
+     ],
+     [
+      "Company pharmacopoeial monograph (draft)",
+      "Manufacturer",
       "all",
-      "Mock-ups of carton and blister with local text"
+      "1.9. Draft 'корхона фармакопея мақоласи' with an explanatory note; also a CEP copy if available, and the master file holder's letter agreeing to give the closed part on request"
+     ],
+     [
+      "GMP certificate",
+      "Manufacturer (issued by its regulator)",
+      "all",
+      "1.10. National GMP certificate of Uzbekistan if held; for foreign sites, the GMP certificate and the report of the last inspection. National certificate required at registration and renewal, except reliance and WHO-prequalified products (para 11)."
+     ],
+     [
+      "Manufacturing licence",
+      "Manufacturer",
+      "all",
+      "1.10"
+     ],
+     [
+      "Technology transfer documents",
+      "Technology owner and receiving site",
+      "all",
+      "1.11. Only for technology transfer: quality agreement, transfer programme, owner's report that transfer is complete"
+     ],
+     [
+      "Contract manufacturing agreement",
+      "Holder and local manufacturer",
+      "all",
+      "1.12. Only for contract manufacturing"
+     ],
+     [
+      "GMO statement",
+      "Manufacturer",
+      "all",
+      "1.13. Whether the medicine contains or is derived from genetically modified organisms"
+     ],
+     [
+      "Trademark and design rights",
+      "Holder",
+      "all",
+      "1.15. Patent or certificate for the trade mark and design, a licence agreement, or a conclusion of the intellectual property authority. Checked at the primary review."
      ]
     ]
    },
    {
-    "t": "Quality documents (Module 3 and 2.3)",
+    "t": "Quality documents (parts 2.3 and 3)",
     "why": "The largest part of the dossier, and where most questions come from. It must describe the batches that will be sold, not only the registration batches.",
     "do": [
-     "Check composition, sites and pack in Module 3 match Module 1 and the labels",
-     "Check the stability data cover the shelf life you claim, in the climate zone of the country",
-     "Ask whether the process or label changed since the reference approval or last dossier version",
-     "Ask the manufacturer to declare all impurities and colourants; the expert review checks them for toxicity"
+     "Check composition, sites and pack in part 3 match part 1 and the labels",
+     "Ask the manufacturer to declare all impurities (3.2.S.3.2 and 3.2.P.5.5) and colourants; the expert review checks them for toxicity. (Colourants: from practice)",
+     "If the medicine uses a drug substance from more than one manufacturer, 3.2.S is needed for each of them, and samples made from each (para 14)",
+     "If a CEP (European Pharmacopoeia certificate of suitability) is provided, 3.2.S may be left out; the Centre checks the CEP in the EDQM database",
+     "Check the stability data cover the shelf life you claim",
+     "Ask whether the process or label changed since the last dossier version"
     ],
     "docs": [
      [
       "CTD Module 3 and 2.3",
       "Manufacturer (quality and CMC)",
       "all",
-      "Drug substance (3.2.S), drug product (3.2.P), summary (2.3)"
+      "2.3 quality summary; 3.2.S drug substance; 3.2.P drug product; 3.2.A appendices; 3.2.R regional information. Parts 2 to 5 may be in English or Russian."
      ],
      [
       "Stability report",
       "Manufacturer",
       "all",
-      "Long-term and accelerated data; Uzbekistan sits in climatic zone II per WHO"
-     ],
-     [
-      "Batch record",
-      "Manufacturer",
-      "all",
-      "Often asked for one commercial batch"
-     ],
-     [
-      "Certificates of analysis",
-      "Manufacturer",
-      "all",
-      "For the batches tested and the samples you will submit"
-     ],
-     [
-      "ICH M7 assessment",
-      "Manufacturer",
-      "all",
-      "Mutagenic impurities, including nitrosamines"
+      "3.2.S.7 and 3.2.P.8, including the post-approval stability protocol and commitment"
      ],
      [
       "Declaration of impurities and colourants",
       "Manufacturer",
       "all",
-      "List every impurity and colourant (dye) in the product with its limits. Toxicity of each is assessed. (From practice)"
+      "3.2.S.3.2 and 3.2.P.5.5 impurities; 3.2.P.4 excipients (colourants)"
+     ],
+     [
+      "ICH M7 assessment",
+      "Manufacturer",
+      "all",
+      "Mutagenic impurities, including nitrosamines; part of the impurity discussion"
      ]
     ]
    },
    {
-    "t": "Nonclinical and clinical documents (Modules 4, 5, 2.4 to 2.7)",
+    "t": "Nonclinical and clinical documents (parts 2.4 to 2.7, 4 and 5)",
     "why": "What you need depends most on the route.",
     "do": [
-     "Full route: all study reports and overviews",
-     "Generic route: the bioequivalence study report and a literature-based overview",
-     "Reliance route: ask the agency whether summaries are enough or full reports are needed"
+     "Original medicine: parts 4 and 5 in full, with overviews 2.4 to 2.7",
+     "Generic: parts 1 to 3 plus reports proving bioavailability and bioequivalence against the reference medicine; for BCS class I and III substances a biowaiver report may be accepted",
+     "Reliance: the same documents as for the type of medicine (original or generic)",
+     "If a document does not exist for this medicine, explain why in a justification letter (note to Annex 3)"
     ],
     "docs": [
      [
       "CTD Module 4 and 2.4/2.6",
       "Holder (nonclinical team)",
       "full",
-      ""
+      "Part 4: pharmacology, pharmacokinetics, toxicology"
      ],
      [
       "CTD Module 5 and 2.5/2.7",
       "Holder (clinical team)",
       "full",
-      ""
+      "Part 5, including 5.3.7 case report forms and patient listings"
      ],
      [
       "CSR",
@@ -6716,93 +6861,103 @@ window.ELIXUS = {
       "Bioequivalence study report",
       "Holder (study done by a CRO)",
       "generic",
-      "Uzbekistan: bioequivalence becomes mandatory for generics under UP-137"
+      "Against the reference (original) medicine"
      ],
      [
-      "Clinical overview based on literature",
-      "Holder",
+      "Bioequivalence study file",
+      "Holder and CRO",
       "generic",
-      ""
+      "Approved protocol, approved report, regulator's permission (if any), ethics approval, insurance contract, chromatograms, sponsor–CRO contracts"
      ]
     ]
    },
    {
-    "t": "Safety documents",
-    "why": "Regulators check that safety will be monitored after approval in their country too.",
+    "t": "Pharmacovigilance documents (item 1.14)",
+    "why": "The Centre checks that safety will be monitored in Uzbekistan after approval.",
     "do": [
-     "Check the pharmacovigilance contact for the country is named",
-     "Check the RMP covers local risk minimisation if needed"
+     "Name the person responsible for pharmacovigilance in Uzbekistan: higher medical or pharmaceutical education and a pharmacovigilance certificate",
+     "Prepare the master file and RMP to the national GVP standard, not only the EU format"
     ],
     "docs": [
+     [
+      "Pharmacovigilance system master file",
+      "Holder (pharmacovigilance)",
+      "all",
+      "1.14. Prepared to the national GVP standard"
+     ],
+     [
+      "Responsible person for pharmacovigilance",
+      "Holder",
+      "all",
+      "1.14. Details of the qualified person in Uzbekistan"
+     ],
      [
       "RMP",
       "Holder (pharmacovigilance)",
       "all",
-      ""
+      "1.14. To the national GVP standard"
      ],
      [
       "PSUR/PBRER",
       "Holder",
-      "generic",
-      "Latest report, if the product is already marketed"
-     ],
-     [
-      "Pharmacovigilance system summary",
-      "Holder",
       "all",
-      "Who does pharmacovigilance and where the master file is kept"
+      "1.14. Needed at renewal and for variations"
      ]
     ]
    },
    {
     "t": "Samples and reference standards",
-    "why": "Samples are tested by the agency's laboratory. A common problem: registration samples differ from the batches later sold.",
+    "why": "Samples are tested by the Centre's laboratory. A common problem: registration samples differ from the batches later sold. The Regulation answers this: samples may carry another trade name, but must be made at the site, with the composition, pack and technology in the application (para 16).",
     "do": [
-     "Send samples made by the commercial process, at the commercial site, in the commercial pack",
-     "Include reference standards and the test methods",
-     "Keep the shipping and temperature records"
+     "General route: samples from one industrial batch, enough for three full tests by the draft company monograph, with certificates of analysis and at least 50% of shelf life left",
+     "Reliance: one consumer pack with its certificate of analysis; no laboratory testing",
+     "Deliver samples directly to the Centre, keeping storage and transport conditions, and keep the temperature records"
     ],
     "docs": [
      [
       "Samples of the product",
       "Manufacturer",
       "all",
-      "Quantity set by the agency for the tests"
+      "Para 14(v) and (g)"
      ],
      [
       "Reference standards",
       "Manufacturer",
-      "all",
-      ""
+      "full,generic",
+      "Para 14(d): reference standards of the active substances and of impurities (related substances), control materials, special reagents, test strains, special columns and consumables, with documents on their quality. Not needed for reliance."
      ],
      [
       "Samples of impurities and colourants",
       "Manufacturer",
       "all",
-      "Sometimes requested with the product samples, so the laboratory can test for them. (From practice)"
+      "Impurity standards are in para 14(d); colourant samples are sometimes asked for (from practice)"
      ]
     ]
    },
    {
     "t": "Check before you submit",
-    "why": "A final check prevents most questions and refusals at the first (primary) expert review.",
+    "why": "At the primary review the Centre checks that the file is complete and correctly made. If it is not, you get 45 days to fix it, or the application is refused.",
     "do": [
+     "Each document uploaded separately to the Centre's information system, in the order of Annex 3 (para 15)",
+     "Signed with the electronic signature of the applicant or its representative, who must have higher education in pharmacy, medicine, chemistry or biology (para 15)",
+     "Every document valid on the submission date; note the expiry date of each and follow up any that expire during the review (from practice)",
+     "Apostille or legalisation on items 1.3 and 1.10; Uzbek language where required",
      "Same product name, strength, composition, sites and pack in every document",
-     "Every document still valid on the submission date; list the expiry date of each and follow up on any that will expire during the review",
-     "Every certificate valid; every signature and stamp present",
-     "Translations complete and matching the source",
-     "Page numbering and table of contents follow the CTD",
-     "Version of each document recorded, so you can answer questions quickly"
+     "Foreign certificates must be checkable on the issuing authority's website; if not, the Centre sends an official request, and that time is not counted"
     ],
     "docs": []
    },
    {
-    "t": "Submit and answer questions",
-    "why": "Uzbekistan's Resolution No. 738 sets the stages: application, primary expertise, specialised expertise, decision on clinical trials, GMP check, decision; 210 days in general.",
+    "t": "Submit, answer questions, keep the registration alive",
+    "why": "Stages under the Regulation: primary review (completeness, foreign certificates, intellectual property), then laboratory tests and specialised expert review at the same time, GMP compliance check, decision. Times: 210 days general, 60 days reliance and WHO-prequalified, 45 days drug substances, 30 days pandemic vaccines (para 19).",
     "do": [
-     "Keep a tracker of every question, who answers it and the deadline",
-     "Update the dossier itself, not only the answer",
-     "After approval, keep the dossier current when anything changes (variations)"
+     "Not counted in these times: 45 days to fix primary review findings, 90 days to fix specialised review findings, clinical trials in Uzbekistan if required (up to 1 year generics, 3 years originals), and the GMP assessment",
+     "Answer every finding fully: an incomplete answer to a repeat request leads to refusal",
+     "The certificate (valid 5 years) comes through the information system within 2 working days of the decision, with the approved company monograph, pack and instructions",
+     "Put the medicine on the Uzbek market within 3 years of registration (para 13)",
+     "Report every change to the dossier as a variation; variations are reviewed in at most half the registration time (para 30)",
+     "Apply for renewal within the 9 months before the certificate expires (para 34); without changes to production, renewal has no laboratory testing",
+     "Tell the Centre at once if the medicine is suspended, withdrawn or refused in another country (para 13)"
     ],
     "docs": [
      [
@@ -6813,21 +6968,25 @@ window.ELIXUS = {
      ],
      [
       "Registration certificate",
-      "Issued by the regulator",
+      "Issued by the Centre",
       "all",
-      "Uzbekistan: valid 5 years"
+      "Valid 5 years. Products made while it was valid may be imported and sold for 180 days after it expires (para 28)."
      ],
      [
       "Variation applications",
       "Holder",
       "all",
-      "For every later change to process, sites or labels"
+      "Para 29 to 31"
      ]
     ]
    }
   ],
-  "letter": "Dear [name],\n\nWe are preparing the registration of [product, strength, form] in [country] by the [route] route. We plan to submit on [date]. Please send the documents below by [date], or tell us which ones need more time. Names follow the CTD (ICH M4). Please check the expiry date of every certificate and licence before you send it: we cannot accept expired documents. If a document will expire within the next [months], please send the renewed one as soon as it is issued, because registration can take longer than the remaining validity.",
+  "letter": "Dear [name],\n\nWe are preparing the registration of [product, strength, form] in Uzbekistan by the [route]. We plan to submit on [date]. Please send the documents below by [date], or tell us which ones need more time. Numbers are the items of the document list in Annex 3 to the Regulation approved by Cabinet of Ministers Resolution No. 738 (24 November 2025); parts 2 to 5 follow the CTD (ICH M4) and may be in English or Russian. Please check the expiry date of every certificate and licence before you send it: we cannot accept expired documents. If a document will expire within the next [months], please send the renewed one as soon as it is issued, because registration can take longer than the remaining validity.",
   "src": [
+   [
+    "Cabinet of Ministers Resolution No. 738 of 24 November 2025: Regulation on state registration of medicines (Annex 1) and its document list (Annex 3); copy from the Centre read in full",
+    "https://lex.uz"
+   ],
    [
     "ICH M4: The Common Technical Document",
     "https://www.ich.org/page/ctd"
@@ -6837,12 +6996,8 @@ window.ELIXUS = {
     "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/rss/certification-scheme"
    ],
    [
-    "Decree UP-137 and Resolution No. 738, national legislation database",
-    "https://lex.uz"
-   ],
-   [
-    "WHO stability testing guideline (climatic zones), TRS 1010 Annex 10",
-    "https://www.who.int/publications/m/item/trs1010-annex10"
+    "EDQM certificates of suitability (CEP) database",
+    "https://extranet.edqm.eu/publications/recherches_CEP.shtml"
    ]
   ]
  }
