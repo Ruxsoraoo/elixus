@@ -6575,7 +6575,8 @@ window.ELIXUS = {
     "t": "Administrative documents (Module 1)",
     "why": "These are country-specific and often the last to arrive because they need signatures, stamps or legalisation.",
     "do": [
-     "Check every certificate is valid at the planned submission date and for at least the review period",
+     "Check the expiry date of every certificate and licence when it arrives. Do not accept an expired document.",
+     "If a document expires before the registration is likely to end, ask the manufacturer now to send the renewed document as soon as it is issued. Registration takes months, and a document valid today can expire before the final stage. (From practice)",
      "Check names and addresses of holder and sites are spelled the same everywhere",
      "Ask early for any document that needs notarisation or legalisation"
     ],
@@ -6642,7 +6643,8 @@ window.ELIXUS = {
     "do": [
      "Check composition, sites and pack in Module 3 match Module 1 and the labels",
      "Check the stability data cover the shelf life you claim, in the climate zone of the country",
-     "Ask whether the process or label changed since the reference approval or last dossier version"
+     "Ask whether the process or label changed since the reference approval or last dossier version",
+     "Ask the manufacturer to declare all impurities and colourants; the expert review checks them for toxicity"
     ],
     "docs": [
      [
@@ -6674,6 +6676,12 @@ window.ELIXUS = {
       "Manufacturer",
       "all",
       "Mutagenic impurities, including nitrosamines"
+     ],
+     [
+      "Declaration of impurities and colourants",
+      "Manufacturer",
+      "all",
+      "List every impurity and colourant (dye) in the product with its limits. Toxicity of each is assessed. (From practice)"
      ]
     ]
    },
@@ -6766,6 +6774,12 @@ window.ELIXUS = {
       "Manufacturer",
       "all",
       ""
+     ],
+     [
+      "Samples of impurities and colourants",
+      "Manufacturer",
+      "all",
+      "Sometimes requested with the product samples, so the laboratory can test for them. (From practice)"
      ]
     ]
    },
@@ -6774,6 +6788,7 @@ window.ELIXUS = {
     "why": "A final check prevents most questions and refusals at the first (primary) expert review.",
     "do": [
      "Same product name, strength, composition, sites and pack in every document",
+     "Every document still valid on the submission date; list the expiry date of each and follow up on any that will expire during the review",
      "Every certificate valid; every signature and stamp present",
      "Translations complete and matching the source",
      "Page numbering and table of contents follow the CTD",
@@ -6811,7 +6826,7 @@ window.ELIXUS = {
     ]
    }
   ],
-  "letter": "Dear [name],\n\nWe are preparing the registration of [product, strength, form] in [country] by the [route] route. We plan to submit on [date]. Please send the documents below by [date], or tell us which ones need more time. Names follow the CTD (ICH M4).",
+  "letter": "Dear [name],\n\nWe are preparing the registration of [product, strength, form] in [country] by the [route] route. We plan to submit on [date]. Please send the documents below by [date], or tell us which ones need more time. Names follow the CTD (ICH M4). Please check the expiry date of every certificate and licence before you send it: we cannot accept expired documents. If a document will expire within the next [months], please send the renewed one as soon as it is issued, because registration can take longer than the remaining validity.",
   "src": [
    [
     "ICH M4: The Common Technical Document",
