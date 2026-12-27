@@ -4717,5 +4717,520 @@ window.ELIXUS = {
     ]
    ]
   }
+ },
+ "docprofiles": {
+  "Target product profile": {
+   "what": "A short planning document that describes the medicine the team wants to end up with: indication, patients, dose form, key efficacy and safety targets, and how it should compare with current treatment.",
+   "when": "Written at the start of R&D and updated at each development decision. Used to choose candidates, design trials and later to draft the SmPC.",
+   "who": [
+    "Prepared by the R&D project team with clinical, regulatory and commercial input",
+    "Approved by the company's development committee",
+    "Can be shared with regulators at scientific advice meetings"
+   ],
+   "contents": [
+    "Indication and target population",
+    "Dose form, route and dosing schedule",
+    "Target efficacy (minimum and ideal)",
+    "Acceptable safety profile",
+    "Storage and shelf life targets",
+    "Comparison with standard of care"
+   ],
+   "rules": [
+    "No mandatory format; FDA has published a TPP template as guidance"
+   ],
+   "mistakes": [
+    "Only an 'ideal' column, so no one knows the minimum acceptable product",
+    "Not updated after trial results change the picture"
+   ],
+   "sample": "TARGET PRODUCT PROFILE: Exampril 10 mg tablets (illustrative)\nVersion 2.0 · 15 March 2027\n\nAttribute        | Minimum acceptable            | Ideal\n-----------------|-------------------------------|------------------------------\nIndication       | Essential hypertension, adults | + patients with diabetes\nDose form        | Film-coated tablet, once daily | Same, fixed-dose combination\nEfficacy         | SBP -8 mmHg vs placebo, wk 12  | SBP -12 mmHg vs placebo\nSafety           | No worse than ACE inhibitors   | Less cough than ACE inhibitors\nShelf life       | 24 months, store below 25 °C   | 36 months, store below 30 °C"
+  },
+  "Protocol": {
+   "what": "The plan of a clinical trial: why it is done, who can take part, what is given, what is measured, and how the results will be analysed.",
+   "when": "Written before the trial and approved before the first patient is enrolled. Every amendment is approved again. Used by investigators daily and by inspectors to check the trial was run as planned.",
+   "who": [
+    "Prepared by the sponsor (clinical, medical writing, statistics)",
+    "Signed by the sponsor and the principal investigator",
+    "Approved by the ethics committee and the regulator (part of the trial application)"
+   ],
+   "contents": [
+    "Background and rationale",
+    "Objectives and endpoints",
+    "Design (randomisation, blinding, comparator)",
+    "Inclusion and exclusion criteria",
+    "Treatments and schedule of assessments",
+    "Safety reporting",
+    "Statistics and sample size",
+    "Ethics, consent, data handling"
+   ],
+   "rules": [
+    "ICH E6 Good Clinical Practice",
+    "ICH E9 statistical principles",
+    "SPIRIT checklist for protocol content"
+   ],
+   "mistakes": [
+    "Endpoints defined differently in different sections",
+    "Inclusion criteria that exclude the real patient population",
+    "Schedule of assessments too heavy for sites to follow"
+   ],
+   "sample": "CLINICAL TRIAL PROTOCOL EXA-301 (illustrative)\nA randomised, double-blind, placebo-controlled Phase III study of Exampril 10 mg in adults with essential hypertension\n\n1. Objectives\n   Primary: change in seated systolic blood pressure (SBP) from baseline to week 12\n2. Design: 2 arms, 1:1, 12 weeks, 40 sites\n3. Key inclusion: age 18–75; seated SBP 140–179 mmHg\n4. Key exclusion: secondary hypertension; eGFR < 30 mL/min\n5. Sample size: 600 patients (90% power to detect 6 mmHg difference)\n6. Safety: serious adverse events reported to sponsor within 24 hours"
+  },
+  "Informed consent form": {
+   "what": "The document that explains a trial to a possible participant in plain language and records that they agree, freely, to take part.",
+   "when": "Given and discussed before any trial procedure. Signed and dated by the participant and the person who explained it. Updated and re-signed if new important information appears.",
+   "who": [
+    "Drafted by the sponsor, adapted by the trial site",
+    "Approved by the ethics committee before use",
+    "Signed by the participant (or legal representative) and the investigator"
+   ],
+   "contents": [
+    "Purpose of the trial and that it is research",
+    "What will happen and how long it takes",
+    "Possible risks and benefits",
+    "Alternatives to taking part",
+    "Right to refuse or withdraw at any time",
+    "Confidentiality and data use",
+    "Compensation and contacts"
+   ],
+   "rules": [
+    "ICH E6 Good Clinical Practice",
+    "Declaration of Helsinki",
+    "National clinical trial law"
+   ],
+   "mistakes": [
+    "Written for doctors, not for patients",
+    "Old version used after an amendment",
+    "Missing date or signature of the person who took consent"
+   ],
+   "sample": "PARTICIPANT INFORMATION AND CONSENT (illustrative)\nStudy EXA-301 · Version 3.0, 2 May 2027\n\nWhy is this study being done?\nWe want to find out if a new medicine, Exampril, lowers blood pressure better than a dummy tablet (placebo).\n\nWhat will happen to me?\nYou will take one tablet a day for 12 weeks and visit the clinic 6 times...\n\nDo I have to take part?\nNo. You can say no or stop at any time without giving a reason. Your usual care will not change.\n\nI agree to take part:  Name ______  Signature ______  Date ______\nPerson taking consent: Name ______  Signature ______  Date ______"
+  },
+  "Investigator's Brochure": {
+   "what": "A summary of everything known about an investigational medicine (chemistry, nonclinical and clinical data) that investigators need to run the trial safely.",
+   "when": "Provided to investigators before a trial starts and updated at least once a year. The reference safety information in it decides which reactions are 'expected'.",
+   "who": [
+    "Prepared by the sponsor",
+    "Reviewed with each update by sponsor medical and safety staff",
+    "Sent to investigators, ethics committees and regulators"
+   ],
+   "contents": [
+    "Physical, chemical and pharmaceutical properties",
+    "Nonclinical studies",
+    "Effects in humans so far",
+    "Reference safety information",
+    "Guidance for the investigator"
+   ],
+   "rules": [
+    "ICH E6 Good Clinical Practice"
+   ],
+   "mistakes": [
+    "Reference safety information not updated, so new reactions are misclassified",
+    "Too long to be useful at the site"
+   ],
+   "sample": "INVESTIGATOR'S BROCHURE: Exampril (illustrative)\nEdition 5 · Data cut-off 31 December 2026\n\n1. Summary\n2. Physical, chemical and pharmaceutical properties\n3. Nonclinical studies: pharmacology, pharmacokinetics, toxicology\n4. Effects in humans: 3 Phase I and 2 Phase II studies, 412 subjects exposed\n5. Reference safety information: expected adverse reactions are dizziness, headache, hyperkalaemia\n6. Guidance for the investigator"
+  },
+  "CSR": {
+   "what": "The clinical study report: the full scientific report of one completed trial, with methods, results, tables and listings.",
+   "when": "Written after the trial database is locked. Placed in CTD Module 5 and used to write the clinical overview and summaries. Inspectors compare it with site records.",
+   "who": [
+    "Prepared by the sponsor's medical writers and statisticians",
+    "Signed off by the sponsor's responsible medical officer",
+    "Submitted to regulators"
+   ],
+   "contents": [
+    "Synopsis",
+    "Ethics and investigators",
+    "Study objectives and design",
+    "Study patients and disposition",
+    "Efficacy evaluation",
+    "Safety evaluation",
+    "Discussion and conclusions",
+    "Tables, figures and listings; appendices"
+   ],
+   "rules": [
+    "ICH E3 Structure and content of clinical study reports"
+   ],
+   "mistakes": [
+    "Results in text do not match the tables",
+    "Protocol deviations not discussed",
+    "Synopsis claims more than the results show"
+   ],
+   "sample": "CLINICAL STUDY REPORT EXA-301 (illustrative)\n\nSYNOPSIS\nTitle: Phase III study of Exampril 10 mg in essential hypertension\nPatients: 612 randomised (306 Exampril, 306 placebo); 571 completed\nPrimary result: change in seated SBP at week 12: -11.2 mmHg vs -3.1 mmHg (difference -8.1 mmHg, 95% CI -9.9 to -6.3; p<0.001)\nSafety: dizziness 6.2% vs 2.9%; no new safety signals\nConclusion: Exampril 10 mg lowered blood pressure more than placebo and was well tolerated."
+  },
+  "CTD (Modules 1 to 5)": {
+   "what": "The complete registration dossier in the Common Technical Document format: regional documents, summaries, quality, nonclinical and clinical data.",
+   "when": "Submitted to apply for a marketing authorisation, and kept up to date for the whole life of the product through variations and renewals.",
+   "who": [
+    "Compiled by regulatory affairs from many departments' documents",
+    "Submitted by the applicant or marketing authorisation holder",
+    "Reviewed by the regulator's experts"
+   ],
+   "contents": [
+    "Module 1: forms, product information, local documents",
+    "Module 2: overviews and summaries (2.3 to 2.7)",
+    "Module 3: quality",
+    "Module 4: nonclinical study reports",
+    "Module 5: clinical study reports"
+   ],
+   "rules": [
+    "ICH M4 (CTD) and ICH eCTD specifications",
+    "National registration rules (in Uzbekistan, Resolution No. 738)"
+   ],
+   "mistakes": [
+    "Module 2 copied from old versions and no longer matching Module 3",
+    "Local document names not matched to CTD sections (see the name translator)",
+    "Missing translations or certifications in Module 1"
+   ],
+   "sample": "DOSSIER TABLE OF CONTENTS (illustrative)\nModule 1  Administrative information (country-specific)\n  1.1  Cover letter, application form\n  1.3  SmPC, leaflet, labelling mock-ups\nModule 2  Summaries\n  2.3  Quality overall summary\n  2.4 / 2.5  Nonclinical and clinical overviews\nModule 3  Quality\n  3.2.S  Drug substance   3.2.P  Drug product\nModule 4  Nonclinical study reports\nModule 5  Clinical study reports"
+  },
+  "CTD Module 3 and 2.3": {
+   "what": "The quality part of the dossier (Module 3) and its summary (2.3): how the active substance and the product are made, controlled and kept stable.",
+   "when": "Part of every new application; updated by a variation whenever manufacturing, specifications, suppliers or packaging change.",
+   "who": [
+    "Prepared by the manufacturer's CMC and quality teams",
+    "Compiled by regulatory affairs",
+    "Reviewed by the regulator's quality assessors"
+   ],
+   "contents": [
+    "3.2.S drug substance: manufacture, characterisation, specifications, stability",
+    "3.2.P drug product: composition, development, manufacture, controls, packaging, stability",
+    "2.3 quality overall summary"
+   ],
+   "rules": [
+    "ICH M4Q",
+    "ICH Q1A (stability), Q3A/Q3B (impurities), Q6A (specifications), Q8 to Q12"
+   ],
+   "mistakes": [
+    "Specification in 3.2.P.5 differs from the one used for release",
+    "Process description too vague to inspect",
+    "Changes made at the site but not reflected here"
+   ],
+   "sample": "3.2.P.5.1 SPECIFICATION: Exampril 10 mg film-coated tablets (illustrative)\n\nTest                 | Method        | Release limit          | Shelf-life limit\n---------------------|---------------|------------------------|------------------\nAppearance           | Visual        | White, round, 'E10'    | Same\nIdentity (HPLC)      | AM-012        | Retention time matches | Same\nAssay                | AM-012        | 95.0–105.0%            | 90.0–110.0%\nTotal impurities     | AM-013        | ≤ 1.0%                 | ≤ 2.0%\nDissolution (30 min) | Ph. Eur. 2.9.3| Q = 80%                | Q = 80%"
+  },
+  "SmPC and patient leaflet": {
+   "what": "The approved product information: the SmPC for health professionals and the patient leaflet in plain language.",
+   "when": "Approved with the marketing authorisation and updated by variation for every new safety or use information. All promotion and the pack must agree with it.",
+   "who": [
+    "Drafted by regulatory affairs and medical writers",
+    "Approved by the regulator",
+    "Read by prescribers, pharmacists and patients"
+   ],
+   "contents": [
+    "Name, composition, form",
+    "Indications, dose, contraindications, warnings, interactions, pregnancy, side effects, overdose",
+    "Pharmacological and pharmaceutical properties",
+    "Leaflet: what it is for, before you take it, how to take it, side effects, storage"
+   ],
+   "rules": [
+    "EU SmPC guideline and QRD templates",
+    "Directive 2001/83/EC (leaflet user testing, Article 59(3))",
+    "National labelling rules"
+   ],
+   "mistakes": [
+    "Leaflet not updated at the same time as the SmPC",
+    "Translations that change the meaning of warnings",
+    "Old text on the pack after approval of a change"
+   ],
+   "sample": "SUMMARY OF PRODUCT CHARACTERISTICS (excerpt, illustrative)\n\n4.1 Therapeutic indications\nExampril is indicated for the treatment of essential hypertension in adults.\n\n4.2 Posology\nThe recommended dose is 10 mg once daily...\n\n4.3 Contraindications\nHypersensitivity to the active substance; second and third trimesters of pregnancy.\n\n4.8 Undesirable effects\nCommon (≥1/100 to <1/10): dizziness, headache."
+  },
+  "Variation applications": {
+   "what": "An application to change an approved marketing authorisation: a new site, a new supplier, a changed specification, new safety text, and so on.",
+   "when": "Filed before (or for minor changes, shortly after) a change is implemented, in every country where the product is registered.",
+   "who": [
+    "Prepared by regulatory affairs with the department making the change",
+    "Submitted by the marketing authorisation holder",
+    "Approved or acknowledged by the regulator"
+   ],
+   "contents": [
+    "Application form and classification of the change",
+    "Present and proposed text side by side",
+    "Supporting data (for example stability or validation)",
+    "Updated CTD sections"
+   ],
+   "rules": [
+    "EU Variations Regulation (EC) No 1234/2008 and its classification guideline",
+    "ICH Q12 (lifecycle management)",
+    "National variation rules"
+   ],
+   "mistakes": [
+    "Change implemented in the factory before approval",
+    "One country forgotten in a multi-country change",
+    "Wrong variation type chosen, causing rejection"
+   ],
+   "sample": "VARIATION APPLICATION (illustrative)\nProduct: Exampril 10 mg tablets · Registration no. UZ-0000-27\nType of change: addition of a secondary packaging site (minor)\n\nPresent: Secondary packaging: Site A, City X\nProposed: Secondary packaging: Site A, City X, or Site B, City Y\n\nSupporting documents: GMP certificate of Site B; updated 3.2.P.3.1; revised labelling mock-ups\nPlanned implementation: after approval"
+  },
+  "GMP certificate": {
+   "what": "An official certificate that a manufacturing site complies with Good Manufacturing Practice, issued after an inspection.",
+   "when": "Needed for registration, variations that add a site, import and, in Uzbekistan, the national GMP requirement from 1 January 2026.",
+   "who": [
+    "Issued by the inspecting authority",
+    "Held by the manufacturer",
+    "Submitted by the applicant in Module 1"
+   ],
+   "contents": [
+    "Name and address of the site",
+    "Products or dosage forms covered",
+    "Date of inspection and validity",
+    "Issuing authority and signature"
+   ],
+   "rules": [
+    "WHO GMP; EU GMP (EudraLex Volume 4); PIC/S",
+    "Decree UP-137 (Uzbekistan national GMP certificate)"
+   ],
+   "mistakes": [
+    "Certificate expired by the time of review",
+    "Certificate does not cover the dosage form registered",
+    "Submitted without required legalisation"
+   ],
+   "sample": "GMP CERTIFICATE (illustrative layout)\nCertificate no.: GMP-0000/2027\nManufacturer: Example Pharma LLC, 1 Industrial Street, City Y\nThe site was inspected on 10–12 February 2027 and complies with Good Manufacturing Practice for:\n  - Film-coated tablets (non-sterile)\n  - Primary and secondary packaging\nValid until: 12 February 2030\nIssued by: [Authority], [signature, stamp]"
+  },
+  "Batch record": {
+   "what": "The complete record of how one batch was made: materials used, each step, checks, deviations and the final release.",
+   "when": "Filled in during manufacture, reviewed before release, and kept for inspection, complaints and recalls.",
+   "who": [
+    "Prepared as a master record by production and quality",
+    "Completed by operators during manufacture",
+    "Reviewed by quality; the batch is certified by the Qualified Person (in the EU) or the authorised person"
+   ],
+   "contents": [
+    "Product, batch number, batch size",
+    "Materials with lot numbers and quantities",
+    "Each step with time, equipment and operator signature",
+    "In-process controls and results",
+    "Yield, deviations, labelling and release decision"
+   ],
+   "rules": [
+    "WHO GMP; EU GMP Chapter 4 (documentation)",
+    "Data integrity (ALCOA+) principles"
+   ],
+   "mistakes": [
+    "Entries written after the event",
+    "Corrections without signature and reason",
+    "Deviations noted but not investigated"
+   ],
+   "sample": "BATCH MANUFACTURING RECORD (excerpt, illustrative)\nProduct: Exampril 10 mg tablets · Batch: EX27-014 · Size: 500,000 tablets\n\nStep 4  Blending  Equipment: Blender BL-02  Time: 12 min (limit 10–15)\n        Done by: A.K. 09:42   Checked by: S.T. 09:45\nStep 6  Compression  Weight check every 30 min: 201, 199, 202 mg (limit 190–210 mg)\nDeviation: none   Yield: 98.6% (limit ≥ 97%)\nQuality review: approved · Release: certified by QP on 21.04.2027"
+  },
+  "Stability report": {
+   "what": "The report of stability studies that shows how the product changes over time under set conditions, and supports the shelf life and storage statement.",
+   "when": "Produced during development, updated as long-term data come in, and continued after approval (ongoing stability).",
+   "who": [
+    "Prepared by the manufacturer's quality control or development laboratory",
+    "Reviewed by quality assurance",
+    "Submitted in CTD 3.2.S.7 and 3.2.P.8"
+   ],
+   "contents": [
+    "Batches tested and their packaging",
+    "Storage conditions and time points",
+    "Results against the specification",
+    "Statistical evaluation",
+    "Proposed shelf life and storage conditions"
+   ],
+   "rules": [
+    "ICH Q1A(R2) to Q1E",
+    "WHO stability guidance for climatic zones"
+   ],
+   "mistakes": [
+    "Conditions do not match the climatic zone of the market",
+    "Too few time points to support the shelf life claimed",
+    "Out-of-trend results not discussed"
+   ],
+   "sample": "STABILITY SUMMARY (illustrative)\nProduct: Exampril 10 mg · Batches: 3 pilot batches · Pack: PVC/Alu blister\nCondition: 30 °C / 65% RH (long term)\n\nTime (months)   0      3      6      9      12\nAssay (%)      100.2   99.8   99.5   99.1   98.7   (limit 90–110)\nImpurities (%)  0.12   0.18   0.25   0.31   0.38   (limit ≤ 2.0)\nConclusion: data support a shelf life of 24 months, 'Do not store above 30 °C'."
+  },
+  "ICSR": {
+   "what": "An individual case safety report: one report of a suspected adverse reaction in one patient.",
+   "when": "Created whenever a company or authority receives information about a suspected reaction. Serious cases are sent to the regulator within 15 days in the EU; non-serious ones within 90 days.",
+   "who": [
+    "Reported by health professionals or patients",
+    "Processed by the company's pharmacovigilance team (coding, assessment, follow-up)",
+    "Submitted to the regulator's database"
+   ],
+   "contents": [
+    "Patient (initials, age, sex)",
+    "Reporter",
+    "Suspect and other medicines",
+    "Reaction, dates and outcome",
+    "Seriousness and causality assessment",
+    "Narrative"
+   ],
+   "rules": [
+    "ICH E2D and E2B(R3) (electronic format)",
+    "EU GVP Module VI",
+    "National pharmacovigilance rules"
+   ],
+   "mistakes": [
+    "Missing one of the four minimum elements and no follow-up",
+    "Seriousness not assessed",
+    "Late submission"
+   ],
+   "sample": "ICSR NARRATIVE (illustrative)\nA 68-year-old female patient started Exampril 10 mg once daily on 03.05.2027 for hypertension. On 06.05.2027 she fainted at home and was admitted to hospital overnight. Blood pressure on admission 92/58 mmHg. Exampril was stopped; she recovered on 07.05.2027.\nSeriousness: hospitalisation\nCausality (reporter): possible\nReporter: community pharmacist"
+  },
+  "PSUR/PBRER": {
+   "what": "A periodic report that evaluates the benefit-risk balance of a medicine after approval, using all new data from a set period.",
+   "when": "Submitted at intervals set by the regulator (for example every 6 months at first, then yearly, then every 3 years).",
+   "who": [
+    "Prepared by the marketing authorisation holder's pharmacovigilance team",
+    "Signed by the qualified person for pharmacovigilance",
+    "Assessed by the regulator (in the EU, PRAC)"
+   ],
+   "contents": [
+    "Exposure and use",
+    "New safety information and signals",
+    "Evaluation of risks",
+    "Benefit evaluation",
+    "Integrated benefit-risk analysis",
+    "Conclusions and actions"
+   ],
+   "rules": [
+    "ICH E2C(R2)",
+    "EU GVP Module VII"
+   ],
+   "mistakes": [
+    "Lists cases without evaluation",
+    "Conclusion not linked to SmPC or RMP changes",
+    "Data lock point and interval inconsistent"
+   ],
+   "sample": "PBRER: Exampril (illustrative)\nInterval: 01.01.2027–30.06.2027 · Data lock point: 30.06.2027\n\nExposure: about 120,000 patient-years\nNew cases: 214 (31 serious)\nSignals: hyperkalaemia in renal impairment, evaluated, already labelled\nBenefit-risk conclusion: remains positive; no change to the SmPC proposed."
+  },
+  "RMP": {
+   "what": "The risk management plan: what is known and unknown about a medicine's safety, and how risks will be studied and reduced.",
+   "when": "Submitted with the application and updated when important new safety information appears.",
+   "who": [
+    "Prepared by the marketing authorisation holder's safety team",
+    "Agreed with the regulator"
+   ],
+   "contents": [
+    "Safety specification: important identified and potential risks, missing information",
+    "Pharmacovigilance plan",
+    "Risk minimisation measures",
+    "Summary for the public"
+   ],
+   "rules": [
+    "ICH E2E",
+    "EU GVP Module V"
+   ],
+   "mistakes": [
+    "Long lists of minor risks instead of the important ones",
+    "Additional measures with no plan to check if they work"
+   ],
+   "sample": "RMP SAFETY SPECIFICATION (excerpt, illustrative)\nImportant identified risks: hyperkalaemia; angioedema\nImportant potential risks: foetal toxicity\nMissing information: use in severe hepatic impairment\nRisk minimisation (routine): SmPC 4.3, 4.4, 4.6; pack size of 28 tablets\nPharmacovigilance (additional): drug utilisation study in pregnancy"
+  },
+  "DHPC letter": {
+   "what": "A direct healthcare professional communication: a letter to doctors and pharmacists about an important new safety issue and what to do.",
+   "when": "Sent when a new risk, restriction or safety-related supply problem needs action in practice.",
+   "who": [
+    "Drafted by the marketing authorisation holder",
+    "Text and distribution list agreed with the regulator",
+    "Sent to the agreed health professionals"
+   ],
+   "contents": [
+    "Summary of the issue and the action needed",
+    "Background",
+    "Advice for health professionals",
+    "How to report side effects",
+    "Company contact"
+   ],
+   "rules": [
+    "EU GVP Module XV (safety communication)"
+   ],
+   "mistakes": [
+    "Key action hidden in the third paragraph",
+    "Sent before the regulator agreed the text"
+   ],
+   "sample": "DIRECT HEALTHCARE PROFESSIONAL COMMUNICATION (illustrative)\nExampril: new contraindication with aliskiren in patients with diabetes\n\nSummary\n- Do not combine Exampril with aliskiren in patients with diabetes or renal impairment.\n- Review patients currently taking both.\n\nBackground: ... \nReporting: report suspected adverse reactions to [national authority]."
+  },
+  "Temperature records": {
+   "what": "Records showing that medicines were kept at the right temperature during storage and transport.",
+   "when": "Made continuously in warehouses, vehicles and fridges; checked at receipt and whenever an excursion happens.",
+   "who": [
+    "Generated by data loggers or recorded by staff",
+    "Reviewed by the distributor's or pharmacy's responsible person"
+   ],
+   "contents": [
+    "Location or shipment",
+    "Readings with date and time",
+    "Allowed range",
+    "Excursions and actions taken"
+   ],
+   "rules": [
+    "WHO Good Distribution Practices; EU GDP guidelines",
+    "GPP (pharmacies)"
+   ],
+   "mistakes": [
+    "Gaps in readings",
+    "Excursions not investigated",
+    "Logger not calibrated"
+   ],
+   "sample": "FRIDGE TEMPERATURE LOG (illustrative)\nPharmacy: Example Pharmacy No. 3 · Fridge F-1 · Range: 2–8 °C\n\nDate        08:00   14:00   20:00   Initials\n05.06.2027   4.1     4.6     4.3     M.R.\n06.06.2027   4.0     9.2*    5.1     M.R.\n* Excursion 9.2 °C: door left open ~20 min; stock quarantined; distributor informed 06.06.2027 14:20"
+  },
+  "Recall procedure": {
+   "what": "The written procedure for removing defective batches from the market quickly and completely.",
+   "when": "Kept ready at all times and tested by mock recalls; used as soon as a recall is decided.",
+   "who": [
+    "Written by the manufacturer's or distributor's quality team",
+    "Approved by quality assurance",
+    "Followed by distribution, regulatory and customer service"
+   ],
+   "contents": [
+    "Who decides and who is informed (including the regulator)",
+    "Recall classes and levels",
+    "Use of distribution records to trace batches",
+    "Communication templates",
+    "Returns, reconciliation and effectiveness checks"
+   ],
+   "rules": [
+    "WHO GMP and GDP; EU GMP Chapter 8",
+    "National recall rules"
+   ],
+   "mistakes": [
+    "Contact lists out of date",
+    "No mock recall done",
+    "Returned quantities not reconciled"
+   ],
+   "sample": "RECALL PROCEDURE SOP-QA-021 (excerpt, illustrative)\n1. Any recall decision is made by the Head of Quality within 24 hours of a confirmed defect.\n2. The regulator is informed before customers are contacted.\n3. Distribution records for the batch are pulled within 4 hours.\n4. Customers are contacted by phone and in writing using Form F-021-1.\n5. Returned stock is quarantined and reconciled against quantities shipped."
+  },
+  "Destruction certificate": {
+   "what": "A certificate that medicines (expired, returned or rejected) were destroyed by a licensed method.",
+   "when": "Issued after destruction and kept as proof that stock left the supply chain safely.",
+   "who": [
+    "Issued by the licensed waste contractor",
+    "Kept by the manufacturer, distributor or pharmacy that sent the stock"
+   ],
+   "contents": [
+    "Products, batches and quantities",
+    "Date and method of destruction (for example high-temperature incineration)",
+    "Contractor's licence number",
+    "Signatures"
+   ],
+   "rules": [
+    "National waste and pharmaceutical rules",
+    "WHO guidelines for safe disposal of unwanted pharmaceuticals"
+   ],
+   "mistakes": [
+    "Quantities do not match the stock list",
+    "Destruction method not stated"
+   ],
+   "sample": "CERTIFICATE OF DESTRUCTION (illustrative)\nNo. D-0000/27 · Date: 14.08.2027\nClient: Example Distributor LLC\nItems: Exampril 10 mg, batch EX25-002, 1,240 packs (expired)\nMethod: high-temperature incineration at licensed facility, licence no. 000\nWitnessed by: [client representative], [contractor representative]"
+  },
+  "Expiry check log": {
+   "what": "A pharmacy or warehouse record of regular checks for expired and near-expiry stock.",
+   "when": "Filled in at set intervals (for example monthly) and used to rotate stock by FEFO and remove expired packs.",
+   "who": [
+    "Completed by pharmacy or warehouse staff",
+    "Reviewed by the pharmacist in charge or responsible person"
+   ],
+   "contents": [
+    "Date and area checked",
+    "Products and batches expiring within a set period",
+    "Action taken (moved to front, returned, quarantined)",
+    "Signature"
+   ],
+   "rules": [
+    "GPP and GDP requirements",
+    "Uzbek GPP standard (O'z DSt 3127:2016) for pharmacies"
+   ],
+   "mistakes": [
+    "Only expired stock recorded, not near-expiry",
+    "Expired packs left on the shelf after the check"
+   ],
+   "sample": "EXPIRY CHECK LOG (illustrative)\nPharmacy: Example Pharmacy No. 3 · Month: June 2027\n\nShelf  Product              Batch    Expiry    Action\nA3     Exampril 10 mg       EX25-11  08/2027   moved to front (FEFO)\nB1     Paracetamol syrup    PS24-07  06/2027   expired, quarantined\nChecked by: N.A. 01.06.2027"
+  }
  }
 };

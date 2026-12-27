@@ -182,11 +182,19 @@ views.documents = () => `<section><h1>Documents</h1><p class="lead">Every docume
   <div class="filters dfil"><input id="dq" type="search" placeholder="Filter by name" aria-label="Filter documents by name">${DIMS.map(([k, n]) => `<select data-f="${k}" aria-label="${n}"><option value="">${n}: all</option>${dimVals(k).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`).join('')}<button type="button" id="dclr">Clear</button></div>
   <p class="note" id="dcount" style="margin:12px 0 6px"></p><div id="dlist"></div>${srcLinks(DM.src)}</section>`;
 
+const docProfile = d => { const P = (D.docprofiles || {})[d.name];
+  if (!P) return `<section class="card"><h2>About this document</h2><p>${esc(DM.purpose[d.purpose])} document${d.secs.length ? `, made in ${d.secs.map(x => esc(SEC[x].name)).join(' and ')}` : ''}. ${d.ctd === 'N' ? 'It is not part of the CTD dossier.' : `It belongs in CTD ${esc(DM.ctd[d.ctd])}.`} Usually prepared by: ${esc(DM.who[d.who])}.</p>${d.links.length ? `<p>It carries information between processes: ${d.links.map(l => `${esc(SHORT(l.a))} → ${esc(SHORT(l.b))} (${esc(l.e.charAt(0).toLowerCase() + l.e.slice(1))})`).join('; ')}.</p>` : ''}<p class="note">A full profile with a sample is planned for this document.</p></section>`;
+  const list = a => `<ul class="pl">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<section class="card"><h2>What it is</h2><p>${esc(P.what)}</p></section>
+  <section class="grid g2"><div class="card"><h2>When and where it is used</h2><p>${esc(P.when)}</p></div><div class="card"><h2>Who prepares, approves and receives it</h2>${list(P.who)}</div></section>
+  <section class="grid g2"><div class="card"><h2>What it contains</h2>${list(P.contents)}</div><div class="card"><h2>Rules that apply</h2>${list(P.rules)}<h2 style="margin-top:16px">Common mistakes</h2>${list(P.mistakes)}</div></section>
+  <section class="card"><span class="tag-ex">Illustrative sample</span><h2 style="margin-top:4px">What it looks like</h2><p class="note" style="margin:4px 0 10px">A shortened example for a fictional product, Exampril 10 mg tablets. Not a real document and not a template to submit as is.</p><pre class="sample">${esc(P.sample)}</pre></section>`; };
 views.doc = k => {
   const d = DOCS.get(k); if (!d) return views.notfound();
   const secs = [...d.sectors];
   const rel = DOCLIST.filter(x => x !== d && (x.name.toLowerCase().includes(d.name.toLowerCase()) || d.name.toLowerCase().includes(x.name.toLowerCase()))).slice(0, 12);
   return `<section><span class="eyebrow">Document</span><h1 style="margin-top:6px">${esc(d.name)}</h1><p class="lead">${secs.length ? `A key document of ${secs.map(s => esc(SHORT(s))).join(', ')}.` : 'Named as the carrier of a link between processes.'} ${d.links.length ? `It carries ${d.links.length} link${d.links.length === 1 ? '' : 's'} between processes.` : ''}</p></section>
+  ${docProfile(d)}
   <section class="card"><h2>How this document is classified</h2><p class="note" style="margin:4px 0 10px">Click a label to see similar documents.${d.check ? ' <span class="lv mid">check</span> these labels still need review.' : ''}</p><div class="dlabs">${docLabels(d)}</div></section>
   <section class="grid g2">
     <div class="card"><h2>Produced in</h2>${secs.length ? secs.map(s => `<div class="link"><span class="str s1">${s}</span><div><a href="#sector/${s}">${esc(N[s])}</a><div class="doc">${esc(D.content[s].plain)}</div></div></div>`).join('') : '<p class="note">Not listed as a key document of any process yet.</p>'}</div>
@@ -479,7 +487,7 @@ function wire(v, arg) {
     const inp = document.getElementById('dq'), sels = [...document.querySelectorAll('.dfil select')];
     let grp = 'section';
     if (arg && arg.includes('=')) { const [k, v] = arg.split('='); const s = sels.find(x => x.dataset.f === k); if (s) { s.value = v; grp = k === 'section' ? 'purpose' : 'section'; } }
-    const item = d => `<a href="#doc/${d.slug}">${esc(d.name)}${d.check ? ' <span class="lv mid">check</span>' : ''} <span class="n">${esc(DM.purpose[d.purpose])} · ${d.ctd === 'N' ? 'not in CTD' : 'CTD M' + d.ctd} · ${esc(DM.who[d.who])}</span></a>`;
+    const item = d => `<a href="#doc/${d.slug}">${esc(d.name)}${(D.docprofiles || {})[d.name] ? ' <span class="lv ok">profile + sample</span>' : ''}${d.check ? ' <span class="lv mid">check</span>' : ''} <span class="n">${esc(DM.purpose[d.purpose])} · ${d.ctd === 'N' ? 'not in CTD' : 'CTD M' + d.ctd} · ${esc(DM.who[d.who])}</span></a>`;
     const draw = () => {
       document.querySelectorAll('#dgrp button').forEach(b => b.classList.toggle('on', b.dataset.g === grp));
       const t = inp.value.trim().toLowerCase(), f = sels.map(s => [s.dataset.f, s.value]).filter(x => x[1]);

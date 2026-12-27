@@ -272,3 +272,5 @@ h3.dgh{margin:18px 0 6px;font-size:1rem}
 .lq button{margin:0 6px 6px 0}
 .mods a{color:inherit}
 #lquiz #ldone{display:inline-block;width:auto;margin-top:0}
+ul.pl{margin:8px 0 0;padding-left:18px}ul.pl li{margin:3px 0}
+pre.sample{white-space:pre-wrap;font-family:var(--f-mono);font-size:.8rem;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:0}
