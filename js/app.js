@@ -1,4 +1,4 @@
-/* Elixus v1: static single-page app, hash routing, no build step. */
+/* Nexilixis v1: static single-page app, hash routing, no build step. */
 (function () {
 'use strict';
 const D = window.ELIXUS;
@@ -63,7 +63,7 @@ const neighbours = id => new Set(L.filter(l => l.a === id || l.b === id).map(l =
 
 /* ---------- views ---------- */
 const howto = (items, ex) => `<details class="howto" open><summary>How to read this</summary><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>${ex ? `<p class="hex"><strong>Example:</strong> ${ex}</p>` : ''}</details>`;
-const EST = 'Link strengths (1 to 3) are Elixus estimates from the process interdependency matrix, not measured data. They will be corrected as practice data come in.';
+const EST = 'Link strengths (1 to 3) are Nexilixis estimates from the process interdependency matrix, not measured data. They will be corrected as practice data come in.';
 function closeMenus(except) { document.querySelectorAll('#nav .grp').forEach(g => { if (g === except) return; g.querySelector('.gbtn').setAttribute('aria-expanded', 'false'); g.querySelector('.menu').hidden = true; }); }
 document.querySelectorAll('#nav .grp').forEach(g => { const b = g.querySelector('.gbtn'), m = g.querySelector('.menu');
   b.addEventListener('click', e => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true'; closeMenus(g); b.setAttribute('aria-expanded', String(!open)); m.hidden = open; if (!open) m.querySelector('a').focus({ preventScroll: true }); });
@@ -84,10 +84,10 @@ const pillars = () => `<section class="grid g3 pillars">
 views.home = () => `
   <section><span class="eyebrow">Pharmaceutical knowledge platform</span>
     <h1 style="margin-top:6px">Where science, regulation and practice meet</h1>
-    <p class="lead">Elixus connects what research has proven, what the rules require, and what really happens at work, for every stage of a medicine's life, from the laboratory to disposal after expiry.</p>
-    <p style="margin-top:16px"><a class="btn primary" href="#sections">Explore the sections</a> <a class="btn" href="#map">Open the lifecycle map</a> <a class="btn" href="#guide">How to use Elixus</a></p></section>
+    <p class="lead">Nexilixis connects what research has proven, what the rules require, and what really happens at work, for every stage of a medicine's life, from the laboratory to disposal after expiry.</p>
+    <p style="margin-top:16px"><a class="btn primary" href="#sections">Explore the sections</a> <a class="btn" href="#map">Open the lifecycle map</a> <a class="btn" href="#guide">How to use Nexilixis</a></p></section>
   ${pillars()}
-  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in ${SECS.length} sections, in the order a medicine passes through them. Tap one to open its page, or <a href="#guide">read how to use Elixus</a>.</p>${chain()}</section>
+  <section class="card"><h2>The life cycle of a medicine</h2><p class="note" style="margin:4px 0 14px">${S.length} processes in ${SECS.length} sections, in the order a medicine passes through them. Tap one to open its page, or <a href="#guide">read how to use Nexilixis</a>.</p>${chain()}</section>
   <section><h2 style="margin-bottom:12px">Sections</h2><div class="grid g4">${SECS.map((x, k) => `<a class="card sec" href="#section/${x[0]}" style="--c:${x[2]}"><span class="eyebrow">${k + 1}</span><h3 style="margin-top:2px">${esc(x[1])}</h3><p>${esc(x[3])}</p></a>`).join('')}</div></section>
   <section class="grid g3">
     <a class="card" href="#map"><span class="eyebrow">Explore</span><h3 style="margin-top:4px">Lifecycle map</h3><p>Click a process to light up what it affects and what affects it, with the document that carries each link.</p></a>
@@ -176,7 +176,7 @@ views.names = () => { const N2 = D.names;
 const caseCard = c => `<article class="card" id="case-${c.id}"><span class="tag-ex">Illustrative case</span><h3 style="margin-top:4px">${esc(c.title)}</h3>
   <ol class="cs">${c.steps.map(x => `<li><a class="chip" href="#sector/${x[0]}">${esc(SHORT(x[0]))}</a><div>${esc(x[1])}<br><span class="note">Document: ${esc(x[2])}</span></div></li>`).join('')}</ol>
   <p><strong>Lesson:</strong> ${esc(c.lesson)}</p><p class="note">Problem: <a href="#problems/${c.problem}">${esc((PROBS.find(p => p.id === c.problem) || {}).title || '')}</a>. Built from typical practice, not a single real case.</p></article>`;
-views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Elixus: the key documents each process produces, and the documents that carry a link from one process to another.</p><p style="margin-top:12px"><a class="btn" href="#collect">How to collect registration documents</a> <a class="btn" href="#names">Document name translator: local name to CTD</a> <a class="btn" href="#library">Library of guidelines and references</a> <a class="btn" href="#standards">Standards and certification: ICH, ISO, GMP</a></p><p class="note" style="margin-top:10px">Each section page also has its own Resources: <a href="#section/rd">R&amp;D</a>, <a href="#section/rg">Regulatory &amp; safety</a> and the others.</p></section>
+views.documents = () => `<section><h1>Documents</h1><p class="lead">Every document named in Nexilixis: the key documents each process produces, and the documents that carry a link from one process to another.</p><p style="margin-top:12px"><a class="btn" href="#collect">How to collect registration documents</a> <a class="btn" href="#names">Document name translator: local name to CTD</a> <a class="btn" href="#library">Library of guidelines and references</a> <a class="btn" href="#standards">Standards and certification: ICH, ISO, GMP</a></p><p class="note" style="margin-top:10px">Each section page also has its own Resources: <a href="#section/rd">R&amp;D</a>, <a href="#section/rg">Regulatory &amp; safety</a> and the others.</p></section>
   <section class="card">${howto(['Every document carries four labels: the <strong>lifecycle section</strong> where it is made, its <strong>purpose</strong>, its place in the <strong>CTD</strong> dossier, and <strong>who prepares it</strong>.', '<strong>Group by</strong> changes the headings. The <strong>filters</strong> can be combined; <strong>Clear</strong> resets them.', 'CTD placement follows ICH M4; documents outside the dossier are “Not part of the CTD”. <span class="lv mid">check</span> marks a label that still needs review.'], 'group by <em>Who prepares it</em> and filter <em>CTD module = Module 3: quality</em> to see what to ask the manufacturer for the quality part of a dossier.')}
   <div class="dtools"><span class="eyebrow">Group by</span><div class="seg" id="dgrp">${DIMS.map(([k, n], i) => `<button type="button" data-g="${k}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div></div>
   <div class="filters dfil"><input id="dq" type="search" placeholder="Filter by name" aria-label="Filter documents by name">${DIMS.map(([k, n]) => `<select data-f="${k}" aria-label="${n}"><option value="">${n}: all</option>${dimVals(k).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`).join('')}<button type="button" id="dclr">Clear</button></div>
@@ -206,7 +206,7 @@ views.doc = k => {
 };
 
 const LIBTYPES = ['All', ...new Set(D.library.map(x => x[0]))];
-views.library = () => `<section><h1>Library</h1><p class="lead">Official guidelines, regulations, standards and databases link straight to the issuing body. Books and articles are listed as references; Elixus does not host copyrighted text.</p></section>
+views.library = () => `<section><h1>Library</h1><p class="lead">Official guidelines, regulations, standards and databases link straight to the issuing body. Books and articles are listed as references; Nexilixis does not host copyrighted text.</p></section>
   <section class="card"><div class="filters" id="lf">
     ${LIBTYPES.map((t, k) => `<button type="button" data-t="${esc(t)}" class="${k ? '' : 'on'}">${esc(t)}</button>`).join('')}
     <select id="lstage" aria-label="Filter by process"><option value="">All processes</option>${S.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('')}</select>
@@ -228,7 +228,7 @@ views.lesson = key => {
   <section class="card lesson"><h2>The lesson</h2>${x.text.map(t => `<p>${esc(t)}</p>`).join('')}</section>
   <section class="card"><span class="tag-ex">Example from practice</span><p style="margin-top:6px">${esc(x.example)}</p></section>
   <section class="grid g2"><div class="card"><h2>Documents in this lesson</h2><p class="note" style="margin:4px 0 8px">Click one for its links and its four labels.</p>${x.docs.map(n => { const d = DOCS.get(slug(n)); return d ? `<div class="ldoc">${docLink(d.name)}<span class="note">${esc(DM.purpose[d.purpose])} · ${d.ctd === 'N' ? 'not in CTD' : 'CTD Module ' + d.ctd} · ${esc(DM.who[d.who])}</span></div>` : ''; }).join('')}${x.docsLink ? '<p style="margin-top:10px"><a href="#documents">Try the four groupings on the Documents page</a></p>' : ''}${/^1-/.test(key) ? '<p style="margin-top:10px"><a href="#collect">Step-by-step: how to collect the registration documents</a></p>' : ''}</div>
-    <div class="card"><h2>See it on Elixus</h2><div style="margin-top:6px">${x.see.map(i => `<a class="chip" href="#sector/${i}">${esc(N[i])}</a>`).join('')}</div>${srcLinks(x.src)}</div></section>
+    <div class="card"><h2>See it on Nexilixis</h2><div style="margin-top:6px">${x.see.map(i => `<a class="chip" href="#sector/${i}">${esc(N[i])}</a>`).join('')}</div>${srcLinks(x.src)}</div></section>
   <section class="card quiz" id="lquiz"><h2>Check yourself</h2>${x.quiz.map((q, qi) => `<div class="lq" data-q="${qi}"><p style="color:var(--ink);margin:12px 0 6px"><strong>${qi + 1}.</strong> ${esc(q[0])}</p>${q[1].map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}<p class="note qfb" aria-live="polite"></p></div>`).join('')}
     <p style="margin-top:16px"><button type="button" id="ldone" class="btn ${done ? '' : 'primary'}">${done ? 'Done ✓ (click to undo)' : 'Mark this module as done'}</button> ${nextKey ? (Ls[nextKey] ? `<a class="btn" href="#lesson/${nextKey}">Next: ${esc(path[2][mi + 1])} →</a>` : '') : '<a class="btn" href="#learn">Back to all paths</a>'}</p></section>
   <p class="note">Lessons are a first draft for review. Check the official text before you rely on it.</p>`;
@@ -256,10 +256,10 @@ views.about = () => {
     ['Connects all sectors', `${S.length} processes, ${L.length} rated links, each with the document that carries it. The lifecycle map shows both directions at a click.`],
     ['Easy to find things', `Global search across processes, steps, ${DOCLIST.length} documents, rules, links and the library.`],
     ['All documentation in one place', 'One library filtered by process and GxP. Official texts link to the issuing body; copyrighted books and articles are cited, not copied.']];
-  return `<section><h1>About Elixus</h1><p class="lead">Elixus (elixir + nexus) is a pharmaceutical knowledge platform whose main goal is to connect science, regulation and practice. Each rule exists because of a problem that science found; each problem at work can be traced to a rule and a process; and every process in a medicine's life is linked to others through its documents.</p></section>
+  return `<section><h1>About Nexilixis</h1><p class="lead">Nexilixis (nexus + elixir) is a pharmaceutical knowledge platform whose main goal is to connect science, regulation and practice. Each rule exists because of a problem that science found; each problem at work can be traced to a rule and a process; and every process in a medicine's life is linked to others through its documents.</p></section>
   <section class="card"><h2>Why connect the three</h2><ul style="margin:10px 0 0;padding-left:18px">
-    <li><strong>Science → regulation.</strong> Most rules were written after a disaster was investigated: the sulfanilamide deaths led to the 1938 US law, thalidomide to proof of efficacy, TGN1412 to new first-in-human rules. Elixus shows the evidence behind each rule.</li>
-    <li><strong>Regulation → practice.</strong> Rules reach people as documents. Elixus shows which document each process produces and which link it carries, so a change in one place is not missed in another.</li>
+    <li><strong>Science → regulation.</strong> Most rules were written after a disaster was investigated: the sulfanilamide deaths led to the 1938 US law, thalidomide to proof of efficacy, TGN1412 to new first-in-human rules. Nexilixis shows the evidence behind each rule.</li>
+    <li><strong>Regulation → practice.</strong> Rules reach people as documents. Nexilixis shows which document each process produces and which link it carries, so a change in one place is not missed in another.</li>
     <li><strong>Practice → science and regulation.</strong> Problems seen at work, such as unreported changes after registration or expired medicines in household waste, are the evidence that rules and research must answer next.</li></ul></section>
   ${pillars()}
   <section class="card"><h2>What version 1 contains</h2><ul style="margin:10px 0 0;padding-left:18px">
@@ -335,7 +335,7 @@ function pastItem(h, sec) {
 function thenNow(H) {
   return `<section class="grid g2 thennow">
     <div class="card"><h2>History</h2><p class="note" style="margin:4px 0 10px">Past problems, the decisions made, and what they changed.</p>${howto(['Each entry is one turning point: the <strong>problem</strong>, <strong>how it was found</strong>, <strong>what was done</strong> and the <strong>result</strong>.', 'Numbered <strong>sources</strong> link to the official page or peer-reviewed article the entry is based on.'])}${H.past.length ? `<ol class="hist">${H.past.map(h => pastItem(h)).join('')}</ol>` : '<p class="note">No entries yet.</p>'}</div>
-    <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">What is still unsolved, possible solutions, and what happens if nothing changes.</p>${howto(['Each block names a problem that is still open, the <strong>possible solutions</strong>, and what happens <strong>if nothing changes</strong>.', 'This part is Elixus analysis based on the history sources and on practice, a draft for review.'])}${H.today.map(t => `<div class="today"><h3>${esc(t[0])}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('')}</div>
+    <div class="card"><h2>Problems today</h2><p class="note" style="margin:4px 0 10px">What is still unsolved, possible solutions, and what happens if nothing changes.</p>${howto(['Each block names a problem that is still open, the <strong>possible solutions</strong>, and what happens <strong>if nothing changes</strong>.', 'This part is Nexilixis analysis based on the history sources and on practice, a draft for review.'])}${H.today.map(t => `<div class="today"><h3>${esc(t[0])}</h3><dl><dt>Possible solutions</dt><dd>${esc(t[1])}</dd><dt>If nothing changes</dt><dd>${esc(t[2])}</dd></dl></div>`).join('')}</div>
   </section><p class="note">History entries cite their sources. ${esc(H.basis || '')}</p>`;
 }
 views.history = () => {
@@ -373,13 +373,13 @@ views.section = sid => {
     <div class="grid g2">
       <div class="card"><h3>Documents</h3><p class="note" style="margin:2px 0 8px">Documents made in this section, grouped by purpose. Click one to see its links and labels. <a href="#documents/section=${sid}">See them by CTD module or by who prepares them</a>.</p>${Object.entries(DM.purpose).map(([pk, pl]) => { const g = DOCLIST.filter(d => d.secs.includes(sid) && d.purpose === pk); return g.length ? `<p class="eyebrow" style="margin:10px 0 4px">${esc(pl)}</p><div>${g.map(d => docLink(d.name)).join('')}</div>` : ''; }).join('')}
         ${sid === 'rg' ? `<p style="margin-top:12px"><a class="btn" href="#collect">How to collect the registration documents</a> <a class="btn" href="#names">Document name translator: local name to CTD</a></p>` : ''}${['rg', 'mf', 'ds', 'el'].includes(sid) ? `<p style="margin-top:10px"><a class="btn" href="#standards">ICH, ISO and GMP certification explained</a></p>` : ''}</div>
-      <div class="card"><h3>Guidelines and references</h3><p class="note" style="margin:2px 0 8px">From the Elixus library. Official texts link to the issuing body.</p>${(() => { const lib = D.library.filter(y => y[3].some(i => x.ids.includes(i))); return lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'; })()}</div>
+      <div class="card"><h3>Guidelines and references</h3><p class="note" style="margin:2px 0 8px">From the Nexilixis library. Official texts link to the issuing body.</p>${(() => { const lib = D.library.filter(y => y[3].some(i => x.ids.includes(i))); return lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'; })()}</div>
     </div>
     <p class="note" style="margin-top:10px"><a href="#documents">All documents</a> · <a href="#library">Full library</a></p></section>
   <section>
     <div class="card"><h2>Linked sections</h2><p class="note" style="margin:4px 0 8px">${outside.length} links connect this section with others.</p><div>${nb.map(n => `<a class="chip" href="#section/${n}">${esc(PHN[n])}</a>`).join('')}</div></div>
   </section>
-  <p class="note">History entries cite their sources. Problems today: Elixus analysis based on those sources and on practice, a draft for review.</p>
+  <p class="note">History entries cite their sources. Problems today: Nexilixis analysis based on those sources and on practice, a draft for review.</p>
   <nav class="pager">${prev ? `<a class="btn" href="#section/${prev[0]}">← ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#section/${next[0]}">${esc(next[1])} →</a>` : ''}</nav>`;
 };
 
@@ -400,7 +400,7 @@ views.problems = sel => {
   <section class="card"><h2>Add a problem</h2><p class="note">These cases come from practice and are a first draft. Each will get a real, anonymised example. Know another problem that crosses departments? It can be added here.</p></section>`;
 };
 
-views.guide = () => `<section><span class="eyebrow">Guide</span><h1 style="margin-top:6px">How to use Elixus</h1><p class="lead">Elixus connects science, regulation and practice for every stage of a medicine's life. Start from the question you have.</p></section>
+views.guide = () => `<section><span class="eyebrow">Guide</span><h1 style="margin-top:6px">How to use Nexilixis</h1><p class="lead">Nexilixis connects science, regulation and practice for every stage of a medicine's life. Start from the question you have.</p></section>
   <section class="grid g3">
     <div class="card"><span class="eyebrow">I want to understand a stage</span><h3 style="margin-top:4px">Start with Sections</h3><p>Open <a href="#sections">Sections</a> and pick one, for example Regulatory &amp; safety. Each section page lists its processes, the problems from practice, the history with sources, and the key documents.</p></div>
     <div class="card"><span class="eyebrow">Something is changing</span><h3 style="margin-top:4px">Use the map or the impact checker</h3><p>On the <a href="#map">Lifecycle map</a>, click the process that changes to see who it affects. Or use the <a href="#practice">impact checker</a> for a list of who must act and which documents to update.</p></div>
@@ -413,15 +413,15 @@ views.guide = () => `<section><span class="eyebrow">Guide</span><h1 style="margi
      ['Process pages', 'Steps, rules (international and Uzbek), documents, links both ways, history, a quiz.', 'Open one from the map or a section. Each Uzbek rule shows its source and the date it was last checked.'],
      ['<a href="#problems">Problems</a>', 'Real problems from practice, with how often they happen and the fix.', 'The table at the top ranks problems by how well they are measured. Each card lists sources.'],
      ['<a href="#history">History</a>', 'Turning points from 1937 to today.', 'Each entry: problem, how it was found, what was done, result, numbered sources.'],
-     ['<a href="#documents">Documents</a> and <a href="#names">name translator</a>', 'Every document named in Elixus, and local names matched to CTD names.', 'Search for a document to see where it is made and which links it carries.'],
+     ['<a href="#documents">Documents</a> and <a href="#names">name translator</a>', 'Every document named in Nexilixis, and local names matched to CTD names.', 'Search for a document to see where it is made and which links it carries.'],
      ['<a href="#library">Library</a>', 'Official guidelines and references.', 'Filter by process or GxP. Links go to the issuing body.'],
      ['<a href="#practice">Practice</a>', 'Impact checker, scenarios, test cases, FEFO self-check, templates.', 'Use these to apply what you read to a real change.'],
      ['<a href="#learn">Learn</a>', 'Short modules in learning paths.', 'Tick a module when you finish it; progress stays in your browser.']].map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div></section>
   <section class="card"><h2>What to trust</h2><ul style="margin:10px 0 0;padding-left:18px">
     <li><strong>History and frequency</strong> cite official sources and peer-reviewed articles. Click the numbered links.</li>
-    <li><strong>Link strengths</strong> on the map and table are Elixus estimates, not measured data.</li>
+    <li><strong>Link strengths</strong> on the map and table are Nexilixis estimates, not measured data.</li>
     <li><strong>Problems today, test cases and Uzbek names</strong> in the translator are drafts for review.</li>
-    <li>Elixus is not regulatory advice. Check the official text before you act.</li></ul></section>`;
+    <li>Nexilixis is not regulatory advice. Check the official text before you act.</li></ul></section>`;
 views.collect = (arg) => { const C = D.collect, r = C.routes.some(x => x[0] === arg) ? arg : 'full', R = C.routes.find(x => x[0] === r), done = store.get('collect-' + r, {});
   const dl = n => { const d = DOCS.get(slug(n)); return d ? `<a href="#doc/${slug(n)}">${esc(n)}</a>` : esc(n); };
   let k = 0, total = 0;
@@ -445,7 +445,7 @@ views.standards = () => { const SR = [['ISO: Certification (ISO does not certify
     <div class="card"><h2>ICH: how a guideline is made and used</h2><p class="note" style="margin:4px 0 8px">ICH is the International Council for Harmonisation. Its guidelines are what most registration rules are built on.</p>${steps([['Steps 1 and 2', 'Experts from regulators and industry draft the guideline and reach consensus; the draft is endorsed for consultation.'], ['Step 3', 'Each region runs a public consultation, and the experts revise the draft.'], ['Step 4', 'The regulatory members of the ICH Assembly adopt the harmonised guideline.'], ['Step 5', 'Each regulator implements it in its own rules, with its own date.']])}<p style="margin-top:10px"><strong>For a company:</strong> there is no 'ICH certificate'. You follow ICH by writing the dossier in CTD format (M4), testing stability as Q1A says, running trials to E6 and reporting safety as E2 says. Regulators check this when they review your dossier or inspect you.</p></div>
     <div class="card"><h2>ISO certification, step by step</h2><p class="note" style="margin:4px 0 8px">ISO does not certify anyone itself. You choose a certification body that is accredited; you can check certificates in the IAF CertSearch database.</p>${steps([['1. Choose the standard', 'For example ISO 9001 (quality) or ISO 13485 (medical devices).'], ['2. Gap analysis', 'Compare what you do today with each clause of the standard.'], ['3. Build the system', 'Write the policy, procedures and forms; train staff; keep records.'], ['4. Run it', 'Use it for a few months so there is evidence to audit.'], ['5. Internal audit and management review', 'Check yourself and fix gaps before the external audit.'], ['6. Stage 1 audit', 'The certification body reviews your documents and readiness.'], ['7. Stage 2 audit', 'A full on-site audit of how the system works in practice. Nonconformities need corrective actions.'], ['8. Certificate', 'Valid 3 years, with surveillance audits every year and a recertification audit at the end.']])}</div>
   </section>
-  <section class="card"><h2>ISO standards that matter in pharma</h2><div class="mxwrap" style="margin-top:8px"><table class="req"><tr><th>Standard</th><th>What it covers</th><th>Where in Elixus</th></tr>
+  <section class="card"><h2>ISO standards that matter in pharma</h2><div class="mxwrap" style="margin-top:8px"><table class="req"><tr><th>Standard</th><th>What it covers</th><th>Where in Nexilixis</th></tr>
     ${[['ISO 9001', 'Quality management system, for any organisation. Common for distributors, packaging and service suppliers.', 'ds', 'Distribution'], ['ISO 13485', 'Quality management for medical devices. In Uzbekistan, required for device conformity certification from 1 July 2027 (UP-137).', 'mf', 'Manufacturing'], ['ISO 14001', 'Environmental management: waste, emissions, pharmaceutical residues.', 'el', 'After expiry'], ['ISO 45001', 'Occupational health and safety, for example handling potent substances.', 'mf', 'Manufacturing'], ['ISO/IEC 17025', 'Competence of testing and calibration laboratories. Labs are accredited, not certified.', 'mf', 'Manufacturing'], ['ISO 15189', 'Medical laboratories (clinical tests). Also accreditation.', 'cl', 'Clinical'], ['ISO/IEC 27001', 'Information security: protects trial, patient and dossier data.', 'rg', 'Regulatory & safety'], ['ISO 14971', 'Risk management for medical devices. Used inside ISO 13485; not certified on its own.', 'mf', 'Manufacturing']].map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><a href="#section/${r[2]}">${r[3]}</a></td></tr>`).join('')}</table></div></section>
   <section class="card"><h2>GMP certification by the regulator, step by step</h2>${steps([['1. Application', 'The manufacturer applies and sends a site master file and a list of products and dosage forms.'], ['2. Document review', 'Inspectors review procedures, validation and recent quality data.'], ['3. Inspection', 'On-site inspection of premises, equipment, documents and people.'], ['4. Findings', 'Deficiencies are graded (critical, major, other); the company replies with corrective and preventive actions.'], ['5. Certificate', 'Issued when the site complies, for the dosage forms inspected. Re-inspection follows at intervals set by the regulator.']])}<p style="margin-top:10px"><strong>In Uzbekistan:</strong> a national GMP certificate is required from 1 January 2026; reliance-route and WHO-prequalified products are exempt. Pharmacies need a GPP certificate, valid 3 years, issued by the GxP Center of the Pharma Agency. See <a href="#doc/gmp-certificate">GMP certificate</a>.</p></section>
   <section class="card"><h2>Sources</h2>${srcLinks(SR)}<p class="note" style="margin-top:6px">A draft for review. Certification rules change; check the current text with the regulator or certification body.</p></section>`; };
@@ -595,7 +595,7 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', standards: 'Standards and certification', collect: 'Collect registration documents', lesson: 'Lesson', guide: 'How to use Elixus', names: 'Document name translator' };
+const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', standards: 'Standards and certification', collect: 'Collect registration documents', lesson: 'Lesson', guide: 'How to use Nexilixis', names: 'Document name translator' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';
@@ -606,7 +606,7 @@ function render() {
   closeMenus();
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.v === nav; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   const t = v === 'section' && SEC[arg] ? SEC[arg].name : v === 'sector' && N[arg] ? N[arg] : v === 'doc' && DOCS.get(arg) ? DOCS.get(arg).name : v === 'search' ? `Search: ${arg}` : TITLES[v];
-  document.title = t ? `${t} · Elixus` : 'Elixus';
+  document.title = t ? `${t} · Nexilixis` : 'Nexilixis';
   wire(v, arg);
 }
 let lastView = null;

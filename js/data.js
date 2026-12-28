@@ -1,4 +1,4 @@
-/* Elixus content. Edit here; the site reads everything from this file. */
+/* Nexilixis content. Edit here; the site reads everything from this file. */
 window.ELIXUS = {
  "stages": [
   [
@@ -673,7 +673,7 @@ window.ELIXUS = {
       "Fewer new medicines, high prices"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "PC": {
@@ -733,7 +733,7 @@ window.ELIXUS = {
       "Late failures in trials; continued animal use"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "CL": {
@@ -810,7 +810,7 @@ window.ELIXUS = {
       "Evidence gaps for local populations; slower access"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "CMC": {
@@ -891,7 +891,7 @@ window.ELIXUS = {
       "Products cannot be registered or certified"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "RA": {
@@ -976,7 +976,7 @@ window.ELIXUS = {
       "Delayed access to medicines"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "PV": {
@@ -1060,7 +1060,7 @@ window.ELIXUS = {
       "Safety signals are missed"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "SC": {
@@ -1117,7 +1117,7 @@ window.ELIXUS = {
       "Patient harm and shortages"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "MA": {
@@ -1187,7 +1187,7 @@ window.ELIXUS = {
       "Patients go without effective treatment"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "MED": {
@@ -1227,7 +1227,7 @@ window.ELIXUS = {
       "Wrong use of medicines"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "MK": {
@@ -1283,7 +1283,7 @@ window.ELIXUS = {
       "Misleading claims reach patients"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "SL": {
@@ -1338,7 +1338,7 @@ window.ELIXUS = {
       "Shortages and expired stock"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "AI": {
@@ -1436,7 +1436,7 @@ window.ELIXUS = {
       "Hype and lost trust if results stay weak"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "EOL": {
@@ -1513,7 +1513,7 @@ window.ELIXUS = {
       "Pollution of water and soil; harm to animals; antimicrobial resistance"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   },
   "PAT": {
@@ -1592,7 +1592,7 @@ window.ELIXUS = {
       "Safety problems are found late"
      ]
     ],
-    "basis": "Problems today: Elixus analysis based on the sources above and on practice. A draft for review."
+    "basis": "Problems today: Nexilixis analysis based on the sources above and on practice. A draft for review."
    }
   }
  },
@@ -1835,7 +1835,7 @@ window.ELIXUS = {
   [
    "Template",
    "CSR outline following ICH E3",
-   "Elixus",
+   "Nexilixis",
    [
     "CL",
     "RA"
@@ -1846,7 +1846,7 @@ window.ELIXUS = {
   [
    "Template",
    "PSUR section checklist",
-   "Elixus",
+   "Nexilixis",
    [
     "PV"
    ],
@@ -1856,7 +1856,7 @@ window.ELIXUS = {
   [
    "Template",
    "Change impact assessment form",
-   "Elixus",
+   "Nexilixis",
    [
     "CMC",
     "RA",
@@ -1922,7 +1922,7 @@ window.ELIXUS = {
   [
    "Analysis",
    "Molecular docking and AI in pharma: SWOT analysis",
-   "Elixus, Dec 2026",
+   "Nexilixis, Dec 2026",
    [
     "AI",
     "RD",
@@ -2158,7 +2158,7 @@ window.ELIXUS = {
    "fix": [
     "Write the international (ICH/CTD) name next to the local name in every request",
     "Point to the exact CTD section, for example 3.2.P.8 for stability",
-    "Use the Elixus document name translator (being built from your list)"
+    "Use the Nexilixis document name translator (being built from your list)"
    ],
    "docs": [
     "CTD (Modules 1 to 5)"
@@ -2951,7 +2951,7 @@ window.ELIXUS = {
      "Tender calendar"
     ]
    ],
-   "lesson": "Ask for documents by their CTD section number and English name. The Elixus name translator lists the matches."
+   "lesson": "Ask for documents by their CTD section number and English name. The Nexilixis name translator lists the matches."
   }
  ],
  "docmeta": {
@@ -3688,13 +3688,13 @@ window.ELIXUS = {
   },
   "0-1": {
    "goal": [
-    "List the 8 Elixus sections",
+    "List the 8 Nexilixis sections",
     "Explain what a link between processes is",
     "Read one link and its carrying document"
    ],
    "text": [
-    "Elixus groups the 14 processes into 8 sections: R&D, Clinical, Manufacturing, Regulatory & safety, Distribution, Market & sales, Use by patients, and After expiry.",
-    "A link means that a change or a result in one process affects another. Every link has a strength (3 strong, 2 medium, 1 weak; these are Elixus estimates) and names the document that carries the information across.",
+    "Nexilixis groups the 14 processes into 8 sections: R&D, Clinical, Manufacturing, Regulatory & safety, Distribution, Market & sales, Use by patients, and After expiry.",
+    "A link means that a change or a result in one process affects another. Every link has a strength (3 strong, 2 medium, 1 weak; these are Nexilixis estimates) and names the document that carries the information across.",
     "Documents are the wiring. When a document is late, wrong or not updated, the process on the other side of the link is the one that feels it. That is why most problems from practice cross at least two sections."
    ],
    "example": "Manufacturing to Regulatory & safety, strength 3: quality data and the GMP status of sites are a condition for approval. The link is carried by CTD Module 3, the quality overall summary (2.3) and the GMP certificate. If the factory changes a process and nobody files a variation, registration and certification break.",
@@ -3716,7 +3716,7 @@ window.ELIXUS = {
    ],
    "quiz": [
     [
-     "What carries a link between two processes in Elixus?",
+     "What carries a link between two processes in Nexilixis?",
      [
       "A document",
       "A phone call",
@@ -3725,7 +3725,7 @@ window.ELIXUS = {
      0
     ],
     [
-     "How many sections does Elixus use?",
+     "How many sections does Nexilixis use?",
      [
       "5",
       "8",
@@ -3819,12 +3819,12 @@ window.ELIXUS = {
    "goal": [
     "Find the scope and legal status of a guideline",
     "Tell 'must' from 'should'",
-    "Use the four ways Elixus groups documents"
+    "Use the four ways Nexilixis groups documents"
    ],
    "text": [
     "Start with the cover and the first pages: who issued it, the version and date, and its status (draft for consultation or final). ICH guidelines go through steps; Step 4 is final adoption by ICH, and each region then implements it.",
     "Read the scope next: which products, which stage, which countries. Then the definitions. A guideline is not a law: 'must' or 'shall' usually points to a legal requirement, while 'should' means the expected approach, and a different one needs a justification.",
-    "Finally, find what the guideline asks you to produce. Elixus groups every document four ways: by lifecycle section (where it is made), by purpose (rules, plans and instructions, records and reports, submissions, certificates and approvals, communications), by CTD module (or not part of the CTD), and by who prepares it. A guideline is a Rule; the stability report it asks for is a Record, placed in CTD Module 3, prepared by the manufacturer."
+    "Finally, find what the guideline asks you to produce. Nexilixis groups every document four ways: by lifecycle section (where it is made), by purpose (rules, plans and instructions, records and reports, submissions, certificates and approvals, communications), by CTD module (or not part of the CTD), and by who prepares it. A guideline is a Rule; the stability report it asks for is a Record, placed in CTD Module 3, prepared by the manufacturer."
    ],
    "example": "ICH Q1A(R2) on stability testing: its scope is new drug substances and products; it sets long-term storage at 25 °C / 60% relative humidity (or 30 °C / 65%) and accelerated testing at 40 °C / 75%. The output is a stability report that supports the shelf life on the label.",
    "docs": [
@@ -3861,7 +3861,7 @@ window.ELIXUS = {
      0
     ],
     [
-     "In Elixus, a stability report's purpose is…",
+     "In Nexilixis, a stability report's purpose is…",
      [
       "Rules",
       "Records and reports",
