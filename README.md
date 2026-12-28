@@ -1,8 +1,8 @@
-# Nexilixis
+# Nexilix
 
 **Every sector of the pharmaceutical industry, connected.**
 
-Nexilixis (nexus + elixir) is a pharmaceutical knowledge platform. It follows a medicine from research to the pharmacy shelf and shows how each process depends on the others, with the document that carries every link.
+Nexilix (nexus + elixir) is a pharmaceutical knowledge platform. It follows a medicine from research to the pharmacy shelf and shows how each process depends on the others, with the document that carries every link.
 
 ## Version 1
 
