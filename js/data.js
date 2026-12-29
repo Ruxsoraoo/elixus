@@ -7060,6 +7060,10 @@ window.ELIXUS = {
   ],
   "src": [
    [
+    "Original lecture slide: Hemal Mehta, \"Step 4: FDA Drug Review\" (course and platform to be confirmed); see also FDA's five steps page on Nexilix",
+    "#fda"
+   ],
+   [
     "FDA: Fast track, breakthrough therapy, accelerated approval, priority review",
     "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/fast-track-breakthrough-therapy-accelerated-approval-priority-review"
    ],
@@ -7094,6 +7098,122 @@ window.ELIXUS = {
    [
     "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1, paras 9 and 19",
     "https://lex.uz"
+   ]
+  ]
+ },
+ "fdapath": {
+  "lecture": "Hemal Mehta, lecture module \"Drug development and approval process\" (video transcript and slides; course and platform to be confirmed)",
+  "steps": [
+   {
+    "t": "Discovery and development",
+    "sec": "rd",
+    "what": "Research starts from a new understanding of a disease, large-scale screening of compounds, unexpected effects of existing treatments, or new technologies. Thousands of compounds may be candidates; only a small number look promising enough to study further.",
+    "facts": [
+     "For a promising compound, researchers study absorption, distribution, metabolism and excretion (ADME), mechanism of action, best dose and route, side effects, effects in different groups, interactions, and effectiveness against similar drugs"
+    ],
+    "check": "The lecture says about 10 to 20 compounds move on; FDA gives no number, only 'a small number'.",
+    "src": [
+     "Step 1: Discovery and development",
+     "https://www.fda.gov/patients/drug-development-process/step-1-discovery-and-development"
+    ]
+   },
+   {
+    "t": "Preclinical research",
+    "sec": "rd",
+    "what": "Before testing in people, laboratory (in vitro) and animal (in vivo) studies must show whether the drug could cause serious harm, with detailed information on dosing and toxicity.",
+    "facts": [
+     "Laboratory studies must follow Good Laboratory Practice (GLP), 21 CFR Part 58: rules for staff, facilities, equipment, protocols, reports and quality assurance",
+     "Then the sponsor submits an Investigational New Drug application (IND): animal and toxicity data, manufacturing information, clinical protocols, any earlier human data, and investigator information"
+    ],
+    "check": "The lecture says FDA 'approves' the IND. In fact FDA has 30 days to review it; it can place a clinical hold, otherwise the trial may start. Holds are rare.",
+    "src": [
+     "Step 2: Preclinical research",
+     "https://www.fda.gov/patients/drug-development-process/step-2-preclinical-research"
+    ]
+   },
+   {
+    "t": "Clinical research",
+    "sec": "cl",
+    "what": "The medicine is tested in people, usually in three phases before approval and a fourth after it.",
+    "table": [
+     [
+      "Phase 1",
+      "20 to 100 healthy volunteers or people with the condition",
+      "Several months",
+      "Safety and dose",
+      "About 70%"
+     ],
+     [
+      "Phase 2",
+      "Up to several hundred people with the condition",
+      "Several months to 2 years",
+      "Efficacy and side effects",
+      "About 33%"
+     ],
+     [
+      "Phase 3",
+      "300 to 3,000 people with the condition",
+      "1 to 4 years",
+      "Efficacy and adverse reactions",
+      "About 25 to 30%"
+     ],
+     [
+      "Phase 4",
+      "Several thousand people with the condition",
+      "After approval",
+      "Safety and efficacy in wide use",
+      "Not applicable"
+     ]
+    ],
+    "facts": [],
+    "check": "The lecture's participant numbers match FDA's. FDA's page adds the length of each phase and the share of drugs that move on.",
+    "src": [
+     "Step 3: Clinical research",
+     "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research"
+    ]
+   },
+   {
+    "t": "FDA drug review",
+    "sec": "rg",
+    "what": "The company files a New Drug Application (NDA): all data from preclinical work to Phase 3, proposed labeling, safety updates, abuse information, patent information, foreign data and directions for use.",
+    "facts": [
+     "The review team first decides whether the NDA is complete and can refuse to file it",
+     "If it is complete, the team has 6 to 10 months to decide. Standard review aims at 10 months, priority review at 6",
+     "Each specialist reviews their part (medical officer, statistician, pharmacologist and others); a senior FDA official takes the decision",
+     "FDA inspects clinical study sites, agrees the labeling (prescribing information) with the company, and may hold an advisory committee meeting with independent experts and a patient representative",
+     "For serious conditions, four programs can make the path faster: fast track, breakthrough therapy, accelerated approval and priority review"
+    ],
+    "check": "The lecture says FDA has 60 days to decide whether the NDA is complete and always seeks advisory committee advice. FDA's patient page gives no 60-day figure, and says FDA 'may' hold an advisory committee, so it is not used for every application. The 10 to 15 years in the lecture is the whole path from discovery, not the review.",
+    "more": [
+     "#expedited",
+     "Read more: the four expedited programs, and their EU and Uzbek equivalents"
+    ],
+    "src": [
+     "Step 4: FDA drug review",
+     "https://www.fda.gov/patients/drug-development-process/step-4-fda-drug-review"
+    ]
+   },
+   {
+    "t": "Post-market drug safety monitoring",
+    "sec": "rg",
+    "what": "Trials are too small and too short to show every risk, so the safety picture keeps developing for months and years after approval.",
+    "facts": [
+     "MedWatch: where health professionals and patients report problems with medicines and get safety alerts",
+     "Sentinel Initiative: uses large health databases, such as electronic records and insurance claims, to watch the safety of approved products",
+     "FDA inspects manufacturing sites, sometimes unannounced, and can shut a site down",
+     "Changes to formulation, labeling or strength generally need FDA approval first"
+    ],
+    "check": "Matches the lecture.",
+    "src": [
+     "Step 5: FDA post-market drug safety monitoring",
+     "https://www.fda.gov/patients/drug-development-process/step-5-fda-post-market-drug-safety-monitoring"
+    ]
+   }
+  ],
+  "src": [
+   [
+    "FDA: The drug development process (the five steps)",
+    "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process"
    ]
   ]
  }
