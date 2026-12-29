@@ -372,7 +372,7 @@ views.section = sid => {
   <section id="resources"><h2>Resources</h2><p class="note" style="margin:4px 0 12px">Documents, guidelines and references for this section. Each item also appears in every other section it belongs to.</p>
     <div class="grid g2">
       <div class="card"><h3>Documents</h3><p class="note" style="margin:2px 0 8px">Documents made in this section, grouped by purpose. Click one to see its links and labels. <a href="#documents/section=${sid}">See them by CTD module or by who prepares them</a>.</p>${Object.entries(DM.purpose).map(([pk, pl]) => { const g = DOCLIST.filter(d => d.secs.includes(sid) && d.purpose === pk); return g.length ? `<p class="eyebrow" style="margin:10px 0 4px">${esc(pl)}</p><div>${g.map(d => docLink(d.name)).join('')}</div>` : ''; }).join('')}
-        ${sid === 'rg' ? `<p style="margin-top:12px"><a class="btn" href="#collect">How to collect the registration documents</a> <a class="btn" href="#names">Document name translator: local name to CTD</a></p>` : ''}${['rg', 'mf', 'ds', 'el'].includes(sid) ? `<p style="margin-top:10px"><a class="btn" href="#standards">ICH, ISO and GMP certification explained</a></p>` : ''}</div>
+        ${sid === 'rg' ? `<p style="margin-top:12px"><a class="btn" href="#collect">How to collect the registration documents</a> <a class="btn" href="#expedited">Faster routes to approval (FDA, EU)</a> <a class="btn" href="#names">Document name translator: local name to CTD</a></p>` : ''}${['rg', 'mf', 'ds', 'el'].includes(sid) ? `<p style="margin-top:10px"><a class="btn" href="#standards">ICH, ISO and GMP certification explained</a></p>` : ''}</div>
       <div class="card"><h3>Guidelines and references</h3><p class="note" style="margin:2px 0 8px">From the Nexilix library. Official texts link to the issuing body.</p>${(() => { const lib = D.library.filter(y => y[3].some(i => x.ids.includes(i))); return lib.length ? lib.map(libItem).join('') : '<p class="note">No items yet.</p>'; })()}</div>
     </div>
     <p class="note" style="margin-top:10px"><a href="#documents">All documents</a> · <a href="#library">Full library</a></p></section>
@@ -422,6 +422,14 @@ views.guide = () => `<section><span class="eyebrow">Guide</span><h1 style="margi
     <li><strong>Link strengths</strong> on the map and table are Nexilix estimates, not measured data.</li>
     <li><strong>Problems today, test cases and Uzbek names</strong> in the translator are drafts for review.</li>
     <li>Nexilix is not regulatory advice. Check the official text before you act.</li></ul></section>`;
+views.expedited = () => { const X = D.expedited, stages = ['Development', 'Evidence for approval', 'Review'];
+  const at = { 'Development and review': [0, 2], 'The evidence needed for approval': [1], 'The review': [2] };
+  return `<section><span class="eyebrow">Regulation · Science</span><h1 style="margin-top:6px">Faster routes to approval: FDA's four expedited programs</h1><p class="lead">For serious conditions, the US FDA has four programs that bring a medicine to patients sooner. Two speed up development, one changes the evidence needed for approval, and one shortens the review. None of them lowers the safety standard, and one medicine can have several.</p></section>
+  <section class="card"><h2>Where each program acts</h2>${howto(['Each row is a program; a green label shows each stage it speeds up.', 'Read the table below for who qualifies and what the company gets.'])}<div class="mxwrap"><table class="req"><tr><th>Program</th>${stages.map(x => `<th>${x}</th>`).join('')}</tr>${X.progs.map(p => `<tr><td><strong>${esc(p[0])}</strong></td>${stages.map((x, i) => `<td style="text-align:center">${(at[p[1]] || []).includes(i) ? '<span class="lv ok">speeds up</span>' : ''}</td>`).join('')}</tr>`).join('')}</table></div></section>
+  <section class="card"><h2>The four programs</h2><div class="mxwrap"><table class="req"><tr><th>Program</th><th>Who qualifies</th><th>What the company gets</th><th>How to get it</th></tr>${X.progs.map(p => `<tr><td><strong>${esc(p[0])}</strong></td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${esc(p[4])}</td></tr>`).join('')}</table></div>
+  <h3 style="margin-top:14px">Good to know</h3><ul class="pl">${X.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>
+  <section class="card"><h2>The same idea in the EU and Uzbekistan</h2>${howto(['Each row is one kind of speed-up; read across to see what the US, the EU and Uzbekistan offer for it.', 'The programs are similar in purpose, not identical in rules.'])}<div class="mxwrap"><table class="req"><tr><th>Kind of speed-up</th><th>US (FDA)</th><th>EU (EMA)</th><th>Uzbekistan</th></tr>${X.compare.map(r => `<tr>${r.map((c, i) => `<td>${i ? esc(c) : `<strong>${esc(c)}</strong>`}</td>`).join('')}</tr>`).join('')}</table></div><p class="note" style="margin-top:8px">See also <a href="#collect">how to collect the registration documents in Uzbekistan</a> and the <a href="#section/rg">Regulatory &amp; safety section</a>.</p></section>
+  <section class="card"><h2>Sources</h2>${srcLinks(X.src)}<p class="note" style="margin-top:8px">Checked on 29 December 2026.</p></section>`; };
 views.collect = (arg) => { const C = D.collect, r = C.routes.some(x => x[0] === arg) ? arg : 'full', R = C.routes.find(x => x[0] === r), done = store.get('collect-' + r, {});
   const dl = n => { const d = DOCS.get(slug(n)); return d ? `<a href="#doc/${slug(n)}">${esc(n)}</a>` : esc(n); };
   let k = 0, total = 0;
@@ -595,7 +603,7 @@ function route() {
   const [v, ...rest] = h.split('/');
   return [v, rest.join('/')];
 }
-const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', standards: 'Standards and certification', collect: 'Collect registration documents', lesson: 'Lesson', guide: 'How to use Nexilix', names: 'Document name translator' };
+const TITLES = { home: '', sections: 'Sections', history: 'History', problems: 'Problems from practice', map: 'Lifecycle map', documents: 'Documents', library: 'Library', learn: 'Learn', practice: 'Practice', about: 'About', standards: 'Standards and certification', collect: 'Collect registration documents', expedited: 'Faster routes to approval', lesson: 'Lesson', guide: 'How to use Nexilix', names: 'Document name translator' };
 function render() {
   let [v, arg] = route();
   if (!views[v]) v = 'notfound';

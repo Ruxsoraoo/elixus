@@ -7000,5 +7000,101 @@ window.ELIXUS = {
     "https://extranet.edqm.eu/publications/recherches_CEP.shtml"
    ]
   ]
+ },
+ "expedited": {
+  "progs": [
+   [
+    "Fast track",
+    "Development and review",
+    "A serious condition and an unmet medical need: no therapy exists, or the drug may be better than what exists (for example more effective, or avoids a serious side effect).",
+    "More frequent meetings and written feedback from FDA; rolling review (completed parts of the NDA or BLA can be sent before the whole application); may also qualify for accelerated approval and priority review.",
+    "The company asks, with the IND or any time after. FDA answers within 60 days."
+   ],
+   [
+    "Breakthrough therapy",
+    "Development and review",
+    "A serious condition, and early clinical evidence that the drug may be substantially better than available therapy on a clinically significant endpoint.",
+    "Everything in fast track, plus intensive FDA guidance from as early as Phase 1 and the involvement of FDA senior managers.",
+    "The company asks, ideally no later than the end-of-Phase-2 meeting. FDA answers within 60 days."
+   ],
+   [
+    "Accelerated approval",
+    "The evidence needed for approval",
+    "A serious condition and an unmet medical need, with an effect on a surrogate endpoint (a marker thought to predict benefit, such as tumour shrinkage) or an intermediate clinical endpoint.",
+    "Approval earlier, before benefit on the final outcome is proven. Safety standards are the same as for any approval.",
+    "Confirmatory trials are required after approval, ideally started before it. If they fail to verify benefit, FDA can withdraw the approval or the indication with expedited procedures."
+   ],
+   [
+    "Priority review",
+    "The review",
+    "A significant improvement in safety or effectiveness for a serious condition, for example better effect, fewer treatment-limiting reactions, or a new subpopulation.",
+    "FDA's goal is to act within 6 months instead of the standard 10 months (PDUFA goals). It does not shorten trials or lower the standard of evidence.",
+    "FDA decides; the applicant may ask. FDA tells the applicant within 60 days of receiving the application."
+   ]
+  ],
+  "notes": [
+   "The 10 to 15 years on many slides is the time from discovery to approval, mostly research and trials, not FDA review alone.",
+   "6 months is a goal FDA aims for, not a guaranteed date.",
+   "One medicine can have several of these at once, for example breakthrough therapy and priority review.",
+   "Memory aid: fast track and breakthrough therapy speed up development, accelerated approval changes the evidence needed, priority review shortens the review."
+  ],
+  "compare": [
+   [
+    "Early support during development",
+    "Fast track; breakthrough therapy",
+    "PRIME (since 2016): early dialogue, a named EMA contact, early rapporteur, scientific advice at any stage",
+    "No separate scheme in Resolution No. 738"
+   ],
+   [
+    "Approval on less complete data",
+    "Accelerated approval (surrogate endpoint, confirmatory trials)",
+    "Conditional marketing authorisation: valid 1 year, renewed yearly, with obligations to complete studies",
+    "Not provided for in Resolution No. 738"
+   ],
+   [
+    "Shorter review",
+    "Priority review: 6 months instead of 10",
+    "Accelerated assessment: 150 days instead of up to 210 days",
+    "Priority registration (para 9) for medicines with no registered analogue, orphan medicines, medicines in high demand named by the Ministry of Health, and the first generic of an original. The fastest route in days is reliance: 60 days instead of 210 (para 19)."
+   ]
+  ],
+  "src": [
+   [
+    "FDA: Fast track, breakthrough therapy, accelerated approval, priority review",
+    "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/fast-track-breakthrough-therapy-accelerated-approval-priority-review"
+   ],
+   [
+    "FDA: Fast track",
+    "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/fast-track"
+   ],
+   [
+    "FDA: Breakthrough therapy",
+    "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/breakthrough-therapy"
+   ],
+   [
+    "FDA: Accelerated approval",
+    "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/accelerated-approval"
+   ],
+   [
+    "FDA: Priority review",
+    "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/priority-review"
+   ],
+   [
+    "EMA: PRIME",
+    "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/prime-priority-medicines"
+   ],
+   [
+    "EMA: Accelerated assessment",
+    "https://www.ema.europa.eu/en/human-regulatory-overview/marketing-authorisation/accelerated-assessment"
+   ],
+   [
+    "EMA: Conditional marketing authorisation",
+    "https://www.ema.europa.eu/en/human-regulatory-overview/marketing-authorisation/conditional-marketing-authorisation"
+   ],
+   [
+    "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1, paras 9 and 19",
+    "https://lex.uz"
+   ]
+  ]
  }
 };
