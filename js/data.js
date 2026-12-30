@@ -7216,5 +7216,160 @@ window.ELIXUS = {
     "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process"
    ]
   ]
+ },
+ "regulators": {
+  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Role of regulatory agencies around the world\" (Module 1), in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcript)",
+  "parts": [
+   {
+    "h": "Regulators around the world",
+    "b": [
+     "Countries differ in people, money and the medicines they need. But every regulator has the same top goal: protect public health by making sure medicines are safe and work.",
+     "Examples: FDA (United States), Health Canada (Canada), NAFDAC (Nigeria), EMA (European Union). In Uzbekistan, registration is done by the Pharmaceutical Products Safety Centre under the Ministry of Health."
+    ],
+    "src": [
+     [
+      "Cabinet of Ministers Resolution No. 738 of 24 November 2025, Annex 1, para 2",
+      "https://lex.uz"
+     ]
+    ]
+   },
+   {
+    "h": "ICH: shared rules for many countries",
+    "b": [
+     "ICH stands for the International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use.",
+     "It brings regulators and the drug industry together. They agree on shared technical rules, called ICH guidelines, for the quality, safety and efficacy of medicines.",
+     "Guidelines are agreed by consensus, and the regulator members commit to use them.",
+     "ICH started in April 1990 in Brussels, with regulators and industry from Europe, Japan and the US. In 2015 it became a non-profit association based in Geneva, Switzerland."
+    ],
+    "more": [
+     "#standards",
+     "How ICH guidelines are made, step by step"
+    ],
+    "src": [
+     [
+      "ICH, History",
+      "https://www.ich.org/page/history"
+     ],
+     [
+      "ICH Guidelines",
+      "https://www.ich.org/page/ich-guidelines"
+     ]
+    ]
+   },
+   {
+    "h": "FDA and EMA: what is the same",
+    "b": [
+     "The same mission: protect public health through safe, effective, good-quality medicines.",
+     "Both write guidelines on how to develop, make and market medicines.",
+     "Both keep watching after approval: they collect side-effect reports, inspect factories and ask for risk management plans."
+    ],
+    "check": "The lecture says both agencies approve medical devices. In the EU this is not true. EMA does not approve devices. Notified bodies chosen by EU countries assess them and give the CE mark. EMA gives opinions only in some cases.",
+    "src": [
+     [
+      "EMA, Medical devices",
+      "https://www.ema.europa.eu/en/human-regulatory-overview/medical-devices"
+     ]
+    ]
+   },
+   {
+    "h": "FDA and EMA: what is different",
+    "table": [
+     [
+      "Area covered",
+      "The United States",
+      "EU member states (plus Iceland, Liechtenstein and Norway)"
+     ],
+     [
+      "How it is organised",
+      "One central agency",
+      "A network: EMA works with the national agencies of each country"
+     ],
+     [
+      "Who makes the final decision",
+      "FDA itself",
+      "The European Commission, based on EMA's recommendation"
+     ]
+    ],
+    "b": [
+     "In the EU, the central route through EMA is required for some medicines: new active substances for cancer, HIV, diabetes, neurodegenerative and viral diseases, biotech medicines, advanced therapies and orphan medicines.",
+     "Most generics and non-prescription medicines are approved by each country, or through the decentralised or mutual-recognition procedures."
+    ],
+    "check": "The lecture says the US makes unpublished trial data public and Europe keeps it secret. This is out of date. Since October 2016, EMA publishes the clinical reports that companies submit, under Policy 0070. It paused this for most medicines in 2023 and restarted it for new active substances with an opinion from September 2023. In the US, the law requires summary results of many trials to be posted on ClinicalTrials.gov.",
+    "src": [
+     [
+      "EMA, Authorisation of medicines",
+      "https://www.ema.europa.eu/en/about-us/what-we-do/authorisation-medicines"
+     ],
+     [
+      "EMA, Clinical data publication (Policy 0070)",
+      "https://www.ema.europa.eu/en/human-regulatory/marketing-authorisation/clinical-data-publication"
+     ],
+     [
+      "42 CFR Part 11 (ClinicalTrials.gov results rule)",
+      "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-11"
+     ]
+    ]
+   },
+   {
+    "h": "Do FDA and EMA make the same decisions?",
+    "stat": [
+     [
+      "92%",
+      "first decisions matched (98 of 107)"
+     ],
+     [
+      "98%",
+      "final decisions matched (105 of 107)"
+     ]
+    ],
+    "b": [
+     "A joint FDA and EMA study looked at 107 new drug applications that both agencies decided between 2014 and 2016.",
+     "Both agencies raised very similar concerns about the same applications.",
+     "The most common reason for a different decision was a different conclusion about efficacy from the same data. The second reason was that the companies gave the two agencies different clinical data.",
+     "When they disagreed, EMA was more often the one to approve, often because it saw more trials or more mature data."
+    ],
+    "src": [
+     [
+      "Kashoki M, et al. Clin Pharmacol Ther. 2020;107(1):195-202",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6977394"
+     ],
+     [
+      "EMA news, 16 August 2019",
+      "https://www.ema.europa.eu/en/news/ema-fda-analysis-shows-high-degree-alignment-marketing-application-decisions-between-eu-and-us"
+     ]
+    ]
+   },
+   {
+    "h": "Two medicines where the agencies did not agree",
+    "b": [
+     "Abaloparatide, for osteoporosis. FDA approved it as Tymlos in April 2017. In the EU, EMA's committee gave a negative opinion in 2018 and the European Commission refused it in January 2019. The lecture gives the reasons as weak evidence of efficacy and worries about heart safety. The EU later approved it as Eladynos on 12 December 2022.",
+     "Ataluren (Translarna), for Duchenne muscular dystrophy. The EU gave it a conditional approval on 31 July 2014. FDA did not approve it: FDA refused to file the application in 2016 and rejected it in 2017, because the evidence of efficacy was not strong enough."
+    ],
+    "check": "The ataluren story has changed since the lecture. The EU did not renew Translarna, because its benefit was never confirmed, and the approval ended on 28 March 2025. In the US the company sent the application again in 2024, then withdrew it in early 2026 after FDA said it was unlikely to show enough evidence. So today it is approved by neither agency.",
+    "msg": "FDA and EMA agree most of the time, but they can judge the same evidence differently.",
+    "src": [
+     [
+      "FDA, Drug Trial Snapshot: Tymlos",
+      "https://www.fda.gov/drugs/drug-approvals-and-databases/drug-trial-snapshot-tymlos"
+     ],
+     [
+      "EMA, Eladynos (refused, 2019)",
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/eladynos-0"
+     ],
+     [
+      "EMA, Eladynos (approved, 2022)",
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/eladynos"
+     ],
+     [
+      "EMA, Translarna",
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/translarna"
+     ],
+     [
+      "Pharmaphorum, 13 February 2026",
+      "https://pharmaphorum.com/news/ptc-pulls-file-duchenne-therapy-fda-feedback"
+     ]
+    ]
+   }
+  ]
  }
 };
