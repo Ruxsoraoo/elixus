@@ -7218,7 +7218,7 @@ window.ELIXUS = {
   ]
  },
  "regulators": {
-  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Role of regulatory agencies around the world\" and \"A closer look at the FDA\" (Module 1), in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcripts)",
+  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Role of regulatory agencies around the world\", \"A closer look at the FDA\" and \"Key FDA regulations\" (Module 1), in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcripts)",
   "parts": [
    {
     "h": "Regulators around the world",
@@ -7350,6 +7350,133 @@ window.ELIXUS = {
      [
       "FDA, Understanding unapproved use of approved drugs \"off label\"",
       "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label"
+     ]
+    ]
+   },
+   {
+    "h": "Key FDA laws, from 1906 to today",
+    "lead": "Around 1900, the US had no federal rules to protect people from dangerous drugs. Products such as William Radam's \"Microbe Killer\" and Dr. Bye's \"Soothing Balmy Oils\" (sold as a cancer cure) did not work, and they could cause harm. Today's strict review grew step by step, through many laws over more than 100 years.",
+    "th": [
+     "Year",
+     "Law",
+     "What it changed"
+    ],
+    "table": [
+     [
+      "1906",
+      "Pure Food and Drugs Act",
+      "Drugs had to meet standards of strength and purity. Companies did not have to send FDA any data before selling a drug."
+     ],
+     [
+      "1938",
+      "Federal Food, Drug, and Cosmetic Act",
+      "In 1937, Elixir Sulfanilamide killed 107 people, many of them children. After this, new drugs had to be shown safe before they could be sold."
+     ],
+     [
+      "1962",
+      "Kefauver-Harris Amendments",
+      "Companies also had to prove that a drug works (efficacy) before selling it. This came after thalidomide caused birth defects in Europe."
+     ],
+     [
+      "1966",
+      "Fair Packaging and Labeling Act",
+      "Consumer products must be labeled honestly and clearly."
+     ],
+     [
+      "1983",
+      "Orphan Drug Act",
+      "Gives companies money incentives to develop drugs for rare diseases (orphan drugs)."
+     ],
+     [
+      "1984",
+      "Hatch-Waxman Act (Drug Price Competition and Patent Term Restoration Act)",
+      "Generic drugs can be approved without repeating the safety and efficacy studies. Brand companies can get up to 5 extra years of patent protection."
+     ],
+     [
+      "1992",
+      "Prescription Drug User Fee Act (PDUFA)",
+      "Companies pay fees to FDA. FDA uses them to hire more reviewers, so reviews are faster without lower standards."
+     ],
+     [
+      "2007",
+      "FDA Amendments Act (FDAAA)",
+      "Required an active system to find safety problems after approval. FDA launched the Sentinel Initiative in 2008."
+     ],
+     [
+      "2016",
+      "21st Century Cures Act",
+      "Aimed to speed up the development of medical products and bring new treatments to patients faster."
+     ]
+    ],
+    "b": [
+     "Real-world evidence (RWE) is evidence about how a drug is used and about its benefits or risks. It comes from everyday health data, such as health records and insurance claims, not from a clinical trial."
+    ],
+    "more": [
+     "#history",
+     "See the disasters behind these laws on the History page"
+    ],
+    "check": "The subtitles misspell some names. The FDA historian is John Swann, and the \"Microbe Killer\" seller was William Radam. The 1938 law is the Federal Food, Drug, and Cosmetic Act. FDA counts 107 deaths from the 1937 elixir. The lecture says the Cures Act gave FDA the power to use real-world evidence. FDA's own page says the Act aimed to speed up development, and FDA then made a framework for real-world evidence in 2018.",
+    "src": [
+     [
+      "FDA, Milestones in U.S. Food and Drug Law",
+      "https://www.fda.gov/about-fda/fda-history/milestones-us-food-and-drug-law"
+     ],
+     [
+      "FDA, Sentinel Initiative background",
+      "https://www.fda.gov/safety/fdas-sentinel-initiative/fdas-sentinel-initiative-background"
+     ],
+     [
+      "FDA, Real-World Evidence",
+      "https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence"
+     ]
+    ]
+   },
+   {
+    "h": "Drug ads for patients",
+    "b": [
+     "In the US, companies may advertise prescription drugs directly to patients, for example on TV. This is called direct-to-consumer (DTC) advertising.",
+     "FDA checks ads for prescription drugs, through its Office of Prescription Drug Promotion. The Federal Trade Commission (FTC) checks ads for non-prescription (over-the-counter) drugs.",
+     "Ads must be truthful and balanced, and must not mislead people."
+    ],
+    "th": [
+     "Type of ad",
+     "What it must show",
+     "What it cannot do"
+    ],
+    "table": [
+     [
+      "Product claim ad",
+      "The drug name, at least one approved use, and the most important risks. On TV or radio, the main risks must be spoken aloud (the \"major statement\").",
+      "Make false claims, or show benefits without balancing risk information."
+     ],
+     [
+      "Reminder ad",
+      "The drug name only. It does not need risk information.",
+      "Say what the drug is for or suggest any benefit. It is not allowed for drugs with a boxed warning."
+     ],
+     [
+      "Help-seeking ad",
+      "A disease or condition. It may give the company name and phone number.",
+      "Name or recommend a drug. FDA does not treat it as a drug ad."
+     ]
+    ],
+    "check": "The point that help-seeking ads are not drug ads comes from the lecture; FDA's own page on it could not be opened to confirm.",
+    "more": [
+     "#section/mk",
+     "Market & sales section"
+    ],
+    "src": [
+     [
+      "FDA, OPDP frequently asked questions",
+      "https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/opdp-frequently-asked-questions-faqs"
+     ],
+     [
+      "21 CFR 202.1 (prescription drug ads)",
+      "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-202/section-202.1"
+     ],
+     [
+      "FTC, Health Products Compliance Guidance",
+      "https://ftc.gov/system/files/ftc_gov/pdf/Health-Products-Compliance-Guidance.pdf"
      ]
     ]
    },
