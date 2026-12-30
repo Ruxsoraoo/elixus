@@ -285,3 +285,4 @@ ol.fsteps li{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 ol.fsteps a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line,#dde3e8);border-radius:10px;padding:10px;width:100%;text-decoration:none;color:inherit;min-height:92px}
 ol.fsteps a:hover{border-color:var(--accent)}
 @media (max-width:760px){ol.fsteps{grid-template-columns:1fr}}
+.grid.rstat{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}

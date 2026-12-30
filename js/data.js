@@ -7218,7 +7218,7 @@ window.ELIXUS = {
   ]
  },
  "regulators": {
-  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Role of regulatory agencies around the world\" (Module 1), in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcript)",
+  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Role of regulatory agencies around the world\" and \"A closer look at the FDA\" (Module 1), in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcripts)",
   "parts": [
    {
     "h": "Regulators around the world",
@@ -7253,6 +7253,103 @@ window.ELIXUS = {
      [
       "ICH Guidelines",
       "https://www.ich.org/page/ich-guidelines"
+     ]
+    ]
+   },
+   {
+    "h": "A closer look at the FDA",
+    "stat": [
+     [
+      "$3.6 trillion",
+      "of products regulated by FDA"
+     ],
+     [
+      "21 cents",
+      "of every dollar US consumers spend"
+     ],
+     [
+      "20,000+",
+      "approved prescription drug products"
+     ],
+     [
+      "about 896",
+      "licensed biological products"
+     ]
+    ],
+    "b": [
+     "FDA's job is to protect public health. It makes sure that human and animal drugs, biological products and medical devices are safe, work and are secure. It also looks after the safety of food, cosmetics and products that give off radiation.",
+     "It also regulates over 6,500 medical device products.",
+     "Budget for 2023: about $6.7 billion. 53% came from the federal budget and 47% from fees that companies pay FDA (user fees)."
+    ],
+    "check": "The lecture uses older numbers: $2.9 trillion of products, more than 600 biologics and a $6.3 billion budget (54% federal, 46% fees). FDA's January 2024 fact sheet gives $3.6 trillion, about 896 biologics and about $6.7 billion for 2023 (53% federal, 47% fees).",
+    "src": [
+     [
+      "FDA, What we do",
+      "https://www.fda.gov/about-fda/what-we-do"
+     ],
+     [
+      "FDA at a Glance, January 2024",
+      "https://www.fda.gov/media/175664/download"
+     ]
+    ]
+   },
+   {
+    "h": "FDA centers: who reviews what",
+    "th": [
+     "",
+     "Drug (small molecule)",
+     "Biologic (large molecule)"
+    ],
+    "table": [
+     [
+      "What it is",
+      "A small, simple chemical compound",
+      "A large molecule made from living cells"
+     ],
+     [
+      "Examples",
+      "Aspirin (prescription or over the counter)",
+      "Insulin, vaccines, monoclonal antibodies"
+     ],
+     [
+      "Which FDA center",
+      "CDER",
+      "CBER for vaccines, blood, cell and gene therapy. CDER for most therapeutic proteins and antibodies, including insulin."
+     ]
+    ],
+    "b": [
+     "CDER (Center for Drug Evaluation and Research): drugs, and also most therapeutic biologics such as antibodies and insulin.",
+     "CBER (Center for Biologics Evaluation and Research): vaccines, blood products, and cell and gene therapies.",
+     "CDRH (Center for Devices and Radiological Health): medical devices and products that give off radiation.",
+     "Other parts of FDA cover tobacco, food, cosmetics and veterinary products.",
+     "Drugs and biologics are made in different ways, so they follow different rules."
+    ],
+    "check": "The lecture says biologics such as insulin are regulated by CBER. This is only partly true. Since 2003, most therapeutic biologics, such as monoclonal antibodies and therapeutic proteins, are reviewed by CDER. Insulin legally became a biological product on 23 March 2020, and it is still reviewed by CDER. CBER keeps vaccines, blood products, and cell and gene therapies.",
+    "src": [
+     [
+      "FDA, Transfer of therapeutic biological products to CDER",
+      "https://www.fda.gov/combination-products/jurisdictional-information/transfer-therapeutic-biological-products-center-drug-evaluation-and-research"
+     ],
+     [
+      "FDA news, insulin transition (2020)",
+      "https://www.fda.gov/news-events/press-announcements/fda-works-ensure-smooth-regulatory-transition-insulin-and-other-biological-products"
+     ]
+    ]
+   },
+   {
+    "h": "What FDA does not do",
+    "b": [
+     "It does not regulate the practice of medicine. Doctors decide how to treat their patients.",
+     "It does not set drug prices or decide whether a drug is available.",
+     "It does not weigh the cost of a drug or device against its benefit.",
+     "It does not decide whether one drug is better than another.",
+     "It does not approve every possible use of a product. A doctor may still prescribe an approved drug for a use that is not on the label. This is called off-label use.",
+     "It does not have to run huge trials that find every possible side effect."
+    ],
+    "src": [
+     [
+      "FDA, Understanding unapproved use of approved drugs \"off label\"",
+      "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label"
      ]
     ]
    },
