@@ -7060,7 +7060,7 @@ window.ELIXUS = {
   ],
   "src": [
    [
-    "Original lecture slide: Hemal Mehta, \"Step 4: FDA Drug Review\" (course and platform to be confirmed); see also FDA's five steps page on Nexilix",
+    "Original lecture slide: Hemalkumar Mehta (Johns Hopkins University), \"Step 4: FDA Drug Review\", Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\"; see also FDA's five steps page on Nexilix",
     "#fda"
    ],
    [
@@ -7102,7 +7102,7 @@ window.ELIXUS = {
   ]
  },
  "fdapath": {
-  "lecture": "Hemal Mehta, lecture module \"Drug development and approval process\" (video transcript and slides; course and platform to be confirmed)",
+  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Drug development and approval process\" module, in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcript and slides)",
   "steps": [
    {
     "t": "Discovery and development",
