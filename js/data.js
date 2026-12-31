@@ -7102,7 +7102,7 @@ window.ELIXUS = {
   ]
  },
  "fdapath": {
-  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Drug development and approval process\" module, in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcript and slides)",
+  "lecture": "Hemalkumar Mehta (Johns Hopkins University), \"Drug development and approval process\", \"Drug approval statistics\" and \"Module 1 summary\", in the Coursera course \"Pillar #1: Drug Development - From Bench to Bedside\" (video transcripts and slides)",
   "steps": [
    {
     "t": "Discovery and development",
@@ -7215,6 +7215,133 @@ window.ELIXUS = {
     "FDA: The drug development process (the five steps)",
     "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process"
    ]
+  ],
+  "extra": [
+   {
+    "h": "Drug approval numbers",
+    "stat": [
+     [
+      "55",
+      "novel drugs approved by CDER in 2023"
+     ],
+     [
+      "50",
+      "in 2024"
+     ],
+     [
+      "46",
+      "in 2025"
+     ]
+    ],
+    "b": [
+     "FDA has approved more than 20,000 prescription drug products for marketing.",
+     "A novel drug is one that was never approved or sold in the US before."
+    ],
+    "check": "The lecture says 71 new drugs were approved in 2023 by CDER and CBER together. FDA's page gives 55 for CDER. The total of 71 adds CBER's new biologics, but that exact number could not be found on an FDA page, and other counts differ (for example, 72).",
+    "src": [
+     [
+      "FDA, Novel Drug Approvals for 2023",
+      "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2023"
+     ],
+     [
+      "FDA, Novel Drug Approvals for 2024",
+      "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2024"
+     ],
+     [
+      "FDA, Novel Drug Approvals for 2025",
+      "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025"
+     ],
+     [
+      "FDA at a Glance, January 2024",
+      "https://www.fda.gov/media/175664/download"
+     ]
+    ]
+   },
+   {
+    "h": "How many drugs make it to approval",
+    "lead": "Out of every 100 drugs that start Phase 1, only about 8 are approved in the end.",
+    "funnel": [
+     [
+      "Start Phase 1",
+      100,
+      ""
+     ],
+     [
+      "Reach Phase 2",
+      52,
+      "52% move on"
+     ],
+     [
+      "Reach Phase 3",
+      15,
+      "28.9% move on: the hardest step"
+     ],
+     [
+      "Reach the application (NDA or BLA)",
+      8.7,
+      "57.8% move on"
+     ],
+     [
+      "Approved",
+      7.9,
+      "90.6% of applications"
+     ]
+    ],
+    "b": [
+     "BLA means Biologics License Application. It is the application for a biologic, like an NDA is for a drug.",
+     "Success differs by disease area. It is lowest in urology (3.6%) and highest in hematology, which covers blood diseases (23.9%).",
+     "On average, it takes 10.5 years to go from Phase 1 to approval. The lecture says it takes about 14 years from finding the target to the first approval.",
+     "Clinical trials have taken longer over the last 10 years. FDA's fast programs try to balance two things: getting new drugs to patients quickly, and making sure they are safe and work."
+    ],
+    "more": [
+     "#expedited",
+     "The four fast programs"
+    ],
+    "check": "These numbers come from one industry report, based on 12,728 phase transitions between 2011 and 2020. The FDA Step 3 numbers above (70%, 33% and 25 to 30%) are older and rounder, so they do not match exactly. The report does not give the lecture's 14-year figure.",
+    "src": [
+     [
+      "BIO, Informa and QLS, Clinical Development Success Rates 2011-2020 (2021)",
+      "https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020"
+     ]
+    ]
+   },
+   {
+    "h": "How much a new drug costs",
+    "b": [
+     "Estimates differ. They depend on the method used, and on whether they include the cost of drugs that failed.",
+     "The lecture gives a median cost of $1.1 billion and a mean cost of $1.6 billion per new drug.",
+     "The most cited recent study (Wouters, 2020) found a median of $985 million and a mean of $1.3 billion, in 2018 US dollars and including failed trials. Cancer and immune system drugs cost the most, with a median of $2.8 billion.",
+     "A 2025 RAND study found a median of $708 million and a mean of $1.3 billion. A few very expensive drugs push the mean up.",
+     "The median is the middle value and the mean is the average. When a few values are very high, the mean is higher than the median."
+    ],
+    "check": "The lecture's $1.1 billion and $1.6 billion could not be found in the Wouters study. They may be the same study's numbers converted to later dollars.",
+    "src": [
+     [
+      "Wouters OJ, et al. JAMA. 2020;323(9):844-853",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054832"
+     ],
+     [
+      "RAND, 7 January 2025",
+      "https://www.rand.org/news/press/2025/01/07.html"
+     ]
+    ]
+   },
+   {
+    "h": "Module 1 summary",
+    "b": [
+     "Five steps bring a drug to market: discovery and development, preclinical research, clinical research (Phases 1, 2 and 3), FDA review, and post-market safety monitoring (Phase 4).",
+     "Regulators around the world share one goal: to approve medicines that are safe and work.",
+     "FDA has different centers. CDER reviews drugs, and CBER reviews biologics such as vaccines.",
+     "Key FDA laws shaped how drugs are developed and approved in the US.",
+     "Only about 8% of drugs that start Phase 1 are approved, it takes 10 to 15 years, and it costs about $1 billion or more.",
+     "At the end of the module, the course asks you to watch FDA's online video on the drug approval process."
+    ],
+    "more": [
+     "#regulators",
+     "Regulators, FDA centers and key laws"
+    ],
+    "src": []
+   }
   ]
  },
  "regulators": {

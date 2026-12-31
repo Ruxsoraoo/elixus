@@ -286,3 +286,8 @@ ol.fsteps a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--li
 ol.fsteps a:hover{border-color:var(--accent)}
 @media (max-width:760px){ol.fsteps{grid-template-columns:1fr}}
 .grid.rstat{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.funnel{margin:10px 0 12px;display:flex;flex-direction:column;gap:8px}
+.frow{display:grid;grid-template-columns:240px 1fr 260px;gap:10px;align-items:center}
+.fbar{background:#eef2f4;border-radius:6px;height:18px;overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--accent);border-radius:6px;min-width:3px}
+@media (max-width:760px){.frow{grid-template-columns:1fr}}
